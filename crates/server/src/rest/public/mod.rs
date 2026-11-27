@@ -19,7 +19,9 @@
 
 pub mod features;
 pub mod login;
+pub mod logout;
 pub mod mfa;
 pub mod oauth2;
 pub mod oidc;
+pub mod password;
 pub mod status;

@@ -94,7 +94,10 @@ export interface AccessToken {
     user_id: number;
     user_name: string,
     user_email: string,
-    token: string;
+    /** Public, non-secret identifier used for revocation. */
+    token_id: string;
+    /** Leading characters of the token, for display only. */
+    token_prefix: string;
     created_at: number;
     updated_at: number;
     name?: string;
@@ -140,6 +143,10 @@ export interface LoginResult {
     language?: string,
     mfa_required?: boolean,
     mfa_challenge?: string | null,
+    /** The credentials were accepted, but a new password is required before
+     *  any session is granted. `change_ticket` unlocks only the change endpoint. */
+    must_change_password?: boolean,
+    change_ticket?: string | null,
 }
 
 
@@ -152,6 +159,16 @@ export interface MinimalUser {
 
 export const login = async (data: Record<string, any>) => {
     const response = await axiosInstance.post<LoginResult>(`api/login`, data);
+    return response.data;
+};
+
+// Forced first-login password change for the built-in administrator. The
+// ticket comes from the login response; success returns a normal session.
+export const changePassword = async (ticket: string, new_password: string) => {
+    const response = await axiosInstance.post<LoginResult>(
+        `api/auth/password/change`,
+        { ticket, new_password },
+    );
     return response.data;
 };
 
@@ -222,18 +239,25 @@ export const list_access_tokens = async () => {
     return response.data;
 };
 
+// Revoke the WebUI session token on the server. Short timeout: a slow or
+// unreachable server must not keep the user stuck on the logout dialog.
+export const logout = async () => {
+    const response = await axiosInstance.post('api/auth/logout', null, { timeout: 5000 });
+    return response.data;
+}
+
 export const create_access_token = async (data: Record<string, any>) => {
     const response = await axiosInstance.post("api/v1/access-token", data);
     return response.data;
 }
 
-export const update_access_token = async (token: string, data: Record<string, any>) => {
-    const response = await axiosInstance.post(`api/v1/access-token/${token}`, data);
+export const update_access_token = async (token_id: string, data: Record<string, any>) => {
+    const response = await axiosInstance.post(`api/v1/access-token/${token_id}`, data);
     return response.data;
 }
 
-export const remove_access_token = async (token: string) => {
-    const response = await axiosInstance.delete(`api/v1/access-token/${token}`);
+export const remove_access_token = async (token_id: string) => {
+    const response = await axiosInstance.delete(`api/v1/access-token/${token_id}`);
     return response.data;
 }
 

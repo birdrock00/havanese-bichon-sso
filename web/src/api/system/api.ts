@@ -214,3 +214,49 @@ export const get_system_configurations = async () => {
   )
   return response.data
 }
+
+export type RuntimeSettings = {
+  smtp_enabled: boolean
+  smtp_port: number
+  smtp_encryption: 'none' | 'starttls' | 'tls'
+  smtp_auth_required: boolean
+  webui_token_expiration_hours: number
+  sync_concurrency?: number | null
+  imap_timeout_seconds: number
+  web_mbox_upload_limit_mb: number
+  web_pst_upload_limit_mb: number
+  /** Server-side allowlist cleaning of HTML email bodies before preview. */
+  sanitize_email_html: boolean
+  trusted_proxies: string[]
+  /** Fields pinned by an explicit BICHON_* startup value; read-only in the WebUI. */
+  locked_by_startup: string[]
+}
+
+export type RuntimeSettingsUpdate = Omit<RuntimeSettings, 'locked_by_startup'>
+
+export type RuntimeSettingsResult = {
+  restart_required: boolean
+  settings: RuntimeSettings
+}
+
+export const get_runtime_settings = async () => {
+  const response = await axiosInstance.get<RuntimeSettings>(
+    `api/v1/runtime-settings`
+  )
+  return response.data
+}
+
+export const update_runtime_settings = async (settings: RuntimeSettingsUpdate) => {
+  const response = await axiosInstance.post<RuntimeSettingsResult>(
+    `api/v1/runtime-settings`,
+    settings
+  )
+  return response.data
+}
+
+export const reset_runtime_settings = async () => {
+  const response = await axiosInstance.delete<RuntimeSettingsResult>(
+    `api/v1/runtime-settings`
+  )
+  return response.data
+}

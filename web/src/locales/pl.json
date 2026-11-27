@@ -692,7 +692,6 @@
     "volumeTrend": "Wolumen w czasie"
   },
   "apiDocs": {
-    "choosePreferredType": "Wybierz preferowany typ dokumentacji API",
     "downloadSpecYAML": "Plik YAML",
     "openAPIExplorer": "OpenAPI",
     "reDoc": "ReDoc",
@@ -700,6 +699,10 @@
     "swaggerUI": "Swagger UI"
   },
   "apiTokens": {
+    "created": {
+      "title": "Utworzono token dostępu",
+      "warning": "Skopiuj go teraz. Ten token jest wyświetlany tylko raz — jeśli go zgubisz, usuń go i utwórz nowy."
+    },
     "deleteDialog": {
       "cancel": "Anuluj",
       "confirm": "Usuń",
@@ -749,6 +752,7 @@
       "neverExpires": "Nigdy nie wygasa",
       "neverLabel": "Nigdy",
       "neverUsed": "Nigdy",
+      "prefixNotice": "Ze względów bezpieczeństwa pełny token jest wyświetlany tylko podczas tworzenia. Później przechowywany jest tylko ten prefiks do identyfikacji.",
       "statusActive": "Aktywny",
       "statusExpired": "Wygasł",
       "tokenLabel": "Token",
@@ -975,6 +979,7 @@
       "timestampAnchored": "Korzeń Merkle opatrzony znacznikiem czasu",
       "userCreated": "Utworzenie użytkownika",
       "userLogin": "Logowanie użytkownika",
+      "userLogout": "Wylogowanie użytkownika",
       "userRemoved": "Usunięcie użytkownika",
       "userUpdated": "Aktualizacja użytkownika"
     },
@@ -996,6 +1001,9 @@
   },
   "auth": {
     "areYouSureYouWantToLogOut": "Czy na pewno chcesz się wylogować?",
+    "changePasswordDescription": "Domyślne hasło administratora jest nadal używane. Aby kontynuować, ustaw nowe hasło.",
+    "changePasswordTitle": "Ustaw nowe hasło administratora",
+    "confirmPassword": "Potwierdź nowe hasło",
     "invalidPassword": "Nieprawidłowe hasło, spróbuj ponownie",
     "ldapLogin": "Zaloguj się przez LDAP",
     "localLogin": "Zaloguj się na swoje konto lokalne",
@@ -1006,9 +1014,12 @@
     "mfaCodeRequired": "Wprowadź 6-cyfrowy kod z aplikacji uwierzytelniającej",
     "mfaLoginDesc": "Wprowadź 6-cyfrowy kod wyświetlany w aplikacji uwierzytelniającej, aby dokończyć logowanie",
     "mfaVerify": "Zweryfikuj",
+    "newPassword": "Nowe hasło",
     "password": "Hasło",
+    "passwordsDoNotMatch": "Hasła nie są zgodne",
     "sessionExpired": "Sesja wygasła",
     "sessionExpiredDesc": "Twoja sesja wygasła z powodu bezczynności. Zaloguj się ponownie",
+    "setPassword": "Ustaw hasło",
     "signInDescription": "Wprowadź swoje dane logowania, aby kontynuować.",
     "signInTitle": "Zaloguj się na swoje konto",
     "somethingWentWrong": "Coś poszło nie tak",
@@ -1752,7 +1763,6 @@
     "copied": "Skopiowano do schowka",
     "copyFailed": "Nie udało się skopiować",
     "copyMachineId": "Skopiuj identyfikator maszyny",
-    "description": "Wyświetl szczegóły swojej bieżącej licencji i zaktualizuj poświadczenia.",
     "edition": "Wersja",
     "features": "Funkcje",
     "forbidden": "Zarządzanie licencjami jest dostępne tylko w wersji Pro.",
@@ -1773,7 +1783,6 @@
     "statusTrialExpired": "Okres próbny wygasł",
     "statusUpdateExpired": "Wygasły updates (aktualizacje)",
     "statusValid": "Ważna",
-    "title": "Zarządzanie licencjami",
     "trialDays": "Dni próbne",
     "trialDaysRemaining": "Pozostało dni: {{days}}",
     "updatesUntil": "Aktualizacje do",
@@ -2613,7 +2622,6 @@
       "breakGlassHint": "Co się dzieje, gdy zatwierdzający jest nieosiągalny: po tym czasie oczekiwania administrator system:root może zatwierdzić wniosek samodzielnie. Wymuszenie jest rejestrowane jako takie w dzienniku audytu.",
       "breakGlassMinHours": "Wymuszenie dostępne po (godzinach oczekiwania)",
       "breakGlassMinHoursHint": "Opóźnienie jest zabezpieczeniem, a nie przeszkodą: gwarantuje, że normalna dwuosobowa ścieżka miała najpierw szansę. 0 używa domyślnej wartości 1 godziny.",
-      "description": "Wymaga dwóch osób do nieodwracalnych operacji: jedna zgłasza, druga zatwierdza i dopiero wtedy następuje wykonanie. Domyślnie wyłączone.",
       "destructiveHint": "Włączenie tego sprawia, że każde takie usunięcie wymaga drugiej osoby — także usunięcie pojedynczej wiadomości.",
       "enabled": "Podwójna kontrola włączona",
       "enabledHint": "Gdy wyłączone, każda z poniższych operacji działa dokładnie tak jak wcześniej. Nic nie trafia do kolejki.",
@@ -2638,13 +2646,11 @@
       "revocationHint": "Po włączeniu token można unieważnić dopiero po zatwierdzeniu przez drugą osobę — również gdy użytkownik unieważnia własny ujawniony token.",
       "save": "Zapisz konfigurację",
       "saveFailed": "Nie udało się zapisać konfiguracji podwójnej kontroli",
-      "saved": "Zapisano konfigurację podwójnej kontroli",
-      "title": "Podwójna kontrola"
+      "saved": "Zapisano konfigurację podwójnej kontroli"
     },
     "authUrl": "Auth URL",
     "branding": {
       "companyName": "Nazwa firmy",
-      "description": "Dostosuj logo, nazwę firmy i slogan wyświetlane na stronie logowania, pasku bocznym i karcie przeglądarki",
       "forbidden": "Identyfikacja wizualna wymaga uprawnień system:root lub user:manage",
       "loadFailed": "Nie udało się załadować identyfikacji wizualnej",
       "logo": "Logo",
@@ -2662,7 +2668,6 @@
       "saved": "Identyfikacja wizualna zapisana",
       "tagline": "Slogan",
       "taglinePlaceholder": "np. Samodzielnie hostowana platforma do archiwizacji e-maili",
-      "title": "Identyfikacja wizualna",
       "uploadLogo": "Prześlij logo"
     },
     "changePasswordForFutureLogins": "Zmień hasło dla przyszłych logowań",
@@ -2701,10 +2706,6 @@
     "filterProxy": "Filtr Proxy...",
     "general": "Ogólne",
     "generateNewToken": "Wygeneruj nowy token, stary wygaśnie natychmiast.",
-    "header": {
-      "description": "Zarządzaj profilem i przeglądaj konfiguracje systemu.",
-      "title": "Ustawienia"
-    },
     "host": "Host",
     "id": "Id",
     "invalidPassword": "Błędne hasło",
@@ -2722,7 +2723,6 @@
       "saved": "Zapisano konfigurację journaling SMTP",
       "target": "Docelowy adres journaling",
       "targetHint": "Adres, na który dostarcza reguła journaling. Zapisanie tej konfiguracji tworzy odpowiednie konto archiwum (wymagane uprawnienia administratora) — adres nie musi istnieć jako skrzynka.",
-      "title": "Journaling SMTP",
       "tlsHint": "Nasłuch SMTP musi być włączony (BICHON_ENABLE_SMTP) i skonfigurowany na STARTTLS lub TLS (BICHON_SMTP_ENCRYPTION); przy wyłączonym szyfrowaniu każda dostawa journaling jest odrzucana."
     },
     "lastAccess": "Ostatni dostęp",
@@ -2771,7 +2771,6 @@
       "testOk": "Połączono i bazowy DN jest przeszukiwalny.",
       "testing": "Testowanie…",
       "timeout": "Limit czasu (sekundy)",
-      "title": "LDAP / Active Directory",
       "userFilter": "Filtr wyszukiwania użytkowników",
       "userFilterHint": "{username} jest zastępowane tym, co wpisał użytkownik. Filtr musi pasować do dokładnie jednego wpisu.",
       "usernameAttribute": "Atrybut nazwy użytkownika"
@@ -2786,7 +2785,6 @@
       "copied": "Skopiowano do schowka",
       "copy": "Kopiuj",
       "copyFailed": "Nie udało się skopiować",
-      "description": "Dodaj kod jednorazowy z aplikacji uwierzytelniającej jako dodatkową warstwę zabezpieczeń",
       "disable": "Wyłącz uwierzytelnianie dwuskładnikowe",
       "disableCode": "Wprowadź obecny kod lub kod odzyskiwania, aby wyłączyć",
       "disabled": "Uwierzytelnianie dwuskładnikowe wyłączone",
@@ -2807,7 +2805,6 @@
       "recoveryTitle": "Kody odzyskiwania",
       "recoveryWarning": "Zapisz te kody jednorazowe w bezpiecznym miejscu. Każdy kod może zostać użyty raz do logowania, jeśli stracisz dostęp do aplikacji uwierzytelniającej",
       "ssoNote": "Twoja organizacja używa SSO. 2FA dotyczy tutaj tylko logowania hasłem; sesje SSO są zabezpieczone przez dostawcę tożsamości",
-      "title": "Uwierzytelnianie dwuskładnikowe",
       "useAuthenticatorCode": "Użyj kodu uwierzytelniającego",
       "useRecoveryCode": "Użyj zamiast tego kodu odzyskiwania"
     },
@@ -2910,12 +2907,11 @@
       "catExport": "Eksport",
       "catExportHint": "export.*, email.exported",
       "catLogin": "Logowanie",
-      "catLoginHint": "user.login, ldap.*, sso.*, mfa.*",
+      "catLoginHint": "user.login, user.logout, ldap.*, sso.*, mfa.*",
       "catRepair": "Naprawa",
       "catRepairHint": "email.repaired",
       "categories": "Kategorie zdarzeń",
       "clearSecret": "Wyczyść",
-      "description": "Przekazuje zdarzenia audytowe do zewnętrznego SIEM (Splunk, Elasticsearch, QRadar…) jako JSON podpisany podpisem HMAC-SHA256.",
       "enabled": "Przekazywanie włączone",
       "enabledHint": "Po włączeniu pasujące zdarzenia audytowe są wysyłane na adres URL webhooka.",
       "forbidden": "Przekazywanie do SIEM wymaga edycji Enterprise oraz uprawnienia system:root lub user:manage.",
@@ -2943,7 +2939,6 @@
       "testFailed": "Zdarzenie testowe nie powiodło się",
       "testMapping": "Podgląd ładunku",
       "testOk": "Zdarzenie testowe dostarczone (HTTP {{status}})",
-      "title": "Webhook SIEM",
       "url": "Adres URL webhooka"
     },
     "sso": {
@@ -2984,8 +2979,7 @@
       "technicalDetails": "Szczegóły techniczne",
       "test": "Testuj połączenie",
       "testFailed": "Test połączenia nie powiódł się",
-      "testOk": "Połączenie udane",
-      "title": "Logowanie jednokrotne (OIDC)"
+      "testOk": "Połączenie udane"
     },
     "theRootPasswordHasBeenReset": "Hasło roota zostało zresetowane",
     "theRootTokenHasBeenReset": "Token główny został zresetowany",
@@ -3020,8 +3014,17 @@
     "notifications": "Powiadomienia systemowe"
   },
   "systemConfig": {
-    "pageDescription": "Parametry te są inicjowane za pomocą flag CLI lub zmiennych środowiskowych. Są one obecnie tylko do odczytu.",
-    "pageTitle": "Konfiguracje na poziomie systemu",
+    "runtime": {
+      "desc": "Wartości uruchomieniowe są przechowywane w bazie i mają pierwszeństwo przed konfiguracją startową; pola krytyczne są blokowane jawną wartością startową i wyświetlane tylko do odczytu. Zmiany listenerów działają po restarcie.",
+      "invalid": "Niektóre wartości są poza dozwolonym zakresem. Sprawdź wyróżnione pola.",
+      "lockedByStartup": "Sterowane przez konfigurację startową. Zmień zmienną środowiskową lub opcję CLI i uruchom ponownie.",
+      "resetDone": "Wyczyszczono nadpisania czasu działania",
+      "restartRequired": "Uruchom usługę ponownie, aby zastosować ustawienia SMTP i synchronizacji.",
+      "sanitizeEmailHtmlHelp": "Czyści treść HTML wiadomości na serwerze przed podglądem według listy dozwolonych elementów: zachowuje układ, tabele i style, usuwa skrypty, ramki i formularze. Wyłącz tylko wtedy, gdy wiadomość wyświetla się nieprawidłowo.",
+      "saved": "Zapisano ustawienia czasu działania",
+      "title": "Ustawienia czasu działania",
+      "trustedProxiesHelp": "Adresy IP lub bloki CIDR odwrotnych proxy, których nagłówki X-Forwarded-For, Forwarded lub X-Real-IP są zaufane. Pozostaw puste, jeśli Bichon jest wystawiony bezpośrednio; jawne BICHON_TRUSTED_PROXIES ma pierwszeństwo przed tym polem."
+    },
     "sections": {
       "cors": {
         "desc": "Zasady dostępu cross-origin",

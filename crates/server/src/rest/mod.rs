@@ -21,12 +21,14 @@ use crate::common::error::ErrorCapture;
 use crate::common::log::Tracing;
 use crate::common::recorder::Recorder;
 use crate::common::tls::rustls_config;
-use crate::common::timeout::{Timeout, TIMEOUT_HEADER};
+use crate::common::timeout::Timeout;
 use crate::error::handler::error_handler;
 use crate::rest::public::features::get_features;
 use crate::rest::public::login::login;
+use crate::rest::public::logout::logout;
 use crate::rest::public::mfa::mfa_verify;
 use crate::rest::public::oidc::{oidc_callback, oidc_handoff, oidc_login};
+use crate::rest::public::password::change_password;
 use crate::rest::public::status::get_status;
 use bichon_core::common::signal::SIGNAL_MANAGER;
 use bichon_core::error::code::ErrorCode;
@@ -35,12 +37,12 @@ use bichon_core::raise_error;
 use bichon_core::settings::cli::SETTINGS;
 
 use api::create_openapi_service;
-use http::Method;
+use cors::{cors_middleware, SameOriginPassthrough};
 use poem::listener::{Listener, TcpListener};
-use poem::middleware::{CatchPanic, Compression, Cors};
+use poem::middleware::{CatchPanic, Compression};
+use security_headers::SecurityHeaders;
 use poem::{get, post, Endpoint, EndpointExt, Route, Server};
 use public::oauth2::oauth2_callback;
-use std::collections::HashSet;
 use std::time::Duration;
 
 #[cfg(feature = "embed-web")]
@@ -53,10 +55,12 @@ use {
 
 pub mod api;
 pub mod assets;
+pub mod cors;
 pub mod health;
 pub mod maintenance;
 pub mod metrics;
 pub mod public;
+pub mod security_headers;
 
 pub type ApiResult<T, E = ApiErrorResponse> = std::result::Result<T, E>;
 
@@ -83,33 +87,6 @@ pub fn build_routes() -> impl Endpoint {
         .with(Tracing)
         .with(Recorder);
 
-    let cors_origins: Option<HashSet<String>> = SETTINGS.bichon_cors_origins.clone();
-    let cors_origins: Vec<String> = cors_origins.unwrap_or_default().into_iter().collect();
-
-    let cors = Cors::new()
-        .allow_origins_fn(move |origin| {
-            tracing::debug!("CORS: Incoming Origin = {:?}", origin);
-            tracing::debug!("CORS: Configured origins = {:?}", cors_origins);
-            if cors_origins.is_empty() {
-                tracing::debug!("CORS: No origins configured, allowing all");
-                return true;
-            }
-            cors_origins.iter().any(|o| o == origin)
-        })
-        .allow_credentials(true)
-        .allow_methods(&[
-            Method::GET,
-            Method::POST,
-            Method::PUT,
-            Method::DELETE,
-            Method::OPTIONS,
-            Method::HEAD,
-            Method::PATCH,
-        ])
-        .allow_headers(vec!["Content-Type", "Authorization", TIMEOUT_HEADER])
-        .expose_headers(vec!["Accept"])
-        .max_age(SETTINGS.bichon_cors_max_age);
-
     let app_logic = Route::new()
         .nest("/api-docs/swagger", swagger)
         .nest("/api-docs/redoc", redoc)
@@ -128,10 +105,12 @@ pub fn build_routes() -> impl Endpoint {
         .nest("/api/v1/features", get(get_features))
         .nest("/api/status", get(get_status))
         .nest("/api/login", post(login))
-.nest("/api/auth/oidc/login", get(oidc_login))
+        .nest("/api/auth/oidc/login", get(oidc_login))
         .nest("/api/auth/oidc/callback", get(oidc_callback))
         .nest("/api/auth/oidc/handoff", post(oidc_handoff))
+        .nest("/api/auth/logout", post(logout))
         .nest("/api/auth/mfa/verify", post(mfa_verify))
+        .nest("/api/auth/password/change", post(change_password))
         .at(
             "/api/v1/exports/download/:ticket",
             get(crate::rest::api::export::download_export_ticket_handler),
@@ -146,9 +125,17 @@ pub fn build_routes() -> impl Endpoint {
         // `/api/status`, which is intentionally 503 in maintenance mode.
         .at("/healthz", get(health::healthz))
         .nest(&SETTINGS.bichon_base_url, app_logic)
-        .with(cors)
+        .with(cors_middleware(
+            SETTINGS.bichon_cors_origins.clone(),
+            SETTINGS.bichon_cors_max_age,
+        ))
+        // Outer of CORS: same-origin requests drop `Origin` and are treated as
+        // non-CORS, so a strict policy never rejects the WebUI's own requests.
+        .with(SameOriginPassthrough::from_settings())
         .with_if(SETTINGS.bichon_http_compression_enabled, Compression::new())
         .with(CatchPanic::new())
+        // Outermost: even panic and error responses get the hardening headers.
+        .with(SecurityHeaders)
 }
 
 #[cfg(feature = "embed-web")]
@@ -186,18 +173,29 @@ async fn serve_index_with_base() -> impl IntoResponse {
         format!("{}/", raw_base)
     };
 
+    // The bootstrap script is inline, so the strict application CSP would
+    // block it. Bind it to a per-response nonce instead of relaxing
+    // `script-src` to `'unsafe-inline'`.
+    let nonce = security_headers::new_nonce();
     let inject_content = format!(
-        r#"<base href="{}"><script>window.__BICHON_BASE__ = '{}';</script>"#,
-        base_href, raw_base
+        r#"<base href="{}"><script nonce="{}">window.__BICHON_BASE__ = '{}';</script>"#,
+        base_href, nonce, raw_base
     );
 
     html = html.replace("<head>", &format!("<head>{}", inject_content));
     poem::Response::builder()
         .content_type("text/html; charset=utf-8")
+        .header(
+            http::header::CONTENT_SECURITY_POLICY,
+            security_headers::index_csp(&nonce),
+        )
         .body(html)
 }
 
 pub async fn start_http_server() -> BichonResult<()> {
+    // Log the effective client-IP trust mode once, before the first request.
+    crate::common::client_ip::init();
+
     let listener = TcpListener::bind((
         SETTINGS.bichon_bind_ip.clone().unwrap_or("0.0.0.0".into()),
         SETTINGS.bichon_http_port as u16,

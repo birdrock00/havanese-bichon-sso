@@ -129,7 +129,7 @@ impl UsersApi {
         &self,
         id: Path<u64>,
         context: WrappedContext,
-    ) -> ApiResult<Json<Vec<AccessTokenModel>>> {
+    ) -> ApiResult<Json<Vec<bichon_core::token::view::AccessTokenResp>>> {
         let target_user_id = id.0;
         let tokens = AccessTokenModel::get_user_api_tokens(target_user_id)?;
         if context.user.id == target_user_id {
@@ -195,7 +195,9 @@ impl UsersApi {
             update_data.account_access_map = None;
             update_data.acl = None;
         }
-        UserModel::update(target_id, update_data)?;
+        // An administrator resetting someone else's password must sign that
+        // account out; a user editing their own profile keeps the session.
+        UserModel::update(target_id, update_data, current_user_id != target_id)?;
         let target_username = UserModel::find(target_id)?
             .map(|u| u.username)
             .unwrap_or_else(|| format!("user-{target_id}"));

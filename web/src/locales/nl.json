@@ -692,7 +692,6 @@
     "volumeTrend": "Volume in de loop van de tijd"
   },
   "apiDocs": {
-    "choosePreferredType": "Kies uw voorkeurstype API-documentatie",
     "downloadSpecYAML": "Download Spec YAML",
     "openAPIExplorer": "OpenAPI Explorer",
     "reDoc": "ReDoc",
@@ -700,6 +699,10 @@
     "swaggerUI": "Swagger UI"
   },
   "apiTokens": {
+    "created": {
+      "title": "Toegangstoken aangemaakt",
+      "warning": "Kopieer het nu. Dit token wordt slechts één keer getoond; ben je het kwijt, verwijder het en maak een nieuw aan."
+    },
     "deleteDialog": {
       "cancel": "Annuleren",
       "confirm": "Verwijderen",
@@ -749,6 +752,7 @@
       "neverExpires": "Verloopt nooit",
       "neverLabel": "Nooit",
       "neverUsed": "Nooit",
+      "prefixNotice": "Om veiligheidsredenen wordt het volledige token alleen bij aanmaken getoond. Daarna wordt alleen dit voorvoegsel bewaard ter identificatie.",
       "statusActive": "Actief",
       "statusExpired": "Verlopen",
       "tokenLabel": "Token",
@@ -975,6 +979,7 @@
       "timestampAnchored": "Merkle-wortel voorzien van tijdstempel",
       "userCreated": "Gebruiker aangemaakt",
       "userLogin": "Gebruikersinlog",
+      "userLogout": "Afmelden van gebruiker",
       "userRemoved": "Gebruiker verwijderd",
       "userUpdated": "Gebruiker bijgewerkt"
     },
@@ -996,6 +1001,9 @@
   },
   "auth": {
     "areYouSureYouWantToLogOut": "Weet u zeker dat u wilt uitloggen?",
+    "changePasswordDescription": "Het standaardwachtwoord van de beheerder is nog in gebruik. Stel een nieuw wachtwoord in om door te gaan.",
+    "changePasswordTitle": "Nieuw beheerderswachtwoord instellen",
+    "confirmPassword": "Nieuw wachtwoord bevestigen",
     "invalidPassword": "Ongeldig wachtwoord. Probeer het opnieuw.",
     "ldapLogin": "Aanmelden met LDAP",
     "localLogin": "Aanmelden met uw lokale account",
@@ -1006,9 +1014,12 @@
     "mfaCodeRequired": "Voer de 6-cijferige code van uw authenticator-app in",
     "mfaLoginDesc": "Voer de 6-cijferige code uit uw authenticator-app in om het inloggen te voltooien",
     "mfaVerify": "Verifiëren",
+    "newPassword": "Nieuw wachtwoord",
     "password": "Wachtwoord",
+    "passwordsDoNotMatch": "Wachtwoorden komen niet overeen",
     "sessionExpired": "Sessie verlopen!",
     "sessionExpiredDesc": "Uw sessie is beëindigd vanwege inactiviteit. Log opnieuw in om door te gaan.",
+    "setPassword": "Wachtwoord instellen",
     "signInDescription": "Voer je aanmeldgegevens in om door te gaan.",
     "signInTitle": "Meld je aan bij je account",
     "somethingWentWrong": "Er is iets fout gegaan",
@@ -1752,7 +1763,6 @@
     "copied": "Gekopieerd naar klembord",
     "copyFailed": "Kopiëren mislukt",
     "copyMachineId": "Kopieer machine-ID",
-    "description": "Bekijk uw huidige licentiegegevens en werk inloggegevens bij.",
     "edition": "Editie",
     "features": "Functies",
     "forbidden": "Licentiebeheer is alleen beschikbaar in de Pro-editie.",
@@ -1773,7 +1783,6 @@
     "statusTrialExpired": "Proefperiode verlopen",
     "statusUpdateExpired": "Updates verlopen",
     "statusValid": "Geldig",
-    "title": "Licentiebeheer",
     "trialDays": "Proefdagen",
     "trialDaysRemaining": "Nog {{days}} dagen",
     "updatesUntil": "Updates tot",
@@ -2613,7 +2622,6 @@
       "breakGlassHint": "Wat er gebeurt als de goedkeurder niet bereikbaar is: na deze wachttijd mag een system:root-beheerder een verzoek alleen goedkeuren. De overbrugging wordt als zodanig vastgelegd in het auditlogboek.",
       "breakGlassMinHours": "Overbrugging beschikbaar na (uren wachten)",
       "breakGlassMinHoursHint": "De vertraging is de controle, niet een belemmering ervan: ze garandeert dat de normale tweepersoonsweg eerst zijn kans kreeg. 0 gebruikt de standaardwaarde van 1 uur.",
-      "description": "Vereist twee personen voor onomkeerbare handelingen: de een vraagt aan, een ander keurt goed en pas dan gebeurt het. Standaard uit.",
       "destructiveHint": "Als u dit inschakelt, heeft elke dergelijke verwijdering een tweede persoon nodig — ook het verwijderen van één bericht.",
       "enabled": "Dual control ingeschakeld",
       "enabledHint": "Indien uit gedraagt elke onderstaande handeling zich precies als voorheen. Er wordt niets in de wachtrij geplaatst.",
@@ -2638,13 +2646,11 @@
       "revocationHint": "Als dit aanstaat, kan een token pas worden ingetrokken nadat een tweede persoon het goedkeurt — ook wanneer een gebruiker zijn eigen gecompromitteerde token intrekt.",
       "save": "Configuratie opslaan",
       "saveFailed": "Opslaan van de configuratie van dual control mislukt",
-      "saved": "Configuratie van dual control opgeslagen",
-      "title": "Dual control"
+      "saved": "Configuratie van dual control opgeslagen"
     },
     "authUrl": "Auth Url",
     "branding": {
       "companyName": "Bedrijfsnaam",
-      "description": "Pas het logo, de bedrijfsnaam en slogan aan die worden weergegeven op de inlogpagina, zijbalk en browsertab",
       "forbidden": "Huisstijl vereist system:root of user:manage machtiging",
       "loadFailed": "Huisstijl laden mislukt",
       "logo": "Logo",
@@ -2662,7 +2668,6 @@
       "saved": "Huisstijl opgeslagen",
       "tagline": "Slogan",
       "taglinePlaceholder": "bijv. Zelf-gehost e-mailarchiveringsplatform",
-      "title": "Huisstijl",
       "uploadLogo": "Logo uploaden"
     },
     "changePasswordForFutureLogins": "Wijzig wachtwoord voor toekomstige logins.",
@@ -2701,10 +2706,6 @@
     "filterProxy": "Filter Proxy...",
     "general": "Algemeen",
     "generateNewToken": "Genereer nieuw token, het oude verloopt onmiddellijk.",
-    "header": {
-      "description": "Beheer uw profiel en bekijk systeemconfiguraties.",
-      "title": "Instellingen"
-    },
     "host": "Host",
     "id": "Id",
     "invalidPassword": "Ongeldig wachtwoord",
@@ -2722,7 +2723,6 @@
       "saved": "SMTP-journalingconfiguratie opgeslagen",
       "target": "Journal-doeladres",
       "targetHint": "Het adres waarop uw journalregel aflevert. Bij het opslaan van deze configuratie wordt het bijbehorende archiefaccount aangemaakt (beheerdersrechten vereist) — het adres hoeft niet als mailbox te bestaan.",
-      "title": "SMTP-journaling",
       "tlsHint": "De SMTP-listener moet zijn ingeschakeld (BICHON_ENABLE_SMTP) en op STARTTLS of TLS zijn ingesteld (BICHON_SMTP_ENCRYPTION); zonder versleuteling wordt elke journalllevering geweigerd."
     },
     "lastAccess": "Laatste Toegang",
@@ -2771,7 +2771,6 @@
       "testOk": "Verbonden en de basis-DN is doorzoekbaar.",
       "testing": "Testen…",
       "timeout": "Time-out (seconden)",
-      "title": "LDAP / Active Directory",
       "userFilter": "Zoekfilter voor gebruikers",
       "userFilterHint": "{username} wordt vervangen door wat de gebruiker typt. Het filter moet precies één item raken.",
       "usernameAttribute": "Gebruikersnaamattribuut"
@@ -2786,7 +2785,6 @@
       "copied": "Gekopieerd naar klembord",
       "copy": "Kopiëren",
       "copyFailed": "Kopiëren mislukt",
-      "description": "Voeg een eenmalige code toe van uw authenticator-app als extra beveiligingslaag",
       "disable": "Tweefactorauthenticatie uitschakelen",
       "disableCode": "Voer uw huidige code of een herstelcode in om uit te schakelen",
       "disabled": "Tweefactorauthenticatie uitgeschakeld",
@@ -2807,7 +2805,6 @@
       "recoveryTitle": "Herstelcodes",
       "recoveryWarning": "Bewaar deze eenmalige codes op een veilige plek. Elke code kan een keer worden gebruikt om in te loggen als u geen toegang meer heeft tot uw authenticator-app",
       "ssoNote": "Uw organisatie gebruikt SSO. 2FA hier is alleen van toepassing op wachtwoordlogin; SSO-sessies worden beveiligd door uw identiteitsprovider",
-      "title": "Tweefactorauthenticatie",
       "useAuthenticatorCode": "Gebruik een authenticatiecode",
       "useRecoveryCode": "Gebruik in plaats daarvan een herstelcode"
     },
@@ -2910,12 +2907,11 @@
       "catExport": "Exporteren",
       "catExportHint": "export.*, email.exported",
       "catLogin": "Aanmelden",
-      "catLoginHint": "user.login, ldap.*, sso.*, mfa.*",
+      "catLoginHint": "user.login, user.logout, ldap.*, sso.*, mfa.*",
       "catRepair": "Herstellen",
       "catRepairHint": "email.repaired",
       "categories": "Gebeurteniscategorieën",
       "clearSecret": "Wissen",
-      "description": "Stuurt auditgebeurtenissen door naar een extern SIEM (Splunk, Elasticsearch, QRadar…) als JSON, ondertekend met een HMAC-SHA256-handtekening.",
       "enabled": "Doorsturen ingeschakeld",
       "enabledHint": "Wanneer ingeschakeld, worden overeenkomende auditgebeurtenissen naar de webhook-URL gestuurd.",
       "forbidden": "SIEM-doorsturen vereist de Enterprise-editie en de machtiging system:root of user:manage.",
@@ -2943,7 +2939,6 @@
       "testFailed": "Testgebeurtenis mislukt",
       "testMapping": "Payload voorvertonen",
       "testOk": "Testgebeurtenis bezorgd (HTTP {{status}})",
-      "title": "SIEM-webhook",
       "url": "Webhook-URL"
     },
     "sso": {
@@ -2984,8 +2979,7 @@
       "technicalDetails": "Technische details",
       "test": "Verbinding testen",
       "testFailed": "Verbindingstest mislukt",
-      "testOk": "Verbinding geslaagd",
-      "title": "Single Sign-On (OIDC)"
+      "testOk": "Verbinding geslaagd"
     },
     "theRootPasswordHasBeenReset": "Het root-wachtwoord is gereset",
     "theRootTokenHasBeenReset": "Het root-token is gereset",
@@ -3020,8 +3014,17 @@
     "notifications": "Systeemmeldingen"
   },
   "systemConfig": {
-    "pageDescription": "Deze parameters worden geïnitialiseerd via CLI-flags of omgevingsvariabelen. Ze zijn alleen-lezen.",
-    "pageTitle": "Systeemconfiguraties",
+    "runtime": {
+      "desc": "Runtimewaarden worden in de database opgeslagen en gaan vóór de startconfiguratie; gevoelige velden worden vastgezet door een expliciete startwaarde en alleen-lezen getoond. Wijzigingen aan listeners gelden na een herstart.",
+      "invalid": "Sommige waarden vallen buiten het toegestane bereik. Controleer de gemarkeerde velden.",
+      "lockedByStartup": "Beheerd door de startconfiguratie. Wijzig de omgevingsvariabele of CLI-optie en herstart.",
+      "resetDone": "Runtime-overschrijvingen gewist",
+      "restartRequired": "Herstart de dienst om de SMTP- en synchronisatie-instellingen toe te passen.",
+      "sanitizeEmailHtmlHelp": "Reinigt HTML-e-mailinhoud op de server vóór de preview met een allowlist: lay-out, tabellen en stijlen blijven behouden; scripts, frames en formulieren worden verwijderd. Alleen uitschakelen als een bericht verkeerd wordt weergegeven.",
+      "saved": "Runtime-instellingen opgeslagen",
+      "title": "Runtime-instellingen",
+      "trustedProxiesHelp": "IP's of CIDR-blokken van reverse proxies waarvan de X-Forwarded-For-, Forwarded- of X-Real-IP-headers worden vertrouwd. Laat leeg als Bichon direct bereikbaar is; een expliciete BICHON_TRUSTED_PROXIES gaat vóór dit veld."
+    },
     "sections": {
       "cors": {
         "desc": "Cross-origin toegangsregels",

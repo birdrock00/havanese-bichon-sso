@@ -692,7 +692,6 @@
     "volumeTrend": "Volume au fil du temps"
   },
   "apiDocs": {
-    "choosePreferredType": "Choisissez votre type de documentation API préféré",
     "downloadSpecYAML": "Télécharger la Spécification YAML",
     "openAPIExplorer": "Explorateur OpenAPI",
     "reDoc": "ReDoc",
@@ -700,6 +699,10 @@
     "swaggerUI": "Swagger UI"
   },
   "apiTokens": {
+    "created": {
+      "title": "Jeton d'accès créé",
+      "warning": "Copiez-le maintenant. Ce jeton ne s'affiche qu'une seule fois ; en cas de perte, supprimez-le et créez-en un nouveau."
+    },
     "deleteDialog": {
       "cancel": "Annuler",
       "confirm": "Supprimer",
@@ -749,6 +752,7 @@
       "neverExpires": "N'expire jamais",
       "neverLabel": "Jamais",
       "neverUsed": "Jamais",
+      "prefixNotice": "Pour des raisons de sécurité, le jeton complet n'est affiché qu'à sa création. Seul ce préfixe est conservé pour l'identification.",
       "statusActive": "Actif",
       "statusExpired": "Expiré",
       "tokenLabel": "Jeton",
@@ -975,6 +979,7 @@
       "timestampAnchored": "Racine de Merkle horodatée",
       "userCreated": "Utilisateur créé",
       "userLogin": "Connexion utilisateur",
+      "userLogout": "Déconnexion de l'utilisateur",
       "userRemoved": "Utilisateur supprimé",
       "userUpdated": "Utilisateur mis à jour"
     },
@@ -996,6 +1001,9 @@
   },
   "auth": {
     "areYouSureYouWantToLogOut": "Êtes-vous sûr de vouloir vous déconnecter ?",
+    "changePasswordDescription": "Le mot de passe administrateur par défaut est toujours utilisé. Définissez un nouveau mot de passe pour continuer.",
+    "changePasswordTitle": "Définir un nouveau mot de passe administrateur",
+    "confirmPassword": "Confirmer le nouveau mot de passe",
     "invalidPassword": "Mot de passe non valide. Veuillez réessayer.",
     "ldapLogin": "Se connecter avec LDAP",
     "localLogin": "Se connecter avec votre compte local",
@@ -1006,9 +1014,12 @@
     "mfaCodeRequired": "Veuillez saisir le code à 6 chiffres de votre application d'authentification",
     "mfaLoginDesc": "Saisissez le code à 6 chiffres affiché dans votre application d'authentification pour terminer la connexion",
     "mfaVerify": "Vérifier",
+    "newPassword": "Nouveau mot de passe",
     "password": "Mot de passe",
+    "passwordsDoNotMatch": "Les mots de passe ne correspondent pas",
     "sessionExpired": "Session expirée !",
     "sessionExpiredDesc": "Votre session a été fermée en raison de l'inactivité. Veuillez vous reconnecter pour continuer.",
+    "setPassword": "Définir le mot de passe",
     "signInDescription": "Saisissez vos identifiants pour continuer.",
     "signInTitle": "Connectez-vous à votre compte",
     "somethingWentWrong": "Quelque chose s'est mal passé",
@@ -1752,7 +1763,6 @@
     "copied": "Copié dans le presse-papiers",
     "copyFailed": "Échec de la copie",
     "copyMachineId": "Copier l'identifiant de machine",
-    "description": "Affichez les détails de votre licence actuelle et mettez à jour les informations d'identification.",
     "edition": "Édition",
     "features": "Fonctionnalités",
     "forbidden": "La gestion des licences est disponible uniquement dans l'édition Pro.",
@@ -1773,7 +1783,6 @@
     "statusTrialExpired": "Période d'essai expirée",
     "statusUpdateExpired": "Mises à jour expirées",
     "statusValid": "Valide",
-    "title": "Gestion des licences",
     "trialDays": "Jours d'essai",
     "trialDaysRemaining": "{{days}} jours restants",
     "updatesUntil": "Mises à jour jusqu'au",
@@ -2613,7 +2622,6 @@
       "breakGlassHint": "Ce qui se passe lorsque l'approbateur est injoignable : après ce délai, un administrateur system:root peut approuver une demande seul. La dérogation est enregistrée comme telle dans le journal d'audit.",
       "breakGlassMinHours": "Dérogation disponible après (heures d'attente)",
       "breakGlassMinHoursHint": "Le délai est le contrôle, non un obstacle : il garantit que la voie normale à deux personnes a eu sa chance d'abord. 0 utilise la valeur par défaut d'une heure.",
-      "description": "Exige deux personnes pour les opérations irréversibles : l'une demande, une autre approuve, et seulement alors l'opération a lieu. Désactivé par défaut.",
       "destructiveHint": "Activer ceci fait que chaque suppression de ce type nécessite une seconde personne — y compris la suppression d'un seul message.",
       "enabled": "Double contrôle activé",
       "enabledHint": "Lorsque désactivé, chaque opération ci-dessous se comporte exactement comme avant. Rien n'est mis en file d'attente.",
@@ -2638,13 +2646,11 @@
       "revocationHint": "Si cette option est active, un jeton ne peut être révoqué qu'après l'approbation d'une seconde personne — y compris lorsqu'un utilisateur révoque son propre jeton compromis.",
       "save": "Enregistrer la configuration",
       "saveFailed": "Échec de l'enregistrement de la configuration du double contrôle",
-      "saved": "Configuration du double contrôle enregistrée",
-      "title": "Double contrôle"
+      "saved": "Configuration du double contrôle enregistrée"
     },
     "authUrl": "URL d'Autorisation",
     "branding": {
       "companyName": "Nom de l'entreprise",
-      "description": "Personnalisez le logo, le nom de l'entreprise et le slogan affichés sur la page de connexion, la barre latérale et l'onglet du navigateur",
       "forbidden": "L'image de marque nécessite une autorisation system:root ou user:manage",
       "loadFailed": "Échec du chargement de l'image de marque",
       "logo": "Logo",
@@ -2662,7 +2668,6 @@
       "saved": "Image de marque enregistrée",
       "tagline": "Slogan",
       "taglinePlaceholder": "ex. Plateforme d'archivage d'emails auto-hébergée",
-      "title": "Image de marque",
       "uploadLogo": "Télécharger le logo"
     },
     "changePasswordForFutureLogins": "Change le mot de passe pour les futures connexions.",
@@ -2701,10 +2706,6 @@
     "filterProxy": "Filtrer les Proxys...",
     "general": "Général",
     "generateNewToken": "Génère un nouveau jeton, l'ancien expirera immédiatement.",
-    "header": {
-      "description": "Gérez votre profil et consultez les configurations système.",
-      "title": "Paramètres"
-    },
     "host": "Hôte",
     "id": "Id",
     "invalidPassword": "Mot de passe non valide",
@@ -2722,7 +2723,6 @@
       "saved": "Configuration de journalisation SMTP enregistrée",
       "target": "Adresse de journalisation",
       "targetHint": "L'adresse à laquelle votre règle de journalisation remet les messages. L'enregistrement de cette configuration crée le compte d'archive correspondant (droits administrateur requis) — l'adresse n'a pas besoin d'exister comme boîte aux lettres.",
-      "title": "Journalisation SMTP",
       "tlsHint": "L'écouteur SMTP doit être activé (BICHON_ENABLE_SMTP) et configuré en STARTTLS ou TLS (BICHON_SMTP_ENCRYPTION) ; sans chiffrement, toute remise de journal est refusée."
     },
     "lastAccess": "Dernier Accès",
@@ -2771,7 +2771,6 @@
       "testOk": "Connexion établie et le DN de base est interrogeable.",
       "testing": "Test en cours…",
       "timeout": "Délai d'expiration (secondes)",
-      "title": "LDAP / Active Directory",
       "userFilter": "Filtre de recherche utilisateur",
       "userFilterHint": "{username} est remplacé par la saisie de l'utilisateur. Le filtre doit correspondre à une seule entrée.",
       "usernameAttribute": "Attribut du nom d'utilisateur"
@@ -2786,7 +2785,6 @@
       "copied": "Copié dans le presse-papiers",
       "copy": "Copier",
       "copyFailed": "Échec de la copie",
-      "description": "Ajoutez un code à usage unique de votre application d'authentification comme couche de sécurité supplémentaire",
       "disable": "Désactiver l'authentification à deux facteurs",
       "disableCode": "Entrez votre code actuel ou un code de récupération pour désactiver",
       "disabled": "Authentification à deux facteurs désactivée",
@@ -2807,7 +2805,6 @@
       "recoveryTitle": "Codes de récupération",
       "recoveryWarning": "Conservez ces codes à usage unique dans un endroit sûr. Chaque code peut être utilisé une fois pour vous connecter si vous perdez l'accès à votre application d'authentification",
       "ssoNote": "Votre organisation utilise l'authentification unique (SSO). La 2FA ici s'applique uniquement à la connexion par mot de passe",
-      "title": "Authentification à deux facteurs",
       "useAuthenticatorCode": "Utiliser un code d’authentification",
       "useRecoveryCode": "Utiliser plutôt un code de récupération"
     },
@@ -2910,12 +2907,11 @@
       "catExport": "Exportation",
       "catExportHint": "export.*, email.exported",
       "catLogin": "Connexion",
-      "catLoginHint": "user.login, ldap.*, sso.*, mfa.*",
+      "catLoginHint": "user.login, user.logout, ldap.*, sso.*, mfa.*",
       "catRepair": "Réparation",
       "catRepairHint": "email.repaired",
       "categories": "Catégories d'événements",
       "clearSecret": "Effacer",
-      "description": "Transmet les événements d'audit à un SIEM externe (Splunk, Elasticsearch, QRadar…) au format JSON signé avec une signature HMAC-SHA256.",
       "enabled": "Transmission activée",
       "enabledHint": "Lorsqu'il est activé, les événements d'audit correspondants sont envoyés à l'URL du webhook.",
       "forbidden": "La transmission SIEM nécessite l'édition Enterprise et la permission system:root ou user:manage.",
@@ -2943,7 +2939,6 @@
       "testFailed": "Échec de l'événement de test",
       "testMapping": "Aperçu de la charge utile",
       "testOk": "Événement de test livré (HTTP {{status}})",
-      "title": "Webhook SIEM",
       "url": "URL du webhook"
     },
     "sso": {
@@ -2984,8 +2979,7 @@
       "technicalDetails": "Détails techniques",
       "test": "Tester la connexion",
       "testFailed": "Échec du test de connexion",
-      "testOk": "Connexion réussie",
-      "title": "Authentification unique (OIDC)"
+      "testOk": "Connexion réussie"
     },
     "theRootPasswordHasBeenReset": "Le mot de passe root a été réinitialisé",
     "theRootTokenHasBeenReset": "Le jeton root a été réinitialisé",
@@ -3020,8 +3014,17 @@
     "notifications": "Notifications système"
   },
   "systemConfig": {
-    "pageDescription": "Ces paramètres sont initialisés via des drapeaux CLI ou des variables d'environnement. Ils sont en lecture seule pour garantir la cohérence de l'environnement.",
-    "pageTitle": "Configurations au niveau système",
+    "runtime": {
+      "desc": "Les valeurs d'exécution sont stockées dans la base et priment sur la configuration de démarrage ; les champs sensibles sont figés par une valeur de démarrage explicite et affichés en lecture seule. Les changements de listener s'appliquent après redémarrage.",
+      "invalid": "Certaines valeurs sont hors limites. Vérifiez les champs signalés.",
+      "lockedByStartup": "Contrôlé par la configuration de démarrage. Modifiez la variable d'environnement ou l'option CLI, puis redémarrez.",
+      "resetDone": "Surcharges d'exécution supprimées",
+      "restartRequired": "Redémarrez le service pour appliquer les paramètres SMTP et de synchronisation.",
+      "sanitizeEmailHtmlHelp": "Nettoie le corps HTML des e-mails côté serveur avant l’aperçu à l’aide d’une liste blanche : la mise en page, les tableaux et les styles sont conservés ; les scripts, cadres et formulaires sont supprimés. Ne désactivez que si un message s’affiche mal.",
+      "saved": "Paramètres d'exécution enregistrés",
+      "title": "Paramètres d'exécution",
+      "trustedProxiesHelp": "Adresses IP ou blocs CIDR des proxys inverses dont les en-têtes X-Forwarded-For, Forwarded ou X-Real-IP sont approuvés. Laissez vide si Bichon est exposé directement. Un BICHON_TRUSTED_PROXIES explicite prime sur ce champ."
+    },
     "sections": {
       "cors": {
         "desc": "Règles d'accès cross-origin",

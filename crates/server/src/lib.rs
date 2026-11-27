@@ -36,10 +36,7 @@ use bichon_core::{
     logger,
     migrate::check_data_status,
     raise_error,
-    settings::{
-        cli::SETTINGS,
-        dir::{DataDirManager, DATA_DIR_MANAGER},
-    },
+    settings::dir::{DataDirManager, DATA_DIR_MANAGER},
     store::{
         blob::BLOB_MANAGER,
         tantivy::{
@@ -89,7 +86,7 @@ pub async fn run() -> BichonResult<()> {
             error!("Available migration options:");
             error!("  - Legacy v0.3.7 → v2.x (via v1.x)");
             error!("  - v1.x (Fjall) → v2.x (bichon-blob)");
-            error!("Documentation: https://github.com/rustmailer/bichon/wiki");
+            error!("Documentation: https://bichon.rustmailer.com/docs/migration");
             // Do NOT exit here: under Docker an exited container cannot be
             // `docker exec`-ed into, which is the only practical way to run
             // the interactive bichon-admin migration. Stay in maintenance
@@ -104,7 +101,7 @@ pub async fn run() -> BichonResult<()> {
                     "Other installs: run `./bichon-admin` from the install directory.".to_string(),
                     "Both migrations are non-destructive: legacy files are never modified.".to_string(),
                     "After the migration completes, restart the service (e.g. `docker restart <bichon-container>`).".to_string(),
-                    "Documentation: https://github.com/rustmailer/bichon/wiki".to_string(),
+                    "Documentation: https://bichon.rustmailer.com/docs/migration".to_string(),
                 ],
             )
             .await;
@@ -165,7 +162,7 @@ pub async fn run() -> BichonResult<()> {
 
     let periodic_tasks = PeriodicTasks::setup();
     let mut smtp_service: Option<SmtpServer> = None;
-    if SETTINGS.bichon_enable_smtp {
+    if bichon_core::settings::runtime::smtp_enabled() {
         info!("SMTP service is enabled, starting...");
         match start_smtp_server().await {
             Ok(server) => {

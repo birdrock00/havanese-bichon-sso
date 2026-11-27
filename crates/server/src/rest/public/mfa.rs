@@ -5,13 +5,14 @@
 // token. This endpoint validates the 6-digit code (or a one-time recovery
 // code) and, on success, issues the real WebUI token.
 
-use bichon_core::database::{delete_impl, find_impl, manager::DB_MANAGER};
+use bichon_core::database::{manager::DB_MANAGER, MemDbModel};
 use bichon_core::ext::event_bus::{emit, Event};
 use bichon_core::token::{AccessTokenModel, TokenType};
-use bichon_core::users::{LoginResult, UserModel};
+use bichon_core::users::{LoginResult, UserModel, DEFAULT_ADMIN_USER_ID};
 use bichon_core::utils::rate_limit::LOGIN_RATE_LIMITER_MANAGER;
-use poem::web::{Json, RealIp};
-use poem::{handler, FromRequest, IntoResponse, Request, Response};
+use crate::common::client_ip;
+use poem::web::Json;
+use poem::{handler, IntoResponse, Request, Response};
 use serde::Deserialize;
 use tracing::error;
 
@@ -46,10 +47,7 @@ fn failure(message: &str) -> Response {
 
 #[handler]
 pub async fn mfa_verify(payload: Json<MfaVerifyPayload>, req: &Request) -> Response {
-    let ip = RealIp::from_request_without_body(req)
-        .await
-        .ok()
-        .and_then(|r| r.0);
+    let ip = client_ip::client_ip(req);
     if let Some(ip_addr) = &ip {
         if LOGIN_RATE_LIMITER_MANAGER
             .check(&ip_addr.to_string())
@@ -69,7 +67,7 @@ pub async fn mfa_verify(payload: Json<MfaVerifyPayload>, req: &Request) -> Respo
         return failure("Missing challenge or verification code.");
     }
 
-    let token = match find_impl::<AccessTokenModel>(DB_MANAGER.db(), &challenge) {
+    let token = match AccessTokenModel::find_by_secret(&challenge) {
         Ok(Some(token)) => token,
         _ => return failure("Invalid or expired verification challenge."),
     };
@@ -101,7 +99,35 @@ pub async fn mfa_verify(payload: Json<MfaVerifyPayload>, req: &Request) -> Respo
     }
 
     // Consume the one-time challenge regardless of which factor succeeded.
-    let _ = delete_impl::<AccessTokenModel>(DB_MANAGER.db(), &challenge);
+    let _ = bichon_core::database::delete_impl::<AccessTokenModel>(
+        DB_MANAGER.db(),
+        &token.key(),
+    );
+
+    // The second factor is verified; if the administrator is still on the
+    // default password, grant only a password-change ticket, never a session.
+    if user.id == DEFAULT_ADMIN_USER_ID && UserModel::default_admin_password_active() {
+        return match AccessTokenModel::new_password_change_ticket(user.id) {
+            Ok(ticket) => login_result_response(&LoginResult {
+                success: true,
+                error_message: None,
+                access_token: None,
+                theme: user.theme.clone(),
+                language: user.language.clone(),
+                mfa_required: false,
+                mfa_challenge: None,
+                must_change_password: true,
+                change_ticket: Some(ticket),
+            }),
+            Err(e) => {
+                error!(
+                    "MFA login failed to issue password change ticket: {:#?}",
+                    e
+                );
+                failure("Failed to issue password change ticket.")
+            }
+        };
+    }
 
     let new_token = match AccessTokenModel::reset_webui_token(user.id) {
         Ok(token) => token,
@@ -126,6 +152,8 @@ pub async fn mfa_verify(payload: Json<MfaVerifyPayload>, req: &Request) -> Respo
         language: user.language.clone(),
         mfa_required: false,
         mfa_challenge: None,
+        must_change_password: false,
+        change_ticket: None,
     };
     login_result_response(&result)
 }
