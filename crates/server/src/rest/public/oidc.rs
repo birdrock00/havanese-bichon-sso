@@ -146,8 +146,7 @@ pub async fn oidc_callback(Query(params): Query<OidcCallbackParams>) -> Result<R
 
     // Mint a fresh WebUI token for this session and persist it directly so we
     // do not clobber a concurrent password login for the same user.
-    let token = AccessTokenModel::new_webui_token(user.id);
-    let token_str = token.token.clone();
+    let (token, token_str) = AccessTokenModel::new_webui_token(user.id);
     if let Err(e) = insert_impl(DB_MANAGER.db(), token) {
         error!("Failed to persist OIDC-issued WebUI token: {}", e);
         return Ok(redirect_login_error(
