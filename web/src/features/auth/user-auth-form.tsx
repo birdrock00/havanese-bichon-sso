@@ -28,7 +28,7 @@ import {
 } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { cn, toSearchParams } from '@/lib/utils'
+import { cn } from '@/lib/utils'
 import { getFormSchema, type LoginFormValues } from './schema'
 import {
   Form,
@@ -41,12 +41,14 @@ import {
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/password-input'
 import { OtpInput } from '@/components/otp-input'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { setToken } from '@/stores/authStore'
+import { clearSessionState } from '@/lib/session'
+import { rememberNavLayout } from '@/context/nav-layout-context'
 import { toast } from '@/hooks/use-toast'
 import { AxiosError } from 'axios'
 import { ToastAction } from '@/components/ui/toast'
-import { useLocation, useNavigate } from '@tanstack/react-router'
+import { useNavigate } from '@tanstack/react-router'
 import { Button } from '@/components/button'
 import { useTranslation } from 'react-i18next'
 import i18n from '@/i18n'
@@ -140,8 +142,10 @@ export function UserAuthForm({
   const [isLoading, setIsLoading] = useState(false)
   const [mfaChallenge, setMfaChallenge] = useState<string | null>(null)
   const { setTheme } = useTheme();
+  const queryClient = useQueryClient()
   const navigate = useNavigate()
   const { t } = useTranslation()
+<<<<<<< HEAD
   const { search } = useLocation();
   // The fork's three sign-in params (`redirect`, `local`, `sso_error`) are not
   // declared in a route `validateSearch`, and the router hands the component an
@@ -162,6 +166,8 @@ export function UserAuthForm({
   const redirect = searchParams.get('redirect') || '/';
   const localOnly = searchParams.get('local') === '1';
   const ssoError = searchParams.get('sso_error');
+=======
+>>>>>>> upstream/main
 
   // `ssoEnabled` folds in the fork's community `oidc_enabled`; `isPro` keeps
   // upstream's Pro/Enterprise SSO button behaviour.
@@ -283,6 +289,9 @@ export function UserAuthForm({
     }
 
     if (result.success && result.access_token) {
+      // A new login must never inherit the previous account's cached data.
+      clearSessionState(queryClient)
+      rememberNavLayout(result.nav_layout)
       setToken(result);
 
       if (isTheme(result.theme)) {
@@ -293,7 +302,7 @@ export function UserAuthForm({
         i18n.changeLanguage(result.language);
       }
 
-      navigate({ to: redirect });
+      navigate({ to: '/' });
     }
   }
 

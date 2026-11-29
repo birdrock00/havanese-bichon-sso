@@ -1212,6 +1212,7 @@
     "typeCommandOrSearch": "Zadejte příkaz nebo hledaný výraz..."
   },
   "common": {
+    "account": "Účet",
     "actions": "Akce",
     "add": "Přidat",
     "all": "Vše",
@@ -1219,6 +1220,7 @@
     "back": "Zpět",
     "backToHome": "Zpět na úvod",
     "cancel": "Zrušit",
+    "change_language": "Změnit jazyk",
     "clear": "Vymazat",
     "close": "Zavřít",
     "confirm": "Potvrdit",
@@ -1226,6 +1228,7 @@
     "delete": "Smazat",
     "deleting": "Mazání...",
     "deselectAll": "Zrušit výběr",
+    "documentation": "Dokumentace",
     "edit": "Upravit",
     "empty": "Prázdné",
     "error": "Chyba",
@@ -2238,6 +2241,7 @@
       "identity": "Identity a správa"
     },
     "columns": {
+      "actions": "Akce",
       "created_at": "Vytvořeno",
       "id": "ID",
       "name": "Název",
@@ -2591,12 +2595,18 @@
       },
       "description": {
         "language": "Vyberte jazyk webového rozhraní.",
+        "nav_layout": "Kde se nachází hlavní navigace. Na úzkých obrazovkách se vždy používá postranní panel.",
         "theme": "Zvolte světlý nebo tmavý režim rozhraní.",
         "use_system": "Automaticky přepínat mezi světlou a tmavou verzí zvoleného motivu podle nastavení zařízení."
       },
       "field": {
         "language": "Jazyk",
+        "nav_layout": "Navigace",
         "theme": "Motiv rozhraní"
+      },
+      "nav_layout": {
+        "sidebar": "Postranní panel",
+        "top": "Horní lišta"
       },
       "placeholder": {
         "select_language": "Vyberte jazyk"
@@ -2819,6 +2829,7 @@
         "id": "ID účtu: {{id}}"
       },
       "avatarAlt": "Avatar",
+      "avatarResizeHint": "Velké obrázky se automaticky zmenšují.",
       "button": {
         "permissions": "Oprávnění",
         "update_profile": "Aktualizovat profil",

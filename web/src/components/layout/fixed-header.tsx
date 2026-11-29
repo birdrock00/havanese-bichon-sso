@@ -24,10 +24,13 @@ import { NotificationPopover } from "./notification";
 import { GithubLinkButton } from "./github";
 import { DocsLinkButton } from "./docs";
 import { LanguageSwitch } from "../language-switch";
+import { useIsTopNav } from '@/context/nav-layout-context';
+import { TooltipProvider } from '@/components/ui/tooltip';
 
-export const FixedHeader = () => {
+/** The utility cluster shared by the fixed page header and the top bar. */
+export const HeaderActions = () => {
     return (
-        <Header fixed>
+        <TooltipProvider delayDuration={300}>
             <div className='ml-auto flex items-center space-x-4'>
                 <NotificationPopover />
                 <GithubLinkButton />
@@ -36,6 +39,18 @@ export const FixedHeader = () => {
                 <ThemeSwitch />
                 <ProfileDropdown />
             </div>
+        </TooltipProvider>
+    );
+};
+
+export const FixedHeader = () => {
+    // With a top navigation bar these actions live in that bar instead, and
+    // a fixed page header would only cover the bar's dropdowns.
+    const topNav = useIsTopNav();
+    if (topNav) return null;
+    return (
+        <Header fixed>
+            <HeaderActions />
         </Header>
     );
 };

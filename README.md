@@ -167,7 +167,7 @@ Rust (Tokio, Poem, Tantivy, bichon-blob, memdb) on the backend; React, TypeScrip
 
 ## Roadmap
 
-Planned work is tracked in [GitHub Issues](https://github.com/rustmailer/bichon/issues). Priorities come from the annual [user survey](https://docs.google.com/forms/d/e/1FAIpQLScOlwsiUMfyQPBCLW2MLkygdRmAutEgvXDYPzzvEGPz0HFPXQ/viewform).
+Planned work is tracked in [GitHub Issues](https://github.com/birdrock00/havanese-bichon-sso/issues). Priorities come from the annual [user survey](https://docs.google.com/forms/d/e/1FAIpQLScOlwsiUMfyQPBCLW2MLkygdRmAutEgvXDYPzzvEGPz0HFPXQ/viewform).
 
 ## Contributing
 
@@ -188,6 +188,6 @@ Copyright &copy; 2025–2026 [rustmailer.com](https://rustmailer.com)
 
 ## Contributors
 
-Thanks to everyone who has contributed to Bichon.
+Thanks to everyone who has contributed to havanese-bichon-sso.
 
 [![Contributors](https://contrib.rocks/image?repo=birdrock00/havanese-bichon-sso&max=100)](https://github.com/birdrock00/havanese-bichon-sso/graphs/contributors)
