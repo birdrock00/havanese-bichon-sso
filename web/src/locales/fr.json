@@ -1212,6 +1212,7 @@
     "typeCommandOrSearch": "Tapez une commande ou recherchez..."
   },
   "common": {
+    "account": "Compte",
     "actions": "Actions",
     "add": "Ajouter",
     "all": "Tout",
@@ -1219,6 +1220,7 @@
     "back": "Retour",
     "backToHome": "Retour à l'accueil",
     "cancel": "Annuler",
+    "change_language": "Changer de langue",
     "clear": "Effacer",
     "close": "Fermer",
     "confirm": "Confirmer",
@@ -1226,6 +1228,7 @@
     "delete": "Supprimer",
     "deleting": "Suppression...",
     "deselectAll": "Tout désélectionner",
+    "documentation": "Documentation",
     "edit": "Modifier",
     "empty": "Vide",
     "error": "Erreur",
@@ -1529,6 +1532,8 @@
     "export": "Exporter",
     "exporting": "Exportation en cours…",
     "failed": "Échec de l'exportation",
+    "includeMetadata": "Inclure l'en-tête de métadonnées Bichon",
+    "includeMetadataHint": "Ajoute un en-tête X-Bichon-Metadata pour qu'une réimportation puisse restaurer les dossiers et les étiquettes. Laissez décoché pour conserver chaque message exactement tel qu'il a été archivé.",
     "previewAccounts": "Comptes",
     "previewAttachments": "Pièces jointes",
     "previewEmails": "E-mails",
@@ -2238,6 +2243,7 @@
       "identity": "Identité & Gestion"
     },
     "columns": {
+      "actions": "Actions",
       "created_at": "Créé le",
       "id": "ID",
       "name": "Nom",
@@ -2591,12 +2597,18 @@
       },
       "description": {
         "language": "Choisissez la langue de l'interface web.",
+        "nav_layout": "Emplacement de la navigation principale. Les écrans étroits utilisent toujours la barre latérale.",
         "theme": "Choisissez entre le mode clair ou sombre.",
         "use_system": "Bascule automatiquement entre la version claire et sombre du thème sélectionné selon les paramètres de votre appareil."
       },
       "field": {
         "language": "Langue de l'interface",
+        "nav_layout": "Navigation",
         "theme": "Thème de l'interface"
+      },
+      "nav_layout": {
+        "sidebar": "Barre latérale",
+        "top": "Barre supérieure"
       },
       "placeholder": {
         "select_language": "Choisir une langue"
@@ -2819,6 +2831,7 @@
         "id": "ID du compte : {{id}}"
       },
       "avatarAlt": "Avatar",
+      "avatarResizeHint": "Les images volumineuses sont redimensionnées automatiquement.",
       "button": {
         "permissions": "Autorisations",
         "update_profile": "Mettre à jour le profil",

@@ -1212,6 +1212,7 @@
     "typeCommandOrSearch": "Digite o comando ou pesquisa..."
   },
   "common": {
+    "account": "Conta",
     "actions": "Ações",
     "add": "Adicionar",
     "all": "Tudo",
@@ -1219,6 +1220,7 @@
     "back": "Voltar",
     "backToHome": "Voltar ao Início",
     "cancel": "Cancelar",
+    "change_language": "Alterar idioma",
     "clear": "Limpar",
     "close": "Fechar",
     "confirm": "Confirmar",
@@ -1226,6 +1228,7 @@
     "delete": "Excluir",
     "deleting": "Excluindo...",
     "deselectAll": "Desmarcar tudo",
+    "documentation": "Documentação",
     "edit": "Editar",
     "empty": "Vazio",
     "error": "Erro",
@@ -1529,6 +1532,8 @@
     "export": "Exportar",
     "exporting": "Exportando…",
     "failed": "Falha na exportação",
+    "includeMetadata": "Incluir cabeçalho de metadados do Bichon",
+    "includeMetadataHint": "Adiciona um cabeçalho X-Bichon-Metadata para que uma reimportação possa restaurar pastas e etiquetas. Deixe desativado para manter cada mensagem exatamente como foi arquivada.",
     "previewAccounts": "Contas",
     "previewAttachments": "Anexos",
     "previewEmails": "E-mails",
@@ -2238,6 +2243,7 @@
       "identity": "Identidade e Gestão"
     },
     "columns": {
+      "actions": "Ações",
       "created_at": "Criado em",
       "id": "ID",
       "name": "Nome",
@@ -2591,12 +2597,18 @@
       },
       "description": {
         "language": "Selecione o idioma da interface web.",
+        "nav_layout": "Onde fica a navegação principal. Telas estreitas sempre usam a barra lateral.",
         "theme": "Escolha entre o modo claro ou escuro.",
         "use_system": "Alterna automaticamente entre a versão clara e escura do tema selecionado com base nas configurações do seu dispositivo."
       },
       "field": {
         "language": "Idioma da interface",
+        "nav_layout": "Navegação",
         "theme": "Tema da interface"
+      },
+      "nav_layout": {
+        "sidebar": "Barra lateral",
+        "top": "Barra superior"
       },
       "placeholder": {
         "select_language": "Selecionar idioma"
@@ -2819,6 +2831,7 @@
         "id": "ID da conta: {{id}}"
       },
       "avatarAlt": "Avatar",
+      "avatarResizeHint": "Imagens grandes são redimensionadas automaticamente.",
       "button": {
         "permissions": "Permissões",
         "update_profile": "Atualizar perfil",

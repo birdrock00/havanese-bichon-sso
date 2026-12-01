@@ -77,6 +77,7 @@ fn register_job_fmt(
         saved_search_id: "ss-1".into(),
         saved_search_name: "Test Search".into(),
         format,
+        include_metadata: false,
         status: status.to_string(),
         accounts: vec![],
         total_emails: 0,
@@ -627,6 +628,7 @@ async fn attachments_export_of_empty_search_produces_valid_zip() {
         "tester".into(),
         &saved_source(&saved.id),
         ExportFormat::Attachments,
+        false,
         None,
     )
     .unwrap();
@@ -739,4 +741,14 @@ fn every_export_format_round_trips_through_its_wire_name() {
         assert_eq!(export_format_from_wire(format.as_str()), Some(format));
     }
     assert_eq!(export_format_from_wire("unknown"), None);
+}
+
+#[test]
+fn escape_from_lines_quotes_body_from_lines() {
+    let raw =
+        b"Subject: plan\r\n\r\nHi,\r\nFrom Monday we switch.\r\n>From the old rota\r\nFromage\r\n";
+    assert_eq!(
+        escape_from_lines(raw),
+        b"Subject: plan\r\n\r\nHi,\r\n>From Monday we switch.\r\n>>From the old rota\r\nFromage\r\n"
+    );
 }

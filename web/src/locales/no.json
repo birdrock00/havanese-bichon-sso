@@ -1212,6 +1212,7 @@
     "typeCommandOrSearch": "Skriv en kommando eller søk..."
   },
   "common": {
+    "account": "Konto",
     "actions": "Handlinger",
     "add": "Legg til",
     "all": "Alle",
@@ -1219,6 +1220,7 @@
     "back": "Tilbake",
     "backToHome": "Tilbake til hjem",
     "cancel": "Avbryt",
+    "change_language": "Bytt språk",
     "clear": "Tøm",
     "close": "Lukk",
     "confirm": "Bekreft",
@@ -1226,6 +1228,7 @@
     "delete": "Slett",
     "deleting": "Sletter...",
     "deselectAll": "Velg bort alle",
+    "documentation": "Dokumentasjon",
     "edit": "Rediger",
     "empty": "Tom",
     "error": "Feil",
@@ -1529,6 +1532,8 @@
     "export": "Eksport",
     "exporting": "Eksporterer…",
     "failed": "Eksport mislyktes",
+    "includeMetadata": "Ta med Bichon-metadataheader",
+    "includeMetadataHint": "Legger til en X-Bichon-Metadata-header slik at en ny import kan gjenopprette mapper og tagger. La den stå av for å beholde hver melding nøyaktig som arkivert.",
     "previewAccounts": "Kontoer",
     "previewAttachments": "Vedlegg",
     "previewEmails": "E-poster",
@@ -2238,6 +2243,7 @@
       "identity": "Identitet og administrasjon"
     },
     "columns": {
+      "actions": "Handlinger",
       "created_at": "Opprettet",
       "id": "ID",
       "name": "Navn",
@@ -2591,12 +2597,18 @@
       },
       "description": {
         "language": "Velg språket som skal brukes i webgrensesnittet.",
+        "nav_layout": "Hvor hovednavigasjonen vises. Smale skjermer bruker alltid sidepanelet.",
         "theme": "Velg mellom lys eller mørk modus for grensesnittet.",
         "use_system": "Bytt automatisk mellom lys og mørk versjon av det valgte temaet basert på enhetsinnstillingene dine."
       },
       "field": {
         "language": "Grensesnittspråk",
+        "nav_layout": "Navigasjon",
         "theme": "Grensesnittema"
+      },
+      "nav_layout": {
+        "sidebar": "Sidepanel",
+        "top": "Topplinje"
       },
       "placeholder": {
         "select_language": "Velg språk"
@@ -2819,6 +2831,7 @@
         "id": "Konto-ID: {{id}}"
       },
       "avatarAlt": "Avatar",
+      "avatarResizeHint": "Store bilder skaleres ned automatisk.",
       "button": {
         "permissions": "Tillatelser",
         "update_profile": "Oppdater profil",

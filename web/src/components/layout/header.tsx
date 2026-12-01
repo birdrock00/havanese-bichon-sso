@@ -20,6 +20,7 @@
 import React from 'react'
 import { cn } from '@/lib/utils'
 import { SidebarTrigger } from '@/components/ui/sidebar'
+import { useIsTopNav } from '@/context/nav-layout-context'
 
 interface HeaderProps extends React.HTMLAttributes<HTMLElement> {
   fixed?: boolean
@@ -33,6 +34,7 @@ export const Header = ({
   ...props
 }: HeaderProps) => {
   const [offset, setOffset] = React.useState(0)
+  const topNav = useIsTopNav()
 
   React.useEffect(() => {
     const onScroll = () => {
@@ -50,13 +52,16 @@ export const Header = ({
     <header
       className={cn(
         'flex items-center gap-3 sm:gap-4 bg-background p-4 h-16',
-        fixed && 'header-fixed peer/header w-[inherit] fixed z-50 rounded-md',
+        fixed &&
+          'header-fixed peer/header fixed left-[var(--bichon-content-left)] right-0 z-50 rounded-md',
         offset > 10 && fixed ? 'shadow' : 'shadow-none',
         className
       )}
       {...props}
     >
-      <SidebarTrigger variant='outline' className='scale-125 sm:scale-100' />
+      {topNav ? null : (
+        <SidebarTrigger variant='outline' className='scale-125 sm:scale-100' />
+      )}
       {children}
     </header>
   )

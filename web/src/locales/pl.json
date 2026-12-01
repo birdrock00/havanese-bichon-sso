@@ -1212,6 +1212,7 @@
     "typeCommandOrSearch": "Wpisz polecenie lub wyszukaj..."
   },
   "common": {
+    "account": "Konto",
     "actions": "Akcje",
     "add": "Dodaj",
     "all": "Wszystkie",
@@ -1219,6 +1220,7 @@
     "back": "Wstecz",
     "backToHome": "Wróć do strony głównej",
     "cancel": "Anuluj",
+    "change_language": "Zmień język",
     "clear": "Wyczyść",
     "close": "Zamknij",
     "confirm": "Potwierdź",
@@ -1226,6 +1228,7 @@
     "delete": "Usuń",
     "deleting": "Usuwanie...",
     "deselectAll": "Odznacz wszystko",
+    "documentation": "Dokumentacja",
     "edit": "Edytuj",
     "empty": "Puste",
     "error": "Błąd",
@@ -1529,6 +1532,8 @@
     "export": "Eksport",
     "exporting": "Eksportowanie…",
     "failed": "Eksport nie powiódł się",
+    "includeMetadata": "Dołącz nagłówek metadanych Bichon",
+    "includeMetadataHint": "Dodaje nagłówek X-Bichon-Metadata, aby ponowny import mógł przywrócić foldery i tagi. Pozostaw wyłączone, aby zachować każdą wiadomość dokładnie tak, jak została zarchiwizowana.",
     "previewAccounts": "Konta",
     "previewAttachments": "Załączniki",
     "previewEmails": "E-maile",
@@ -2238,6 +2243,7 @@
       "identity": "Tożsamość i Zarządzanie"
     },
     "columns": {
+      "actions": "Akcje",
       "created_at": "Utworzono",
       "id": "ID",
       "name": "Nazwa",
@@ -2591,12 +2597,18 @@
       },
       "description": {
         "language": "Wybierz język interfejsu webowego.",
+        "nav_layout": "Gdzie znajduje się główna nawigacja. Na wąskich ekranach zawsze używany jest pasek boczny.",
         "theme": "Wybierz tryb jasny lub ciemny.",
         "use_system": "Automatycznie przełączaj między jasną a ciemną wersją wybranego motywu zgodnie z ustawieniami urządzenia."
       },
       "field": {
         "language": "Język interfejsu",
+        "nav_layout": "Nawigacja",
         "theme": "Motyw interfejsu"
+      },
+      "nav_layout": {
+        "sidebar": "Pasek boczny",
+        "top": "Górny pasek"
       },
       "placeholder": {
         "select_language": "Wybierz język"
@@ -2819,6 +2831,7 @@
         "id": "ID konta: {{id}}"
       },
       "avatarAlt": "Awatar",
+      "avatarResizeHint": "Duże obrazy są automatycznie zmniejszane.",
       "button": {
         "permissions": "Uprawnienia",
         "update_profile": "Zaktualizuj profil",

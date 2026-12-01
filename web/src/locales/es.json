@@ -1212,6 +1212,7 @@
     "typeCommandOrSearch": "Escribe un comando o busca..."
   },
   "common": {
+    "account": "Cuenta",
     "actions": "Acciones",
     "add": "Añadir",
     "all": "Todo",
@@ -1219,6 +1220,7 @@
     "back": "Volver",
     "backToHome": "Volver al inicio",
     "cancel": "Cancelar",
+    "change_language": "Cambiar idioma",
     "clear": "Limpiar",
     "close": "Cerrar",
     "confirm": "Confirmar",
@@ -1226,6 +1228,7 @@
     "delete": "Eliminar",
     "deleting": "Eliminando...",
     "deselectAll": "Deseleccionar todo",
+    "documentation": "Documentación",
     "edit": "Editar",
     "empty": "Vacío",
     "error": "Error",
@@ -1529,6 +1532,8 @@
     "export": "Exportar",
     "exporting": "Exportando…",
     "failed": "La exportación falló",
+    "includeMetadata": "Incluir cabecera de metadatos de Bichon",
+    "includeMetadataHint": "Añade una cabecera X-Bichon-Metadata para que una reimportación pueda restaurar carpetas y etiquetas. Déjalo desactivado para conservar cada mensaje tal como se archivó.",
     "previewAccounts": "Cuentas",
     "previewAttachments": "Adjuntos",
     "previewEmails": "Correos",
@@ -2238,6 +2243,7 @@
       "identity": "Identidad y Gestión"
     },
     "columns": {
+      "actions": "Acciones",
       "created_at": "Creado el",
       "id": "ID",
       "name": "Nombre",
@@ -2591,12 +2597,18 @@
       },
       "description": {
         "language": "Seleccione el idioma de la interfaz web.",
+        "nav_layout": "Dónde se muestra la navegación principal. Las pantallas estrechas siempre usan la barra lateral.",
         "theme": "Elija entre el modo claro u oscuro.",
         "use_system": "Cambia automáticamente entre la versión clara y oscura del tema seleccionado según la configuración de tu dispositivo."
       },
       "field": {
         "language": "Idioma de la interfaz",
+        "nav_layout": "Navegación",
         "theme": "Tema de la interfaz"
+      },
+      "nav_layout": {
+        "sidebar": "Barra lateral",
+        "top": "Barra superior"
       },
       "placeholder": {
         "select_language": "Seleccionar idioma"
@@ -2819,6 +2831,7 @@
         "id": "ID de cuenta: {{id}}"
       },
       "avatarAlt": "Avatar",
+      "avatarResizeHint": "Las imágenes grandes se redimensionan automáticamente.",
       "button": {
         "permissions": "Permisos",
         "update_profile": "Actualizar perfil",

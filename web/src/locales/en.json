@@ -1212,6 +1212,7 @@
     "typeCommandOrSearch": "Type a command or search..."
   },
   "common": {
+    "account": "Account",
     "actions": "Actions",
     "add": "Add",
     "all": "All",
@@ -1219,6 +1220,7 @@
     "back": "Back",
     "backToHome": "Back to Home",
     "cancel": "Cancel",
+    "change_language": "Change language",
     "clear": "Clear",
     "close": "Close",
     "confirm": "Confirm",
@@ -1226,6 +1228,7 @@
     "delete": "Delete",
     "deleting": "Deleting...",
     "deselectAll": "Deselect All",
+    "documentation": "Documentation",
     "edit": "Edit",
     "empty": "Empty",
     "error": "Error",
@@ -1529,6 +1532,8 @@
     "export": "Export",
     "exporting": "Exporting…",
     "failed": "Export failed",
+    "includeMetadata": "Include Bichon metadata header",
+    "includeMetadataHint": "Adds an X-Bichon-Metadata header so a re-import can restore folders and tags. Leave off to keep each message exactly as archived.",
     "previewAccounts": "Accounts",
     "previewAttachments": "Attachments",
     "previewEmails": "Emails",
@@ -2238,6 +2243,7 @@
       "identity": "Identity & Management"
     },
     "columns": {
+      "actions": "Actions",
       "created_at": "Created At",
       "id": "ID",
       "name": "Name",
@@ -2591,12 +2597,18 @@
       },
       "description": {
         "language": "Select the language used in the Web UI.",
+        "nav_layout": "Where the main navigation lives. Narrow screens always use the sidebar.",
         "theme": "Choose between light or dark mode for the interface.",
         "use_system": "Automatically switch between the light and dark version of the selected theme based on your device settings."
       },
       "field": {
         "language": "Language",
+        "nav_layout": "Navigation",
         "theme": "Interface Theme"
+      },
+      "nav_layout": {
+        "sidebar": "Sidebar",
+        "top": "Top bar"
       },
       "placeholder": {
         "select_language": "Select language"
@@ -2819,6 +2831,7 @@
         "id": "Account ID: {{id}}"
       },
       "avatarAlt": "Avatar",
+      "avatarResizeHint": "Large images are resized automatically.",
       "button": {
         "permissions": "Permissions",
         "update_profile": "Update profile",

@@ -1212,6 +1212,7 @@
     "typeCommandOrSearch": "コマンドを入力するか検索..."
   },
   "common": {
+    "account": "アカウント",
     "actions": "操作",
     "add": "追加",
     "all": "すべて",
@@ -1219,6 +1220,7 @@
     "back": "戻る",
     "backToHome": "ホームに戻る",
     "cancel": "キャンセル",
+    "change_language": "言語を変更",
     "clear": "クリア",
     "close": "閉じる",
     "confirm": "確認",
@@ -1226,6 +1228,7 @@
     "delete": "削除",
     "deleting": "削除中...",
     "deselectAll": "選択を解除",
+    "documentation": "ドキュメント",
     "edit": "編集",
     "empty": "空",
     "error": "エラー",
@@ -1529,6 +1532,8 @@
     "export": "エクスポート",
     "exporting": "エクスポート中…",
     "failed": "エクスポートに失敗しました",
+    "includeMetadata": "Bichon メタデータヘッダーを含める",
+    "includeMetadataHint": "X-Bichon-Metadata ヘッダーを追加し、再インポート時にフォルダーとタグを復元できるようにします。オフのままにすると、各メッセージはアーカイブされたままの状態で保持されます。",
     "previewAccounts": "アカウント数",
     "previewAttachments": "添付ファイル",
     "previewEmails": "メール数",
@@ -2238,6 +2243,7 @@
       "identity": "ID と管理"
     },
     "columns": {
+      "actions": "操作",
       "created_at": "作成日時",
       "id": "ID",
       "name": "名前",
@@ -2591,12 +2597,18 @@
       },
       "description": {
         "language": "Web UIで使用する言語を選択します。",
+        "nav_layout": "メインナビゲーションの表示位置。狭い画面では常にサイドバーを使用します。",
         "theme": "ライトモードまたはダークモードを選択します。",
         "use_system": "デバイスの設定に応じて、選択したテーマのライト版とダーク版を自動的に切り替えます。"
       },
       "field": {
         "language": "表示言語",
+        "nav_layout": "ナビゲーション",
         "theme": "インターフェーステーマ"
+      },
+      "nav_layout": {
+        "sidebar": "サイドバー",
+        "top": "トップバー"
       },
       "placeholder": {
         "select_language": "言語を選択"
@@ -2819,6 +2831,7 @@
         "id": "アカウントID：{{id}}"
       },
       "avatarAlt": "アバター",
+      "avatarResizeHint": "大きな画像は自動的に縮小されます。",
       "button": {
         "permissions": "権限",
         "update_profile": "プロフィールを更新",

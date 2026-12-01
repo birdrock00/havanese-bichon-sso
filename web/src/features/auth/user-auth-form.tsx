@@ -41,8 +41,10 @@ import {
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/password-input'
 import { OtpInput } from '@/components/otp-input'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { setToken } from '@/stores/authStore'
+import { clearSessionState } from '@/lib/session'
+import { rememberNavLayout } from '@/context/nav-layout-context'
 import { toast } from '@/hooks/use-toast'
 import { AxiosError } from 'axios'
 import { ToastAction } from '@/components/ui/toast'
@@ -140,6 +142,7 @@ export function UserAuthForm({
   const [isLoading, setIsLoading] = useState(false)
   const [mfaChallenge, setMfaChallenge] = useState<string | null>(null)
   const { setTheme } = useTheme();
+  const queryClient = useQueryClient()
   const navigate = useNavigate()
   const { t } = useTranslation()
   const { search } = useLocation();
@@ -283,6 +286,9 @@ export function UserAuthForm({
     }
 
     if (result.success && result.access_token) {
+      // A new login must never inherit the previous account's cached data.
+      clearSessionState(queryClient)
+      rememberNavLayout(result.nav_layout)
       setToken(result);
 
       if (isTheme(result.theme)) {
@@ -293,6 +299,11 @@ export function UserAuthForm({
         i18n.changeLanguage(result.language);
       }
 
+      // Fork: honour the sign-in `?redirect=` target (defaults to '/'). Upstream
+      // #427 hardcoded '/' as part of its clean-session fix; the fork keeps the
+      // redirect so a local sign-in after an SSO bounce returns to the page the
+      // user was sent to. Default value is '/' so upstream's behaviour is kept
+      // when no redirect is present.
       navigate({ to: redirect });
     }
   }
