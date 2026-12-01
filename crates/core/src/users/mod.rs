@@ -769,6 +769,9 @@ impl BichonUserV2 {
             acl: None,
             theme: None,
             language: None,
+            // Added upstream in v2.4.x (nav layout preference); SSO-provisioned
+            // users start with no explicit layout, same as theme/language.
+            nav_layout: None,
             sso_id: Some(subject.to_string()),
             sso_provider: Some(provider.to_string()),
             totp_secret: None,
