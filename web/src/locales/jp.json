@@ -286,6 +286,8 @@
     "enterPassword": "パスワードを入力してください",
     "enterValue": "値を入力してください",
     "everyMinutes": "{{minutes}}分ごと",
+    "favorite": "お気に入り",
+    "favoritesOnly": "お気に入りのみ",
     "field": "フィールド",
     "filters": {
       "addHeader": "ヘッダーを追加",
@@ -903,6 +905,7 @@
     "size": "ファイルサイズ",
     "source": "ソース",
     "subject": "件名",
+    "type": "種類",
     "viewEmbeddedEmail": "埋め込みメールを表示"
   },
   "attachment_preview": {
@@ -1031,6 +1034,7 @@
     "ssoNotEnabled": "SSOが有効になっていません",
     "ssoNotEnabledDesc": "サーバーでOIDC SSOが有効になっていません。有効にするには管理者に連絡してください。",
     "ssoUnavailable": "シングルサインオンは現在利用できません。ローカルアカウントでここからサインインするか、しばらくしてから再試行してください。",
+    "tooManyAttempts": "試行回数が多すぎます。{{seconds}} 秒待ってから再試行してください。",
     "username": "ユーザー名",
     "welcome": "Bichon へようこそ",
     "youWillNeedToLogInAgain": "アカウントにアクセスするには、再度ログインする必要があります。"
@@ -1776,6 +1780,7 @@
     "machineIdDesc": "オフラインライセンスを生成するために必要な、このデバイスの固有の識別子です。",
     "machineIdTitle": "マシン ID",
     "notAvailable": "N/A",
+    "overLimitWarning": "このライセンスでは {{limit}} アカウントまで利用できますが、現在のデプロイには {{used}} アカウントがあります。アカウントを削除するか、より上位のライセンスをインストールするまで同期は停止します。",
     "pasteHere": "ここにライセンス内容を貼り付けてください...",
     "readFileFailed": "ファイルの読み込みに失敗しました",
     "status": "ステータス",
@@ -2581,6 +2586,12 @@
     "relative": "相対"
   },
   "settings": {
+    "access": {
+      "empty": {
+        "description": "まだどのアカウントにもアクセスできません。管理者にアカウントへのアクセス権を付与してもらってください。",
+        "title": "アクセスできるアカウントがありません"
+      }
+    },
     "accounts": "アカウント",
     "acl": "ACL",
     "actions": "アクション",
@@ -2901,7 +2912,8 @@
       "profile": "プロフィール",
       "proxy": "ネットワークプロキシ",
       "siem": "SIEM",
-      "sso": "シングルサインオン"
+      "sso": "シングルサインオン",
+      "updates": "アップデート確認"
     },
     "sidebarGroups": {
       "account": "アカウント",
@@ -3003,6 +3015,14 @@
     "type": "タイプ",
     "updateTheProxyHere": "こちらでプロキシを更新してください。",
     "updatedAt": "更新日時",
+    "updates": {
+      "description": "Bichon がリリース情報のために GitHub に接続するかどうかを制御します。",
+      "enabledHint": "リクエストは api.github.com に送信され、アカウント、メール、インストールに関するデータは含まれません。オフにすると、ヘッダーの GitHub スター数も取得されなくなります。",
+      "enabledLabel": "GitHub で新しいリリースを確認する",
+      "offHint": "アップデート確認はオフです。Bichon は api.github.com にリクエストを送信しません。リリースを手動でダウンロードしてアップグレードしてください。",
+      "saved": "アップデート設定を保存しました",
+      "title": "アップデート確認"
+    },
     "url": "URL",
     "useNewPasswordForNextLogin": "次回のログインには新しいパスワードを使用してください。",
     "useProxy": "プロキシを使用",
@@ -3028,7 +3048,10 @@
   },
   "systemConfig": {
     "runtime": {
+      "caCertificatesLoaded": "{{value}} 件の証明書を読み込みました",
       "desc": "通常の実行設定はデータベースに保存され、起動設定より優先されます。機密性の高い項目は明示的な起動値で固定され、読み取り専用になります。リスナー関連の変更は再起動後に反映されます。",
+      "imapCaFileHelp": "送信 IMAP TLS で追加的に信頼する CA 証明書のパス（PEM バンドルまたは PEM ファイルを置いたディレクトリ）。組み込みのルート証明書に追加されます。空欄で無効になります。",
+      "imapUseSystemCaHelp": "送信 IMAP TLS でオペレーティングシステムの証明書ストアも信頼します。OS レベルで展開された企業ルート証明書に有効です。",
       "invalid": "範囲外の値があります。強調表示されたフィールドを確認してください。",
       "lockedByStartup": "起動設定によって制御されています。環境変数またはコマンドライン引数を変更して再起動してください。",
       "resetDone": "実行時の上書きをクリアしました",

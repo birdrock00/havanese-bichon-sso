@@ -286,6 +286,8 @@
     "enterPassword": "Syötä salasanasi",
     "enterValue": "Syötä arvo",
     "everyMinutes": "joka {{minutes}} minuutti",
+    "favorite": "Suosikki",
+    "favoritesOnly": "Vain suosikit",
     "field": "Kenttä",
     "filters": {
       "addHeader": "Lisää otsake",
@@ -903,6 +905,7 @@
     "size": "Tiedostokoko",
     "source": "Lähde",
     "subject": "Aihe",
+    "type": "Tyyppi",
     "viewEmbeddedEmail": "Näytä upotettu sähköposti"
   },
   "attachment_preview": {
@@ -1031,6 +1034,7 @@
     "ssoNotEnabled": "SSO ei ole käytössä",
     "ssoNotEnabledDesc": "OIDC SSO ei ole käytössä palvelimella. Ota yhteyttä järjestelmänvalvojaan sen käyttöönottamiseksi.",
     "ssoUnavailable": "Kertakirjautuminen ei ole juuri nyt käytettävissä. Kirjaudu tästä paikallisella tililläsi tai yritä myöhemmin uudelleen.",
+    "tooManyAttempts": "Liian monta yritystä. Odota {{seconds}} sekuntia ja yritä uudelleen.",
     "username": "Käyttäjänimi",
     "welcome": "Tervetuloa Bichoniin",
     "youWillNeedToLogInAgain": "Sinun on kirjauduttava sisään uudelleen päästäksesi tilillesi."
@@ -1776,6 +1780,7 @@
     "machineIdDesc": "Tämän laitteen yksilöllinen tunniste, joka vaaditaan offline-lisenssin luomiseen.",
     "machineIdTitle": "Laitetunniste",
     "notAvailable": "Ei saatavilla",
+    "overLimitWarning": "Tämä lisenssi sallii {{limit}} tiliä, mutta tässä käyttöönotossa on tällä hetkellä {{used}}. Synkronointi on keskeytetty, kunnes tilejä poistetaan tai asennetaan korkeamman tason lisenssi.",
     "pasteHere": "Liitä lisenssin sisältö tähän...",
     "readFileFailed": "Tiedoston lukeminen epäonnistui",
     "status": "Tila",
@@ -2581,6 +2586,12 @@
     "relative": "Suhteellinen"
   },
   "settings": {
+    "access": {
+      "empty": {
+        "description": "Sinulla ei ole vielä pääsyä mihinkään tiliin. Pyydä järjestelmänvalvojaa myöntämään sinulle pääsy johonkin tiliin.",
+        "title": "Ei käytettävissä olevia tilejä"
+      }
+    },
     "accounts": "Tilit",
     "acl": "Acl",
     "actions": "Toiminnot",
@@ -2901,7 +2912,8 @@
       "profile": "Profiili",
       "proxy": "Verkkovälityspalvelin",
       "siem": "SIEM",
-      "sso": "Kertakirjautuminen"
+      "sso": "Kertakirjautuminen",
+      "updates": "Päivitystarkistus"
     },
     "sidebarGroups": {
       "account": "Tili",
@@ -3003,6 +3015,14 @@
     "type": "Tyyppi",
     "updateTheProxyHere": "Päivitä välityspalvelin täällä. ",
     "updatedAt": "Päivitetty",
+    "updates": {
+      "description": "Määrittää, ottaako Bichon yhteyttä GitHubiin versiotietojen hakemiseksi.",
+      "enabledHint": "Pyynnöt menevät api.github.com-osoitteeseen eivätkä sisällä tili-, posti- tai asennustietoja. Kun tämä poistetaan käytöstä, myös ylätunnisteen GitHub-tähtimäärä lakkaa päivittymästä.",
+      "enabledLabel": "Tarkista uudet versiot GitHubista",
+      "offHint": "Päivitystarkistus on pois päältä. Bichon ei lähetä pyyntöjä api.github.com-osoitteeseen; päivitä lataamalla versio manuaalisesti.",
+      "saved": "Päivitysasetus tallennettu",
+      "title": "Päivitystarkistus"
+    },
     "url": "Url",
     "useNewPasswordForNextLogin": "Käytä uutta salasanaa seuraavalla kirjautumiskerralla.",
     "useProxy": "Käytä välityspalvelinta",
@@ -3028,7 +3048,10 @@
   },
   "systemConfig": {
     "runtime": {
+      "caCertificatesLoaded": "{{value}} varmennetta ladattu",
       "desc": "Ajonaikaiset arvot tallennetaan tietokantaan ja ohittavat käynnistysasetukset; arkaluontoiset kentät lukitaan eksplisiittisellä käynnistysarvolla ja näytetään vain luku -tilassa. Kuuntelijoiden muutokset tulevat voimaan uudelleenkäynnistyksen jälkeen.",
+      "imapCaFileHelp": "Absoluuttinen polku PEM-tiedostoon tai hakemistoon, jossa on PEM-tiedostoja, jotka sisältävät lähtevässä IMAP TLS:ssä luotettavat lisä-CA-varmenteet. Lisätään sisäänrakennettuihin juurivarmenteisiin; jätä tyhjäksi poistaaksesi käytöstä.",
+      "imapUseSystemCaHelp": "Luota lähtevässä IMAP TLS:ssä myös käyttöjärjestelmän varmennevarastoon. Hyödyllinen käyttöjärjestelmätasolla asennetuille yrityksen juurivarmenteille.",
       "invalid": "Jotkin arvot ovat sallitun alueen ulkopuolella. Tarkista merkityt kentät.",
       "lockedByStartup": "Käynnistysasetusten hallinnassa. Muuta ympäristömuuttujaa tai CLI-valitsinta ja käynnistä uudelleen.",
       "resetDone": "Ajonaikaiset ohitukset tyhjennetty",

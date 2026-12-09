@@ -30,6 +30,10 @@ struct FeaturesResponse {
     sso_enabled: bool,
     ldap_enabled: bool,
     siem_enabled: bool,
+    /// Community always checks for updates, so this is always `true` here.
+    /// The field exists so the WebUI can use one `/features` shape across
+    /// editions; Pro/Enterprise can turn the check off in Settings.
+    check_updates: bool,
 }
 
 #[handler]
@@ -57,5 +61,6 @@ pub async fn get_features() -> impl IntoResponse {
         sso_enabled: oidc_enabled,
         ldap_enabled: false,
         siem_enabled: false,
+        check_updates: bichon_core::version::updates_enabled(),
     })
 }

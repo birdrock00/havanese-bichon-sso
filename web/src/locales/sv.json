@@ -286,6 +286,8 @@
     "enterPassword": "Ange ditt lösenord",
     "enterValue": "Ange ett värde",
     "everyMinutes": "varje {{minutes}} minut",
+    "favorite": "Favorit",
+    "favoritesOnly": "Endast favoriter",
     "field": "Fält",
     "filters": {
       "addHeader": "Lägg till rubrik",
@@ -903,6 +905,7 @@
     "size": "Filstorlek",
     "source": "Källa",
     "subject": "Ämne",
+    "type": "Typ",
     "viewEmbeddedEmail": "Visa inbäddat e-postmeddelande"
   },
   "attachment_preview": {
@@ -1031,6 +1034,7 @@
     "ssoNotEnabled": "SSO är inte aktiverat",
     "ssoNotEnabledDesc": "OIDC SSO är inte aktiverat på servern. Kontakta din administratör för att aktivera det.",
     "ssoUnavailable": "Enkel inloggning är inte tillgänglig just nu. Logga in här med ditt lokala konto eller försök igen senare.",
+    "tooManyAttempts": "För många försök. Vänta {{seconds}} sekunder och försök igen.",
     "username": "Användarnamn",
     "welcome": "Välkommen till Bichon",
     "youWillNeedToLogInAgain": "Du måste logga in igen för att komma åt ditt konto."
@@ -1776,6 +1780,7 @@
     "machineIdDesc": "Unik identifierare för denna enhet som krävs för att generera en offlinelicens.",
     "machineIdTitle": "Maskin-ID",
     "notAvailable": "Ej tillgänglig",
+    "overLimitWarning": "Den här licensen tillåter {{limit}} konton, men den här distributionen har för närvarande {{used}}. Synkroniseringen är pausad tills konton tas bort eller en licens med högre gräns installeras.",
     "pasteHere": "Klistra in licensinnehåll här...",
     "readFileFailed": "Det gick inte att läsa filen",
     "status": "Status",
@@ -2581,6 +2586,12 @@
     "relative": "Relativ"
   },
   "settings": {
+    "access": {
+      "empty": {
+        "description": "Du har ännu inte åtkomst till några konton. Be en administratör att ge dig åtkomst till ett.",
+        "title": "Inga tillgängliga konton"
+      }
+    },
     "accounts": "Konton",
     "acl": "Acl",
     "actions": "Åtgärder",
@@ -2901,7 +2912,8 @@
       "profile": "Profil",
       "proxy": "Nätverksproxy",
       "siem": "SIEM",
-      "sso": "Single Sign-On"
+      "sso": "Single Sign-On",
+      "updates": "Uppdateringskontroll"
     },
     "sidebarGroups": {
       "account": "Konto",
@@ -3003,6 +3015,14 @@
     "type": "Typ",
     "updateTheProxyHere": "Uppdatera proxyn här. ",
     "updatedAt": "Uppdaterad",
+    "updates": {
+      "description": "Styr om Bichon kontaktar GitHub för versionsinformation.",
+      "enabledHint": "Förfrågningar går till api.github.com och innehåller inga konto-, e-post- eller installationsdata. Om du stänger av detta slutar även GitHub-stjärnantalet i sidhuvudet att hämtas.",
+      "enabledLabel": "Sök efter nya versioner på GitHub",
+      "offHint": "Uppdateringskontrollen är av. Bichon skickar inga förfrågningar till api.github.com; uppdatera genom att ladda ner en version manuellt.",
+      "saved": "Uppdateringsinställning sparad",
+      "title": "Uppdateringskontroll"
+    },
     "url": "Url",
     "useNewPasswordForNextLogin": "Använd det nya lösenordet vid nästa inloggning.",
     "useProxy": "Använd Proxy",
@@ -3028,7 +3048,10 @@
   },
   "systemConfig": {
     "runtime": {
+      "caCertificatesLoaded": "{{value}} certifikat lästes in",
       "desc": "Körvärden lagras i databasen och har företräde framför startkonfigurationen; känsliga fält låses av ett explicit startvärde och visas skrivskyddade. Ändringar av lyssnare gäller efter omstart.",
+      "imapCaFileHelp": "Absolut sökväg till ett PEM-paket eller en katalog med PEM-filer med extra betrodda CA-certifikat för utgående IMAP TLS. Läggs till de inbyggda rotcertifikaten; lämna tomt för att inaktivera.",
+      "imapUseSystemCaHelp": "Lita även på operativsystemets certifikatarkiv för utgående IMAP TLS. Användbart för företagsrotcertifikat som installerats på OS-nivå.",
       "invalid": "Vissa värden ligger utanför intervallet. Kontrollera de markerade fälten.",
       "lockedByStartup": "Styrs av startkonfigurationen. Ändra miljövariabeln eller CLI-flaggan och starta om.",
       "resetDone": "Körtidsöverskridanden rensade",

@@ -286,6 +286,8 @@
     "enterPassword": "輸入密碼",
     "enterValue": "輸入值",
     "everyMinutes": "每 {{minutes}} 分鐘",
+    "favorite": "收藏",
+    "favoritesOnly": "只看收藏",
     "field": "欄位",
     "filters": {
       "addHeader": "新增標頭",
@@ -903,6 +905,7 @@
     "size": "檔案大小",
     "source": "來源",
     "subject": "主旨",
+    "type": "類型",
     "viewEmbeddedEmail": "檢視內嵌郵件"
   },
   "attachment_preview": {
@@ -1031,6 +1034,7 @@
     "ssoNotEnabled": "未啟用 SSO",
     "ssoNotEnabledDesc": "伺服器上未啟用 OIDC SSO。請聯絡管理員啟用。",
     "ssoUnavailable": "單一登入目前無法使用。請在此使用本機帳戶登入，或稍後再試。",
+    "tooManyAttempts": "嘗試次數過多，請等待 {{seconds}} 秒後再試。",
     "username": "使用者名稱",
     "welcome": "歡迎使用 Bichon",
     "youWillNeedToLogInAgain": "您將需要再次登入才能存取您的帳號。"
@@ -1776,6 +1780,7 @@
     "machineIdDesc": "產生離線授權所需的目前裝置唯一識別碼。",
     "machineIdTitle": "機器碼",
     "notAvailable": "無",
+    "overLimitWarning": "此 License 允許 {{limit}} 個帳戶，但目前部署已有 {{used}} 個。在刪除帳戶或安裝更高階的 License 之前，同步會暫停。",
     "pasteHere": "在此處貼上授權內容...",
     "readFileFailed": "讀取檔案失敗",
     "status": "狀態",
@@ -2581,6 +2586,12 @@
     "relative": "相對"
   },
   "settings": {
+    "access": {
+      "empty": {
+        "description": "你還沒有任何帳戶的存取權限。請聯絡管理員為你授予存取權限。",
+        "title": "無可用帳戶"
+      }
+    },
     "accounts": "帳號",
     "acl": "ACL",
     "actions": "操作",
@@ -2901,7 +2912,8 @@
       "profile": "個人資料",
       "proxy": "網路代理",
       "siem": "SIEM",
-      "sso": "單一登入"
+      "sso": "單一登入",
+      "updates": "更新檢查"
     },
     "sidebarGroups": {
       "account": "帳戶",
@@ -3003,6 +3015,14 @@
     "type": "類型",
     "updateTheProxyHere": "在此更新代理。",
     "updatedAt": "更新時間",
+    "updates": {
+      "description": "控制 Bichon 是否連線 GitHub 取得版本發佈資訊。",
+      "enabledHint": "請求只會送往 api.github.com，不包含帳戶、郵件或安裝資訊。關閉後，頁首的 GitHub Star 數也不會再取得。",
+      "enabledLabel": "從 GitHub 檢查新版本",
+      "offHint": "更新檢查已關閉。Bichon 不會向 api.github.com 發出任何請求；請手動下載版本包進行升級。",
+      "saved": "更新設定已儲存",
+      "title": "更新檢查"
+    },
     "url": "網址",
     "useNewPasswordForNextLogin": "下次登入時請使用新密碼。",
     "useProxy": "使用代理",
@@ -3028,7 +3048,10 @@
   },
   "systemConfig": {
     "runtime": {
+      "caCertificatesLoaded": "已載入 {{value}} 張憑證",
       "desc": "一般執行參數儲存在資料庫中，優先於啟動設定；敏感欄位由明確的啟動值鎖定並顯示為唯讀。接聽器相關變更需重新啟動生效。",
+      "imapCaFileHelp": "為出站 IMAP TLS 額外信任的 CA 憑證路徑：一個 PEM 檔案，或存放 PEM 檔案的目錄，疊加在內建根憑證之上；留空表示不使用。",
+      "imapUseSystemCaHelp": "出站 IMAP TLS 同時信任作業系統憑證存放區，適用於在系統層安裝的企業根憑證。",
       "invalid": "有數值超出允許範圍，請檢查標紅的欄位。",
       "lockedByStartup": "由啟動設定控制。請修改環境變數或命令列參數並重新啟動。",
       "resetDone": "已清除執行時覆寫值",

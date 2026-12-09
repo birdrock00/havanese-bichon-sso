@@ -286,6 +286,8 @@
     "enterPassword": "Voer uw wachtwoord in",
     "enterValue": "Voer een waarde in",
     "everyMinutes": "elke {{minutes}} minuten",
+    "favorite": "Favoriet",
+    "favoritesOnly": "Alleen favorieten",
     "field": "Veld",
     "filters": {
       "addHeader": "Header toevoegen",
@@ -903,6 +905,7 @@
     "size": "Bestandsgrootte",
     "source": "Bron",
     "subject": "Onderwerp",
+    "type": "Type",
     "viewEmbeddedEmail": "Ingesloten e-mail bekijken"
   },
   "attachment_preview": {
@@ -1031,6 +1034,7 @@
     "ssoNotEnabled": "SSO is niet ingeschakeld",
     "ssoNotEnabledDesc": "OIDC SSO is niet ingeschakeld op de server. Neem contact op met je beheerder om dit in te schakelen.",
     "ssoUnavailable": "Single sign-on is momenteel niet beschikbaar. Meld u hier aan met uw lokale account of probeer het later opnieuw.",
+    "tooManyAttempts": "Te veel pogingen. Wacht {{seconds}} seconden en probeer het opnieuw.",
     "username": "Gebruikersnaam",
     "welcome": "Welkom bij Bichon",
     "youWillNeedToLogInAgain": "U moet opnieuw inloggen om toegang te krijgen tot uw account."
@@ -1776,6 +1780,7 @@
     "machineIdDesc": "Unieke identificatie voor dit apparaat die nodig is om een offline licentie te genereren.",
     "machineIdTitle": "Machine-ID",
     "notAvailable": "Niet beschikbaar",
+    "overLimitWarning": "Deze licentie staat {{limit}} accounts toe, maar deze implementatie heeft er momenteel {{used}}. Synchronisatie is gepauzeerd totdat accounts worden verwijderd of een licentie met een hogere limiet wordt geïnstalleerd.",
     "pasteHere": "Plak licentie-inhoud hier...",
     "readFileFailed": "Kan bestand niet lezen",
     "status": "Status",
@@ -2581,6 +2586,12 @@
     "relative": "Relatief"
   },
   "settings": {
+    "access": {
+      "empty": {
+        "description": "Je hebt nog geen toegang tot accounts. Vraag een beheerder om je toegang tot een account te geven.",
+        "title": "Geen toegankelijke accounts"
+      }
+    },
     "accounts": "Accounts",
     "acl": "Acl",
     "actions": "Acties",
@@ -2901,7 +2912,8 @@
       "profile": "Profiel",
       "proxy": "Netwerkproxy",
       "siem": "SIEM",
-      "sso": "Single Sign-On"
+      "sso": "Single Sign-On",
+      "updates": "Updatecontrole"
     },
     "sidebarGroups": {
       "account": "Account",
@@ -3003,6 +3015,14 @@
     "type": "Type",
     "updateTheProxyHere": "Werk de Proxy hier bij. ",
     "updatedAt": "Bijgewerkt Op",
+    "updates": {
+      "description": "Bepaalt of Bichon GitHub raadpleegt voor release-informatie.",
+      "enabledHint": "Verzoeken gaan naar api.github.com en bevatten geen account-, mail- of installatiegegevens. Als je dit uitschakelt, stopt ook het GitHub-steraantal in de koptekst.",
+      "enabledLabel": "GitHub controleren op nieuwe releases",
+      "offHint": "Updatecontrole staat uit. Bichon doet geen verzoeken aan api.github.com; werk bij door handmatig een release te downloaden.",
+      "saved": "Update-instelling opgeslagen",
+      "title": "Updatecontrole"
+    },
     "url": "Url",
     "useNewPasswordForNextLogin": "Gebruik het nieuwe wachtwoord voor uw volgende login.",
     "useProxy": "Gebruik Proxy",
@@ -3028,7 +3048,10 @@
   },
   "systemConfig": {
     "runtime": {
+      "caCertificatesLoaded": "{{value}} certificaten geladen",
       "desc": "Runtimewaarden worden in de database opgeslagen en gaan vóór de startconfiguratie; gevoelige velden worden vastgezet door een expliciete startwaarde en alleen-lezen getoond. Wijzigingen aan listeners gelden na een herstart.",
+      "imapCaFileHelp": "Absoluut pad naar een PEM-bundel of een map met PEM-bestanden met extra CA-certificaten voor uitgaand IMAP-TLS. Wordt toegevoegd aan de ingebouwde roots; leeg laten om uit te schakelen.",
+      "imapUseSystemCaHelp": "Vertrouw voor uitgaand IMAP-TLS ook de certificaatopslag van het besturingssysteem. Handig voor bedrijfsroots die op OS-niveau zijn geïnstalleerd.",
       "invalid": "Sommige waarden vallen buiten het toegestane bereik. Controleer de gemarkeerde velden.",
       "lockedByStartup": "Beheerd door de startconfiguratie. Wijzig de omgevingsvariabele of CLI-optie en herstart.",
       "resetDone": "Runtime-overschrijvingen gewist",

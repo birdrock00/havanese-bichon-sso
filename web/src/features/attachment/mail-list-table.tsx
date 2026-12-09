@@ -62,7 +62,7 @@ export function AttachmentListTable({
         const accountPrefix = account_email.split('@')[0];
 
         return (
-          <div className="flex flex-col py-0.5 min-w-0 group">
+          <div className="flex flex-col min-w-0 group">
             <div
               className="cursor-pointer hover:text-primary transition-colors flex items-center gap-1.5"
               title={wire_from ? `via ${wire_from}` : undefined}
@@ -76,7 +76,7 @@ export function AttachmentListTable({
               </LongText>
             </div>
 
-            <div className="flex items-center gap-1 mt-1 text-[10px] text-muted-foreground/70">
+            <div className="flex items-center gap-1 mt-0.5 text-[10px] leading-none text-muted-foreground/70">
               <span
                 className="truncate max-w-[90px] hover:text-primary cursor-pointer transition-colors"
                 title={account_email}
@@ -143,10 +143,6 @@ export function AttachmentListTable({
         const { name, content_type, is_message } = row.original;
         const safeName = name ?? "n/a";
 
-        const shortContentType = content_type
-          ? content_type.split('/').pop()?.toUpperCase().replace('X-', '')
-          : "UNK";
-
         return (
           <div className="flex flex-col min-w-0 py-0.5">
             <div className="flex items-center gap-2.5">
@@ -179,15 +175,28 @@ export function AttachmentListTable({
                 {safeName}
               </LongText>}
             </div>
-            <div className="flex items-center gap-1 ml-6.5 mt-1">
-              <span className="text-[10px] text-muted-foreground font-mono bg-muted px-1 py-0.5 rounded-sm">
-                {shortContentType}
-              </span>
-            </div>
           </div>
         );
       },
       meta: { className: 'text-left text-xs' },
+    },
+    {
+      accessorKey: 'content_type',
+      header: t('attachment.type'),
+      cell: ({ row }) => {
+        const contentType = row.original.content_type;
+        const shortContentType = contentType
+          ? contentType.split('/').pop()?.toUpperCase().replace('X-', '')
+          : 'UNK';
+        return (
+          <span className="text-[10px] text-muted-foreground font-mono bg-muted px-1 py-0.5 rounded-sm">
+            {shortContentType}
+          </span>
+        );
+      },
+      meta: { className: 'text-left text-xs' },
+      minSize: 80,
+      maxSize: 80,
     },
     {
       accessorKey: 'size',

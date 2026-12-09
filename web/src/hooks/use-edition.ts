@@ -13,6 +13,9 @@ export interface EditionInfo {
   // Upstream Pro flag; the community features endpoint does not send it,
   // so it stays optional and falls back to false below.
   approval_enabled?: boolean
+  /** False when a Pro/Enterprise administrator turned update checks off.
+   *  Community always reports true. */
+  check_updates?: boolean
 }
 
 /** Product name for the running edition. A customer's configured branding
@@ -59,5 +62,8 @@ export function useEdition() {
     ldapEnabled: data?.ldap_enabled ?? false,
     siemEnabled: data?.siem_enabled ?? false,
     approvalEnabled: data?.approval_enabled ?? false,
+    /** Defaults to false until `/features` answers, so the star button never
+     *  fires a GitHub request before the switch is known. */
+    checkUpdates: data?.check_updates ?? false,
   } as const
 }

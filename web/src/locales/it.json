@@ -286,6 +286,8 @@
     "enterPassword": "Inserisci la tua password",
     "enterValue": "Inserisci un valore",
     "everyMinutes": "ogni {{minutes}} minuti",
+    "favorite": "Preferito",
+    "favoritesOnly": "Solo preferiti",
     "field": "Campo",
     "filters": {
       "addHeader": "Aggiungi intestazione",
@@ -903,6 +905,7 @@
     "size": "Dimensione file",
     "source": "Origine",
     "subject": "Oggetto",
+    "type": "Tipo",
     "viewEmbeddedEmail": "Visualizza email incorporata"
   },
   "attachment_preview": {
@@ -1031,6 +1034,7 @@
     "ssoNotEnabled": "SSO non abilitato",
     "ssoNotEnabledDesc": "OIDC SSO non è abilitato sul server. Contatta il tuo amministratore per abilitarlo.",
     "ssoUnavailable": "L'accesso singolo non è disponibile al momento. Accedi qui con il tuo account locale o riprova più tardi.",
+    "tooManyAttempts": "Troppi tentativi. Attendi {{seconds}} secondi e riprova.",
     "username": "Nome utente",
     "welcome": "Benvenuto in Bichon",
     "youWillNeedToLogInAgain": "Dovrai accedere nuovamente per accedere al tuo account."
@@ -1776,6 +1780,7 @@
     "machineIdDesc": "Identificativo univoco per questo dispositivo necessario per generare una licenza offline.",
     "machineIdTitle": "ID macchina",
     "notAvailable": "Non disponibile",
+    "overLimitWarning": "Questa licenza consente {{limit}} account, ma questa distribuzione ne ha attualmente {{used}}. La sincronizzazione è sospesa finché non vengono rimossi account o non viene installata una licenza di livello superiore.",
     "pasteHere": "Incolla qui il contenuto della licenza...",
     "readFileFailed": "Lettura del file non riuscita",
     "status": "Stato",
@@ -2581,6 +2586,12 @@
     "relative": "Relativa"
   },
   "settings": {
+    "access": {
+      "empty": {
+        "description": "Non hai ancora accesso a nessun account. Chiedi a un amministratore di concederti l'accesso a un account.",
+        "title": "Nessun account accessibile"
+      }
+    },
     "accounts": "Account",
     "acl": "Acl",
     "actions": "Azioni",
@@ -2901,7 +2912,8 @@
       "profile": "Profilo",
       "proxy": "Proxy di rete",
       "siem": "SIEM",
-      "sso": "Single Sign-On"
+      "sso": "Single Sign-On",
+      "updates": "Controllo aggiornamenti"
     },
     "sidebarGroups": {
       "account": "Account",
@@ -3003,6 +3015,14 @@
     "type": "Tipo",
     "updateTheProxyHere": "Aggiorna il Proxy qui. ",
     "updatedAt": "Aggiornato Il",
+    "updates": {
+      "description": "Controlla se Bichon contatta GitHub per le informazioni sulle versioni.",
+      "enabledHint": "Le richieste vanno a api.github.com e non contengono dati di account, posta o installazione. Disattivando questa opzione si ferma anche il conteggio delle stelle GitHub nell'intestazione.",
+      "enabledLabel": "Cerca nuove versioni su GitHub",
+      "offHint": "Il controllo aggiornamenti è disattivato. Bichon non effettua richieste a api.github.com; aggiorna scaricando manualmente una versione.",
+      "saved": "Impostazione aggiornamenti salvata",
+      "title": "Controllo aggiornamenti"
+    },
     "url": "Url",
     "useNewPasswordForNextLogin": "Usa la nuova password per il prossimo accesso.",
     "useProxy": "Usa Proxy",
@@ -3028,7 +3048,10 @@
   },
   "systemConfig": {
     "runtime": {
+      "caCertificatesLoaded": "{{value}} certificati caricati",
       "desc": "I valori di runtime sono salvati nel database e prevalgono sulla configurazione di avvio; i campi sensibili sono bloccati da un valore di avvio esplicito e mostrati in sola lettura. Le modifiche ai listener si applicano dopo il riavvio.",
+      "imapCaFileHelp": "Percorso assoluto di un bundle PEM o di una directory di file PEM con CA aggiuntive considerate attendibili per l'IMAP TLS in uscita. Viene aggiunto alle radici integrate; lascia vuoto per disattivarlo.",
+      "imapUseSystemCaHelp": "Considera attendibile anche l'archivio certificati del sistema operativo per l'IMAP TLS in uscita. Utile per le radici aziendali installate a livello di sistema.",
       "invalid": "Alcuni valori sono fuori intervallo. Controlla i campi evidenziati.",
       "lockedByStartup": "Controllato dalla configurazione di avvio. Modificare la variabile d'ambiente o l'opzione CLI e riavviare.",
       "resetDone": "Override di runtime cancellati",

@@ -286,6 +286,8 @@
     "enterPassword": "Wprowadź hasło",
     "enterValue": "Wpisz wartość",
     "everyMinutes": "co {{minutes}} minut",
+    "favorite": "Ulubione",
+    "favoritesOnly": "Tylko ulubione",
     "field": "Pole",
     "filters": {
       "addHeader": "Dodaj nagłówek",
@@ -903,6 +905,7 @@
     "size": "Rozmiar pliku",
     "source": "Źródło",
     "subject": "Temat",
+    "type": "Typ",
     "viewEmbeddedEmail": "Wyświetl osadzony e-mail"
   },
   "attachment_preview": {
@@ -1031,6 +1034,7 @@
     "ssoNotEnabled": "SSO nie jest włączone",
     "ssoNotEnabledDesc": "OIDC SSO nie jest włączone na serwerze. Skontaktuj się z administratorem, aby je włączyć.",
     "ssoUnavailable": "Logowanie jednokrotne jest obecnie niedostępne. Zaloguj się tutaj za pomocą konta lokalnego lub spróbuj ponownie później.",
+    "tooManyAttempts": "Zbyt wiele prób. Poczekaj {{seconds}} sekund i spróbuj ponownie.",
     "username": "Nazwa",
     "welcome": "Witaj w Bichon",
     "youWillNeedToLogInAgain": "Musisz zalogować się ponownie, aby ponownie móc korzystać."
@@ -1776,6 +1780,7 @@
     "machineIdDesc": "Unikalny identyfikator tego urządzenia wymagany do wygenerowania licencji offline.",
     "machineIdTitle": "Identyfikator maszyny",
     "notAvailable": "N/D",
+    "overLimitWarning": "Ta licencja pozwala na {{limit}} kont, ale to wdrożenie ma obecnie {{used}}. Synchronizacja jest wstrzymana, dopóki konta nie zostaną usunięte lub nie zostanie zainstalowana licencja wyższego poziomu.",
     "pasteHere": "Wklej treść licencji tutaj...",
     "readFileFailed": "Nie udało się odczytać pliku",
     "status": "Status",
@@ -2581,6 +2586,12 @@
     "relative": "Wzglednie"
   },
   "settings": {
+    "access": {
+      "empty": {
+        "description": "Nie masz jeszcze dostępu do żadnego konta. Poproś administratora o przyznanie dostępu do konta.",
+        "title": "Brak dostępnych kont"
+      }
+    },
     "accounts": "Konta",
     "acl": "ACL",
     "actions": "Akcje",
@@ -2901,7 +2912,8 @@
       "profile": "Profil",
       "proxy": "Proxy sieciowe",
       "siem": "SIEM",
-      "sso": "Logowanie jednokrotne"
+      "sso": "Logowanie jednokrotne",
+      "updates": "Sprawdzanie aktualizacji"
     },
     "sidebarGroups": {
       "account": "Konto",
@@ -3003,6 +3015,14 @@
     "type": "Typ",
     "updateTheProxyHere": "Uaktualnij Proxy tutaj. ",
     "updatedAt": "Zaktualizowano o",
+    "updates": {
+      "description": "Określa, czy Bichon kontaktuje GitHub w celu pobrania informacji o wydaniach.",
+      "enabledHint": "Żądania trafiają do api.github.com i nie zawierają danych konta, wiadomości ani instalacji. Wyłączenie tej opcji zatrzymuje także licznik gwiazdek GitHub w nagłówku.",
+      "enabledLabel": "Sprawdzaj nowe wydania na GitHubie",
+      "offHint": "Sprawdzanie aktualizacji jest wyłączone. Bichon nie wysyła żądań do api.github.com; zaktualizuj, pobierając wydanie ręcznie.",
+      "saved": "Zapisano ustawienie aktualizacji",
+      "title": "Sprawdzanie aktualizacji"
+    },
     "url": "URL",
     "useNewPasswordForNextLogin": "Użyj nowego hasła przy następnym logowaniu",
     "useProxy": "Użyj Proxy",
@@ -3028,7 +3048,10 @@
   },
   "systemConfig": {
     "runtime": {
+      "caCertificatesLoaded": "Załadowano certyfikaty: {{value}}",
       "desc": "Wartości uruchomieniowe są przechowywane w bazie i mają pierwszeństwo przed konfiguracją startową; pola krytyczne są blokowane jawną wartością startową i wyświetlane tylko do odczytu. Zmiany listenerów działają po restarcie.",
+      "imapCaFileHelp": "Bezwzględna ścieżka do pakietu PEM lub katalogu z plikami PEM z dodatkowymi urzędami CA zaufanymi dla wychodzącego IMAP TLS. Dodawana do wbudowanych korzeni; pozostaw puste, aby wyłączyć.",
+      "imapUseSystemCaHelp": "Ufaj także magazynowi certyfikatów systemu operacyjnego dla wychodzącego IMAP TLS. Przydatne dla korzeni enterprise zainstalowanych na poziomie systemu.",
       "invalid": "Niektóre wartości są poza dozwolonym zakresem. Sprawdź wyróżnione pola.",
       "lockedByStartup": "Sterowane przez konfigurację startową. Zmień zmienną środowiskową lub opcję CLI i uruchom ponownie.",
       "resetDone": "Wyczyszczono nadpisania czasu działania",

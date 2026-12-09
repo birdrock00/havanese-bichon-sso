@@ -13,7 +13,7 @@ members = [
 resolver = "2"
 
 [workspace.package]
-version = "2.4.6"
+version = "2.4.8"
 edition = "2021"
 
 [workspace.dependencies]
@@ -51,7 +51,7 @@ utf7-imap = "0.3.2"
 mail-parser = { version = '1.0', features = ["serde", "full_encoding"] }
 # mail-send = "0.5.2"
 tokio-rustls = { version = "0.26", default-features = false, features = [
-    "ring",
+    "aws_lc_rs",
     "tls12",
 ] }
 timeago = "0.6.1"
@@ -62,12 +62,21 @@ num_cpus = "1.17.0"
 rand = "0.10"
 encoding_rs = "0.8"
 webpki-roots = "1.0"
-rustls = { version = "0.23", default-features = false, features = ["ring"] }
+# aws-lc-rs (not ring) so TLS can negotiate hybrid post-quantum key exchange
+# (X25519MLKEM768). `prefer-post-quantum` puts that group first; without it the
+# provider still supports it but lists it last after the classical groups.
+rustls = { version = "0.23", default-features = false, features = [
+    "aws_lc_rs",
+    "prefer-post-quantum",
+    "std",
+    "tls12",
+] }
 rustls-pki-types = "1.15"
 tokio-io-timeout = "1.2.1"
 semver = "1.0.28"
 governor = "0.10.4"
 lru = "0.18"
+mimalloc = "0.1"
 mime_guess = "2.0.5"
 hex = "0.4.3"
 time = { version = "0.3", features = [
@@ -90,6 +99,7 @@ console = "0.16.4"
 mail-send = "0.6"
 rcgen = "0.14"
 rustls-pemfile = "2.2.0"
+rustls-native-certs = "0.8"
 blake3 = "1.8"
 uuid = { version = "1.26", features = ["v4", "v7", "serde"] }
 fjall = { version = "3.1", features = ["lz4", "metrics", "bytes_1"] }

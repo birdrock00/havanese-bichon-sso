@@ -286,6 +286,8 @@
     "enterPassword": "Skriv inn passordet ditt",
     "enterValue": "Vennligst skriv inn en verdi",
     "everyMinutes": "hvert {{minutes}} minutt",
+    "favorite": "Favoritt",
+    "favoritesOnly": "Bare favoritter",
     "field": "Felt",
     "filters": {
       "addHeader": "Legg til header",
@@ -903,6 +905,7 @@
     "size": "Filstørrelse",
     "source": "Kilde",
     "subject": "Emne",
+    "type": "Type",
     "viewEmbeddedEmail": "Vis innebygd e-post"
   },
   "attachment_preview": {
@@ -1031,6 +1034,7 @@
     "ssoNotEnabled": "SSO er ikke aktivert",
     "ssoNotEnabledDesc": "OIDC SSO er ikke aktivert på serveren. Kontakt administratoren for å aktivere det.",
     "ssoUnavailable": "Enkel pålogging er ikke tilgjengelig akkurat nå. Logg inn her med den lokale kontoen din eller prøv igjen senere.",
+    "tooManyAttempts": "For mange forsøk. Vent {{seconds}} sekunder og prøv igjen.",
     "username": "Brukernavn",
     "welcome": "Velkommen til Bichon",
     "youWillNeedToLogInAgain": "Du må logge inn på nytt for å få tilgang til kontoen din."
@@ -1776,6 +1780,7 @@
     "machineIdDesc": "Unik identifikator for denne enheten som kreves for å generere en offline lisens.",
     "machineIdTitle": "Maskin-ID",
     "notAvailable": "Ikke tilgjengelig",
+    "overLimitWarning": "Denne lisensen tillater {{limit}} kontoer, men denne distribusjonen har for øyeblikket {{used}}. Synkroniseringen er satt på pause til kontoer fjernes eller en lisens med høyere grense installeres.",
     "pasteHere": "Lim inn lisensinnhold her...",
     "readFileFailed": "Kunne ikke lese filen",
     "status": "Status",
@@ -2581,6 +2586,12 @@
     "relative": "Relativ"
   },
   "settings": {
+    "access": {
+      "empty": {
+        "description": "Du har ennå ikke tilgang til noen kontoer. Be en administrator om å gi deg tilgang til en.",
+        "title": "Ingen tilgjengelige kontoer"
+      }
+    },
     "accounts": "Kontoer",
     "acl": "Acl",
     "actions": "Handlinger",
@@ -2901,7 +2912,8 @@
       "profile": "Profil",
       "proxy": "Nettverksproxy",
       "siem": "SIEM",
-      "sso": "Single Sign-On"
+      "sso": "Single Sign-On",
+      "updates": "Oppdateringssjekk"
     },
     "sidebarGroups": {
       "account": "Konto",
@@ -3003,6 +3015,14 @@
     "type": "Type",
     "updateTheProxyHere": "Oppdater proxyen her. ",
     "updatedAt": "Oppdatert",
+    "updates": {
+      "description": "Styrer om Bichon kontakter GitHub for versjonsinformasjon.",
+      "enabledHint": "Forespørsler går til api.github.com og inneholder ingen konto-, e-post- eller installasjonsdata. Slår du dette av, stopper også GitHub-stjerneteller i toppteksten.",
+      "enabledLabel": "Sjekk GitHub for nye versjoner",
+      "offHint": "Oppdateringssjekk er av. Bichon sender ingen forespørsler til api.github.com; oppdater ved å laste ned en versjon manuelt.",
+      "saved": "Oppdateringsinnstilling lagret",
+      "title": "Oppdateringssjekk"
+    },
     "url": "Url",
     "useNewPasswordForNextLogin": "Bruk det nye passordet ved neste innlogging.",
     "useProxy": "Bruk Proxy",
@@ -3028,7 +3048,10 @@
   },
   "systemConfig": {
     "runtime": {
+      "caCertificatesLoaded": "{{value}} sertifikater lastet inn",
       "desc": "Kjøretidsverdier lagres i databasen og har forrang for startkonfigurasjonen; sensitive felt låses av en eksplisitt startverdi og vises skrivebeskyttet. Endringer i lyttere gjelder etter omstart.",
+      "imapCaFileHelp": "Absolutt sti til en PEM-bunt eller en mappe med PEM-filer med ekstra betrodde CA-sertifikater for utgående IMAP TLS. Legges til de innebygde rotcertifikatene; la feltet stå tomt for å deaktivere.",
+      "imapUseSystemCaHelp": "Stol også på operativsystemets sertifikatlager for utgående IMAP TLS. Nyttig for bedriftsrotcertifikater installert på OS-nivå.",
       "invalid": "Noen verdier er utenfor det tillatte området. Sjekk de merkede feltene.",
       "lockedByStartup": "Styres av startkonfigurasjonen. Endre miljøvariabelen eller CLI-flagget, og start på nytt.",
       "resetDone": "Kjøretidsoverstyringer fjernet",

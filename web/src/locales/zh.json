@@ -286,6 +286,8 @@
     "enterPassword": "请输入您的密码",
     "enterValue": "请输入一个值",
     "everyMinutes": "每 {{minutes}} 分钟",
+    "favorite": "收藏",
+    "favoritesOnly": "只看收藏",
     "field": "字段",
     "filters": {
       "addHeader": "添加头字段",
@@ -903,6 +905,7 @@
     "size": "文件大小",
     "source": "来源",
     "subject": "主题",
+    "type": "类型",
     "viewEmbeddedEmail": "查看内嵌邮件"
   },
   "attachment_preview": {
@@ -1031,6 +1034,7 @@
     "ssoNotEnabled": "未启用 SSO",
     "ssoNotEnabledDesc": "服务器上未启用 OIDC SSO。请联系管理员启用。",
     "ssoUnavailable": "单点登录当前不可用。请使用本地账户在此登录，或稍后重试。",
+    "tooManyAttempts": "尝试次数过多，请等待 {{seconds}} 秒后重试。",
     "username": "用户名",
     "welcome": "欢迎使用 Bichon",
     "youWillNeedToLogInAgain": "您需要重新登录才能访问您的账户。"
@@ -1776,6 +1780,7 @@
     "machineIdDesc": "生成离线许可证所需的当前设备唯一标识。",
     "machineIdTitle": "机器码",
     "notAvailable": "无",
+    "overLimitWarning": "该 License 允许 {{limit}} 个账户，但当前部署已有 {{used}} 个。删除账户或安装更高档位的 License 之前，同步将暂停。",
     "pasteHere": "在此处粘贴许可证内容...",
     "readFileFailed": "读取文件失败",
     "status": "状态",
@@ -2581,6 +2586,12 @@
     "relative": "相对"
   },
   "settings": {
+    "access": {
+      "empty": {
+        "description": "你还没有任何账户的访问权限。请联系管理员为你授予访问权限。",
+        "title": "无可用账户"
+      }
+    },
     "accounts": "账户",
     "acl": "访问控制列表",
     "actions": "操作",
@@ -2901,7 +2912,8 @@
       "profile": "个人资料",
       "proxy": "网络代理",
       "siem": "SIEM",
-      "sso": "单点登录"
+      "sso": "单点登录",
+      "updates": "更新检查"
     },
     "sidebarGroups": {
       "account": "账户",
@@ -3003,6 +3015,14 @@
     "type": "类型",
     "updateTheProxyHere": "在此更新代理。",
     "updatedAt": "更新时间",
+    "updates": {
+      "description": "控制 Bichon 是否访问 GitHub 获取版本发布信息。",
+      "enabledHint": "请求仅发往 api.github.com，不包含账户、邮件或安装信息。关闭后，页面头部的 GitHub Star 数也不会再获取。",
+      "enabledLabel": "从 GitHub 检查新版本",
+      "offHint": "更新检查已关闭。Bichon 不会向 api.github.com 发起任何请求；请手动下载版本包进行升级。",
+      "saved": "更新设置已保存",
+      "title": "更新检查"
+    },
     "url": "URL",
     "useNewPasswordForNextLogin": "下次登录时使用新密码。",
     "useProxy": "使用代理",
@@ -3028,7 +3048,10 @@
   },
   "systemConfig": {
     "runtime": {
+      "caCertificatesLoaded": "已加载 {{value}} 张证书",
       "desc": "普通运行参数保存在数据库中，优先于启动配置；敏感字段由显式启动值锁定并显示为只读。监听器相关改动需重启生效。",
+      "imapCaFileHelp": "为出站 IMAP TLS 额外信任的 CA 证书路径：一个 PEM 文件，或存放 PEM 文件的目录，叠加在内置根证书之上；留空表示不使用。",
+      "imapUseSystemCaHelp": "出站 IMAP TLS 同时信任操作系统证书库，适用于在系统层安装的企业根证书。",
       "invalid": "有数值超出允许范围，请检查标红的字段。",
       "lockedByStartup": "由启动配置控制。请修改环境变量或命令行参数并重启。",
       "resetDone": "已清除运行时覆盖值",

@@ -286,6 +286,8 @@
     "enterPassword": "Geben Sie Ihr Passwort ein",
     "enterValue": "Wert eingeben",
     "everyMinutes": "alle {{minutes}} Minuten",
+    "favorite": "Favorit",
+    "favoritesOnly": "Nur Favoriten",
     "field": "Feld",
     "filters": {
       "addHeader": "Header hinzufügen",
@@ -903,6 +905,7 @@
     "size": "Dateigröße",
     "source": "Quelle",
     "subject": "Betreff",
+    "type": "Typ",
     "viewEmbeddedEmail": "Eingebettete E-Mail anzeigen"
   },
   "attachment_preview": {
@@ -1031,6 +1034,7 @@
     "ssoNotEnabled": "SSO ist nicht aktiviert",
     "ssoNotEnabledDesc": "OIDC-SSO ist auf dem Server nicht aktiviert. Wende dich an deinen Administrator, um es zu aktivieren.",
     "ssoUnavailable": "Single Sign-on ist derzeit nicht verfügbar. Melden Sie sich hier mit Ihrem lokalen Konto an oder versuchen Sie es später erneut.",
+    "tooManyAttempts": "Zu viele Versuche. Bitte warte {{seconds}} Sekunden und versuche es erneut.",
     "username": "Benutzername",
     "welcome": "Willkommen bei Bichon",
     "youWillNeedToLogInAgain": "Sie müssen sich erneut anmelden, um auf Ihr Konto zuzugreifen."
@@ -1776,6 +1780,7 @@
     "machineIdDesc": "Eindeutige Kennung für dieses Gerät, die zum Generieren einer Offline-Lizenz erforderlich ist.",
     "machineIdTitle": "Maschinen-ID",
     "notAvailable": "Nicht verfügbar",
+    "overLimitWarning": "Diese Lizenz erlaubt {{limit}} Konten, aber diese Bereitstellung hat derzeit {{used}}. Die Synchronisierung ist pausiert, bis Konten entfernt oder eine Lizenz mit höherem Limit installiert wird.",
     "pasteHere": "Lizenzinhalt hier einfügen...",
     "readFileFailed": "Datei konnte nicht gelesen werden",
     "status": "Status",
@@ -2581,6 +2586,12 @@
     "relative": "Relativ"
   },
   "settings": {
+    "access": {
+      "empty": {
+        "description": "Sie haben noch keinen Zugriff auf Konten. Bitten Sie einen Administrator, Ihnen Zugriff auf ein Konto zu gewähren.",
+        "title": "Keine verfügbaren Konten"
+      }
+    },
     "accounts": "Konten",
     "acl": "ACL",
     "actions": "Aktionen",
@@ -2901,7 +2912,8 @@
       "profile": "Profil",
       "proxy": "Netzwerk-Proxy",
       "siem": "SIEM",
-      "sso": "Single Sign-On"
+      "sso": "Single Sign-On",
+      "updates": "Update-Prüfung"
     },
     "sidebarGroups": {
       "account": "Konto",
@@ -3003,6 +3015,14 @@
     "type": "Typ",
     "updateTheProxyHere": "Aktualisieren Sie den Proxy hier. ",
     "updatedAt": "Aktualisiert am",
+    "updates": {
+      "description": "Steuert, ob Bichon GitHub nach Versionsinformationen fragt.",
+      "enabledHint": "Anfragen gehen an api.github.com und enthalten keine Konto-, Mail- oder Installationsdaten. Wenn Sie dies deaktivieren, wird auch die GitHub-Sternanzahl in der Kopfzeile nicht mehr geladen.",
+      "enabledLabel": "GitHub auf neue Versionen prüfen",
+      "offHint": "Die Update-Prüfung ist aus. Bichon sendet keine Anfragen an api.github.com; aktualisieren Sie durch manuelles Herunterladen einer Version.",
+      "saved": "Update-Einstellung gespeichert",
+      "title": "Update-Prüfung"
+    },
     "url": "Url",
     "useNewPasswordForNextLogin": "Verwenden Sie das neue Passwort für die nächste Anmeldung.",
     "useProxy": "Proxy verwenden",
@@ -3028,7 +3048,10 @@
   },
   "systemConfig": {
     "runtime": {
+      "caCertificatesLoaded": "{{value}} Zertifikate geladen",
       "desc": "Normale Laufzeiteinstellungen werden in der Datenbank gespeichert und haben Vorrang vor der Startkonfiguration; sicherheitsrelevante Felder werden durch einen expliziten Startwert fixiert und schreibgeschützt angezeigt. Änderungen an Listenern wirken nach einem Neustart.",
+      "imapCaFileHelp": "Absoluter Pfad zu einem PEM-Bundle oder einem Verzeichnis mit PEM-Dateien zusätzlicher CA-Zertifikate für ausgehendes IMAP-TLS. Wird zu den eingebauten Stammzertifikaten hinzugefügt; leer lassen zum Deaktivieren.",
+      "imapUseSystemCaHelp": "Vertraut für ausgehendes IMAP-TLS zusätzlich dem Zertifikatsspeicher des Betriebssystems. Nützlich für Stammzertifikate, die auf OS-Ebene installiert sind.",
       "invalid": "Einige Werte liegen außerhalb des zulässigen Bereichs. Prüfen Sie die markierten Felder.",
       "lockedByStartup": "Wird durch die Startkonfiguration gesteuert. Ändern Sie die Umgebungsvariable oder das CLI-Flag und starten Sie neu.",
       "resetDone": "Laufzeit-Überschreibungen gelöscht",

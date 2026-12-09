@@ -286,6 +286,8 @@
     "enterPassword": "Zadejte heslo",
     "enterValue": "Zadejte hodnotu",
     "everyMinutes": "každých {{minutes}} min",
+    "favorite": "Oblíbený",
+    "favoritesOnly": "Pouze oblíbené",
     "field": "Pole",
     "filters": {
       "addHeader": "Přidat hlavičku",
@@ -903,6 +905,7 @@
     "size": "Velikost souboru",
     "source": "Zdroj",
     "subject": "Předmět",
+    "type": "Typ",
     "viewEmbeddedEmail": "Zobrazit vložený e-mail"
   },
   "attachment_preview": {
@@ -1031,6 +1034,7 @@
     "ssoNotEnabled": "SSO není zapnuto",
     "ssoNotEnabledDesc": "OIDC SSO není na serveru zapnuto. Pro jeho zapnutí kontaktujte administrátora.",
     "ssoUnavailable": "Jednotné přihlášení momentálně není dostupné. Přihlaste se zde místním účtem nebo to zkuste později znovu.",
+    "tooManyAttempts": "Příliš mnoho pokusů. Počkejte {{seconds}} sekund a zkuste to znovu.",
     "username": "Uživatelské jméno",
     "welcome": "Vítejte v Bichonu",
     "youWillNeedToLogInAgain": "Pro přístup ke svému účtu se budete muset znovu přihlásit."
@@ -1776,6 +1780,7 @@
     "machineIdDesc": "Jedinečný identifikátor tohoto zařízení, potřebný k vygenerování offline licence.",
     "machineIdTitle": "ID stroje",
     "notAvailable": "N/A",
+    "overLimitWarning": "Tato licence povoluje {{limit}} účtů, ale toto nasazení má aktuálně {{used}}. Synchronizace je pozastavena, dokud nebudou účty odstraněny nebo nebude nainstalována licence s vyšším limitem.",
     "pasteHere": "Sem vložte obsah licence...",
     "readFileFailed": "Soubor se nepodařilo přečíst",
     "status": "Stav",
@@ -2581,6 +2586,12 @@
     "relative": "Relativní"
   },
   "settings": {
+    "access": {
+      "empty": {
+        "description": "Zatím nemáte přístup k žádnému účtu. Požádejte správce, aby vám přístup udělil.",
+        "title": "Žádné dostupné účty"
+      }
+    },
     "accounts": "Účty",
     "acl": "ACL",
     "actions": "Akce",
@@ -2901,7 +2912,8 @@
       "profile": "Profil",
       "proxy": "Síťová proxy",
       "siem": "SIEM",
-      "sso": "Jednotné přihlášení"
+      "sso": "Jednotné přihlášení",
+      "updates": "Kontrola aktualizací"
     },
     "sidebarGroups": {
       "account": "Účet",
@@ -3003,6 +3015,14 @@
     "type": "Typ",
     "updateTheProxyHere": "Zde aktualizujete proxy. ",
     "updatedAt": "Aktualizováno",
+    "updates": {
+      "description": "Určuje, zda Bichon kontaktuje GitHub kvůli informacím o vydáních.",
+      "enabledHint": "Požadavky směřují na api.github.com a neobsahují údaje o účtu, poště ani instalaci. Vypnutím se zastaví také počet hvězdiček GitHub v záhlaví.",
+      "enabledLabel": "Kontrolovat nová vydání na GitHubu",
+      "offHint": "Kontrola aktualizací je vypnutá. Bichon neodesílá žádné požadavky na api.github.com; aktualizujte ručním stažením vydání.",
+      "saved": "Nastavení aktualizací uloženo",
+      "title": "Kontrola aktualizací"
+    },
     "url": "URL",
     "useNewPasswordForNextLogin": "Při příštím přihlášení použijte nové heslo.",
     "useProxy": "Použít proxy",
@@ -3028,7 +3048,10 @@
   },
   "systemConfig": {
     "runtime": {
+      "caCertificatesLoaded": "Načteno certifikátů: {{value}}",
       "desc": "Běžné hodnoty se ukládají do databáze a mají přednost před startovní konfigurací; citlivá pole jsou uzamčena explicitní startovní hodnotou a zobrazena jen pro čtení. Změny listenerů se projeví po restartu.",
+      "imapCaFileHelp": "Absolutní cesta k PEM svazku nebo adresáři s PEM soubory obsahujícími další důvěryhodné CA certifikáty pro odchozí IMAP TLS. Přidává se k vestavěným kořenovým certifikátům; ponechte prázdné pro vypnutí.",
+      "imapUseSystemCaHelp": "Pro odchozí IMAP TLS důvěřovat také úložišti certifikátů operačního systému. Užitečné pro podnikové kořenové certifikáty nainstalované na úrovni OS.",
       "invalid": "Některé hodnoty jsou mimo povolený rozsah. Zkontrolujte zvýrazněná pole.",
       "lockedByStartup": "Řídí se startovní konfigurací. Změňte proměnnou prostředí nebo parametr CLI a restartujte.",
       "resetDone": "Přepisy za běhu vymazány",

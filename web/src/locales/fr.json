@@ -286,6 +286,8 @@
     "enterPassword": "Entrez votre mot de passe",
     "enterValue": "Entrez une valeur",
     "everyMinutes": "toutes les {{minutes}} minutes",
+    "favorite": "Favori",
+    "favoritesOnly": "Favoris uniquement",
     "field": "Champ",
     "filters": {
       "addHeader": "Ajouter un en-tête",
@@ -903,6 +905,7 @@
     "size": "Taille du fichier",
     "source": "Source",
     "subject": "Objet",
+    "type": "Type",
     "viewEmbeddedEmail": "Voir l'e-mail intégré"
   },
   "attachment_preview": {
@@ -1031,6 +1034,7 @@
     "ssoNotEnabled": "SSO non activé",
     "ssoNotEnabledDesc": "OIDC SSO n’est pas activé sur le serveur. Contactez votre administrateur pour l’activer.",
     "ssoUnavailable": "L'authentification unique est actuellement indisponible. Connectez-vous ici avec votre compte local ou réessayez plus tard.",
+    "tooManyAttempts": "Trop de tentatives. Veuillez patienter {{seconds}} secondes et réessayer.",
     "username": "Nom d'utilisateur",
     "welcome": "Bienvenue sur Bichon",
     "youWillNeedToLogInAgain": "Vous devrez vous reconnecter pour accéder à votre compte."
@@ -1776,6 +1780,7 @@
     "machineIdDesc": "Identifiant unique de cet appareil requis pour générer une licence hors ligne.",
     "machineIdTitle": "Identifiant de machine",
     "notAvailable": "Non disponible",
+    "overLimitWarning": "Cette licence autorise {{limit}} comptes, mais ce déploiement en compte actuellement {{used}}. La synchronisation est suspendue jusqu'à la suppression de comptes ou l'installation d'une licence d'un niveau supérieur.",
     "pasteHere": "Collez le contenu de la licence ici...",
     "readFileFailed": "Échec de la lecture du fichier",
     "status": "Statut",
@@ -2581,6 +2586,12 @@
     "relative": "Relative"
   },
   "settings": {
+    "access": {
+      "empty": {
+        "description": "Vous n'avez pas encore accès à un compte. Demandez à un administrateur de vous accorder l'accès à un compte.",
+        "title": "Aucun compte accessible"
+      }
+    },
     "accounts": "Comptes",
     "acl": "Acl",
     "actions": "Actions",
@@ -2901,7 +2912,8 @@
       "profile": "Profil",
       "proxy": "Proxy réseau",
       "siem": "SIEM",
-      "sso": "Authentification unique"
+      "sso": "Authentification unique",
+      "updates": "Vérification des mises à jour"
     },
     "sidebarGroups": {
       "account": "Compte",
@@ -3003,6 +3015,14 @@
     "type": "Type",
     "updateTheProxyHere": "Mettez à jour le Proxy ici. ",
     "updatedAt": "Mis à jour le",
+    "updates": {
+      "description": "Contrôle si Bichon interroge GitHub pour les informations de version.",
+      "enabledHint": "Les requêtes vont vers api.github.com et ne contiennent aucune donnée de compte, de courrier ou d'installation. La désactivation arrête aussi le compteur d'étoiles GitHub dans l'en-tête.",
+      "enabledLabel": "Vérifier les nouvelles versions sur GitHub",
+      "offHint": "La vérification des mises à jour est désactivée. Bichon n'envoie aucune requête à api.github.com ; mettez à jour en téléchargeant manuellement une version.",
+      "saved": "Paramètre de mise à jour enregistré",
+      "title": "Vérification des mises à jour"
+    },
     "url": "Url",
     "useNewPasswordForNextLogin": "Utilisez le nouveau mot de passe pour la prochaine connexion.",
     "useProxy": "Utiliser un Proxy",
@@ -3028,7 +3048,10 @@
   },
   "systemConfig": {
     "runtime": {
+      "caCertificatesLoaded": "{{value}} certificats chargés",
       "desc": "Les valeurs d'exécution sont stockées dans la base et priment sur la configuration de démarrage ; les champs sensibles sont figés par une valeur de démarrage explicite et affichés en lecture seule. Les changements de listener s'appliquent après redémarrage.",
+      "imapCaFileHelp": "Chemin absolu vers un bundle PEM ou un répertoire de fichiers PEM contenant des CA supplémentaires approuvées pour l'IMAP TLS sortant. Ajouté aux racines intégrées ; laisser vide pour désactiver.",
+      "imapUseSystemCaHelp": "Fait aussi confiance au magasin de certificats du système pour l'IMAP TLS sortant. Utile pour les racines d'entreprise installées au niveau de l'OS.",
       "invalid": "Certaines valeurs sont hors limites. Vérifiez les champs signalés.",
       "lockedByStartup": "Contrôlé par la configuration de démarrage. Modifiez la variable d'environnement ou l'option CLI, puis redémarrez.",
       "resetDone": "Surcharges d'exécution supprimées",

@@ -286,6 +286,8 @@
     "enterPassword": "Enter your password",
     "enterValue": "Please enter a value",
     "everyMinutes": "every {{minutes}} minutes",
+    "favorite": "Favorite",
+    "favoritesOnly": "Favorites only",
     "field": "Field",
     "filters": {
       "addHeader": "Add Header",
@@ -903,6 +905,7 @@
     "size": "File size",
     "source": "Source",
     "subject": "Subject",
+    "type": "Type",
     "viewEmbeddedEmail": "View embedded email"
   },
   "attachment_preview": {
@@ -1031,6 +1034,7 @@
     "ssoNotEnabled": "SSO is not enabled",
     "ssoNotEnabledDesc": "OIDC SSO has not been enabled on the server. Contact your administrator to enable it.",
     "ssoUnavailable": "Single sign-on is currently unavailable. Sign in with your local account here, or try again later.",
+    "tooManyAttempts": "Too many attempts. Please wait {{seconds}} seconds and try again.",
     "username": "Username",
     "welcome": "Welcome to Bichon",
     "youWillNeedToLogInAgain": "You will need to log in again to access your account."
@@ -1776,6 +1780,7 @@
     "machineIdDesc": "Unique identifier for this device required to generate an offline license.",
     "machineIdTitle": "Machine ID",
     "notAvailable": "N/A",
+    "overLimitWarning": "This license allows {{limit}} accounts, but this deployment currently has {{used}}. Syncing is paused until accounts are removed or a higher-tier license is installed.",
     "pasteHere": "Paste license content here...",
     "readFileFailed": "Failed to read file",
     "status": "Status",
@@ -2581,6 +2586,12 @@
     "relative": "Relative"
   },
   "settings": {
+    "access": {
+      "empty": {
+        "description": "You don't have access to any accounts yet. Ask an administrator to grant you access to one.",
+        "title": "No accessible accounts"
+      }
+    },
     "accounts": "Accounts",
     "acl": "Acl",
     "actions": "Actions",
@@ -2901,7 +2912,8 @@
       "profile": "Profile",
       "proxy": "Network Proxy",
       "siem": "SIEM",
-      "sso": "Single Sign-On"
+      "sso": "Single Sign-On",
+      "updates": "Update checks"
     },
     "sidebarGroups": {
       "account": "Account",
@@ -3003,6 +3015,14 @@
     "type": "Type",
     "updateTheProxyHere": "Update the Proxy here. ",
     "updatedAt": "Updated At",
+    "updates": {
+      "description": "Control whether Bichon contacts GitHub for release information.",
+      "enabledHint": "Requests go to api.github.com and carry no account, mail or installation data. Turning this off also stops the GitHub star count in the header.",
+      "enabledLabel": "Check GitHub for new releases",
+      "offHint": "Update checks are off. Bichon makes no requests to api.github.com; upgrade by downloading a release manually.",
+      "saved": "Update setting saved",
+      "title": "Update checks"
+    },
     "url": "Url",
     "useNewPasswordForNextLogin": "Use the new password for your next login.",
     "useProxy": "Use Proxy",
@@ -3028,7 +3048,10 @@
   },
   "systemConfig": {
     "runtime": {
+      "caCertificatesLoaded": "{{value}} certificates loaded",
       "desc": "Operational values are stored in the database and win over the startup configuration; sensitive fields are pinned by an explicit startup value and shown read-only. Listener changes apply after a restart.",
+      "imapCaFileHelp": "Absolute path to a PEM bundle or a directory of PEM files containing extra CAs trusted for outbound IMAP TLS. Added to the built-in roots; leave empty to disable.",
+      "imapUseSystemCaHelp": "Also trust the operating system's certificate store for outbound IMAP TLS. Useful for enterprise roots installed at the OS level.",
       "invalid": "Some values are out of range. Check the highlighted fields.",
       "lockedByStartup": "Controlled by the startup configuration. Change the environment variable or CLI flag and restart.",
       "resetDone": "Runtime overrides cleared",

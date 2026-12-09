@@ -286,6 +286,8 @@
     "enterPassword": "Insira a senha",
     "enterValue": "Insira o Valor",
     "everyMinutes": "A cada {{minutes}} minutos",
+    "favorite": "Favorito",
+    "favoritesOnly": "Apenas favoritos",
     "field": "Campo",
     "filters": {
       "addHeader": "Adicionar cabeçalho",
@@ -903,6 +905,7 @@
     "size": "Tamanho do arquivo",
     "source": "Origem",
     "subject": "Assunto",
+    "type": "Tipo",
     "viewEmbeddedEmail": "Ver e-mail incorporado"
   },
   "attachment_preview": {
@@ -1031,6 +1034,7 @@
     "ssoNotEnabled": "SSO não está habilitado",
     "ssoNotEnabledDesc": "OIDC SSO não está habilitado no servidor. Contate seu administrador para habilitá-lo.",
     "ssoUnavailable": "O início de sessão único não está disponível de momento. Inicie sessão aqui com a sua conta local ou tente novamente mais tarde.",
+    "tooManyAttempts": "Demasiadas tentativas. Aguarde {{seconds}} segundos e tente novamente.",
     "username": "Nome de Usuário",
     "welcome": "Bem-vindo ao Bichon",
     "youWillNeedToLogInAgain": "Você precisará fazer login novamente para acessar sua conta."
@@ -1776,6 +1780,7 @@
     "machineIdDesc": "Identificador único para este dispositivo necessário para gerar uma licença offline.",
     "machineIdTitle": "ID da máquina",
     "notAvailable": "N/D",
+    "overLimitWarning": "Esta licença permite {{limit}} contas, mas esta implementação tem atualmente {{used}}. A sincronização está pausada até que contas sejam removidas ou uma licença de nível superior seja instalada.",
     "pasteHere": "Cole o conteúdo da licença aqui...",
     "readFileFailed": "Falha ao ler o arquivo",
     "status": "Status",
@@ -2581,6 +2586,12 @@
     "relative": "Relativo"
   },
   "settings": {
+    "access": {
+      "empty": {
+        "description": "Ainda não tem acesso a nenhuma conta. Peça a um administrador para lhe conceder acesso a uma conta.",
+        "title": "Sem contas acessíveis"
+      }
+    },
     "accounts": "Contas",
     "acl": "ACL",
     "actions": "Ações",
@@ -2901,7 +2912,8 @@
       "profile": "Perfil",
       "proxy": "Proxy de rede",
       "siem": "SIEM",
-      "sso": "Início de sessão único"
+      "sso": "Início de sessão único",
+      "updates": "Verificação de atualizações"
     },
     "sidebarGroups": {
       "account": "Conta",
@@ -3003,6 +3015,14 @@
     "type": "Tipo",
     "updateTheProxyHere": "Atualize o Proxy aqui.",
     "updatedAt": "Atualizado Em",
+    "updates": {
+      "description": "Controla se o Bichon contacta o GitHub para obter informações de versão.",
+      "enabledHint": "Os pedidos vão para api.github.com e não incluem dados de conta, correio ou instalação. Desativar esta opção também interrompe a contagem de estrelas do GitHub no cabeçalho.",
+      "enabledLabel": "Verificar novas versões no GitHub",
+      "offHint": "A verificação de atualizações está desativada. O Bichon não faz pedidos a api.github.com; atualize transferindo uma versão manualmente.",
+      "saved": "Definição de atualização guardada",
+      "title": "Verificação de atualizações"
+    },
     "url": "URL",
     "useNewPasswordForNextLogin": "Use a nova senha para o próximo login.",
     "useProxy": "Usar Proxy",
@@ -3028,7 +3048,10 @@
   },
   "systemConfig": {
     "runtime": {
+      "caCertificatesLoaded": "{{value}} certificados carregados",
       "desc": "Valores de execução são armazenados no banco e prevalecem sobre a configuração de inicialização; campos sensíveis são fixados por um valor de inicialização explícito e exibidos como somente leitura. Alterações de listener entram em vigor após reiniciar.",
+      "imapCaFileHelp": "Caminho absoluto para um pacote PEM ou diretório de arquivos PEM com CAs adicionais confiáveis para IMAP TLS de saída. É adicionado às raízes integradas; deixe vazio para desativar.",
+      "imapUseSystemCaHelp": "Confie também no repositório de certificados do sistema operacional para IMAP TLS de saída. Útil para raízes corporativas instaladas no nível do sistema.",
       "invalid": "Alguns valores estão fora do intervalo. Verifique os campos destacados.",
       "lockedByStartup": "Controlado pela configuração de inicialização. Altere a variável de ambiente ou a opção de CLI e reinicie.",
       "resetDone": "Substituições de runtime removidas",
