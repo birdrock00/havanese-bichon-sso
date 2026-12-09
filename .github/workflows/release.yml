@@ -19,19 +19,16 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
+        # Fork policy (2026-12-09): Linux targets only. The cluster is all
+        # amd64 and the docker image is multi-arch amd64+arm64; the macOS
+        # and Windows jobs cost 30+ min (and macOS runners fail on capacity),
+        # so they are deliberately not built here. Upstream's full matrix is
+        # untouched in upstream/main; this file is fork-owned.
         include:
           - target: x86_64-unknown-linux-gnu
             os: ubuntu-latest
-          - target: x86_64-unknown-linux-musl
-            os: ubuntu-latest
-          - target: x86_64-apple-darwin
-            os: macos-latest
-          - target: x86_64-pc-windows-msvc
-            os: windows-latest
           - target: aarch64-unknown-linux-gnu
             os: ubuntu-latest
-          - target: aarch64-apple-darwin
-            os: macos-latest
 
     steps:
       - name: Checkout code
