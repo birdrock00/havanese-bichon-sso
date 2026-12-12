@@ -892,6 +892,7 @@
   "attachment": {
     "all_fields_desc": "Matches attachment name, subject, and sender",
     "all_fields_desc_pro": "Matches attachment name, content, subject, and sender",
+    "contentSearchPro": "Pro also searches inside PDF and Word attachments",
     "date": "Date",
     "download": "Download",
     "downloading": "Downloading...",
@@ -1106,6 +1107,7 @@
     "objectsLabel": "objects",
     "objectsTitle": "Objects",
     "otherTarget": "different target",
+    "overdueSince": "Overdue since {{date}}",
     "phase": "Phase",
     "prevPage": "Previous page",
     "rebase": "Rebase audit chain",
@@ -2107,6 +2109,9 @@
     "approval": {
       "decide": "Approve or Reject Dual-Control Requests (Enterprise)"
     },
+    "backup": {
+      "manage": "Trigger Backups and Browse Backup Data"
+    },
     "category": {
       "account": "Account Permissions",
       "compliance": "Compliance (Enterprise)",
@@ -2119,8 +2124,8 @@
     "data": {
       "delete": "Delete Assigned Emails",
       "delete_all": "Delete Emails from All Accounts",
-      "export_batch": "Batch Export Assigned Data",
-      "export_batch_all": "Batch Export All Data",
+      "export_batch": "Batch Export / Restore Assigned Data",
+      "export_batch_all": "Batch Export / Restore All Data",
       "import_batch": "Batch Import Email Data",
       "manage": "Manage Assigned Email Metadata",
       "manage_all": "Manage All Email Metadata",
@@ -2245,7 +2250,8 @@
       "account_resource": "Account Resource Access",
       "compliance": "Compliance (Enterprise)",
       "global_data": "Global Data Access",
-      "identity": "Identity & Management"
+      "identity": "Identity & Management",
+      "operations": "Operations"
     },
     "columns": {
       "actions": "Actions",
@@ -3044,6 +3050,7 @@
   "system": {
     "alertError": "Error",
     "alertWarning": "Warning",
+    "dismissNotification": "Dismiss notification",
     "notifications": "System Notifications"
   },
   "systemConfig": {

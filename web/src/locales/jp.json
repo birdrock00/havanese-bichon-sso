@@ -892,6 +892,7 @@
   "attachment": {
     "all_fields_desc": "添付ファイル名、件名、送信者を照合",
     "all_fields_desc_pro": "添付ファイル名、内容、件名、送信者に一致",
+    "contentSearchPro": "Pro 版では PDF と Word 添付ファイル内のテキストも検索できます",
     "date": "日付",
     "download": "ダウンロード",
     "downloading": "ダウンロード中...",
@@ -1106,6 +1107,7 @@
     "objectsLabel": "個のオブジェクト",
     "objectsTitle": "オブジェクト",
     "otherTarget": "別のターゲット",
+    "overdueSince": "{{date}} から期限超過",
     "phase": "フェーズ",
     "prevPage": "前のページ",
     "rebase": "監査チェーンを再設定",
@@ -2107,6 +2109,9 @@
     "approval": {
       "decide": "二重管理リクエストの承認または却下（Enterprise）"
     },
+    "backup": {
+      "manage": "バックアップの実行とバックアップデータの閲覧"
+    },
     "category": {
       "account": "アカウント権限",
       "compliance": "コンプライアンス（Enterprise）",
@@ -2119,8 +2124,8 @@
     "data": {
       "delete": "割り当てられたメールを削除",
       "delete_all": "すべてのアカウントのメールを削除",
-      "export_batch": "割り当てデータを一括エクスポート",
-      "export_batch_all": "すべてのデータを一括エクスポート",
+      "export_batch": "割り当てデータの一括エクスポート/復元",
+      "export_batch_all": "すべてのデータの一括エクスポート/復元",
       "import_batch": "メールデータを一括インポート",
       "manage": "割り当てられたメールメタデータを管理",
       "manage_all": "すべてのメールメタデータを管理",
@@ -2245,7 +2250,8 @@
       "account_resource": "アカウントリソースアクセス",
       "compliance": "コンプライアンス（Enterprise）",
       "global_data": "グローバルデータアクセス",
-      "identity": "ID と管理"
+      "identity": "ID と管理",
+      "operations": "運用"
     },
     "columns": {
       "actions": "操作",
@@ -3044,6 +3050,7 @@
   "system": {
     "alertError": "エラー",
     "alertWarning": "警告",
+    "dismissNotification": "通知を閉じる",
     "notifications": "システム通知"
   },
   "systemConfig": {

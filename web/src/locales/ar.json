@@ -892,6 +892,7 @@
   "attachment": {
     "all_fields_desc": "مطابقة اسم المرفق، موضوع الرسالة، والمرسل",
     "all_fields_desc_pro": "يطابق اسم المرفق ومحتواه وموضوعه والمرسل",
+    "contentSearchPro": "يبحث Pro أيضًا داخل مرفقات PDF وWord",
     "date": "التاريخ",
     "download": "تنزيل",
     "downloading": "جاري التنزيل...",
@@ -1106,6 +1107,7 @@
     "objectsLabel": "كائنات",
     "objectsTitle": "الكائنات",
     "otherTarget": "هدف مختلف",
+    "overdueSince": "متأخر منذ {{date}}",
     "phase": "المرحلة",
     "prevPage": "الصفحة السابقة",
     "rebase": "إعادة تأسيس سلسلة التدقيق",
@@ -2107,6 +2109,9 @@
     "approval": {
       "decide": "الموافقة على طلبات التحكم المزدوج أو رفضها (Enterprise)"
     },
+    "backup": {
+      "manage": "تشغيل النسخ الاحتياطي وتصفح بيانات النسخ الاحتياطي"
+    },
     "category": {
       "account": "أذونات الحساب",
       "compliance": "الامتثال (Enterprise)",
@@ -2119,8 +2124,8 @@
     "data": {
       "delete": "حذف رسائل البريد الإلكتروني المخصصة",
       "delete_all": "حذف رسائل البريد الإلكتروني من جميع الحسابات",
-      "export_batch": "تصدير دفعي للبيانات المخصصة",
-      "export_batch_all": "تصدير دفعي لجميع البيانات",
+      "export_batch": "تصدير/استعادة البيانات المخصصة دفعة واحدة",
+      "export_batch_all": "تصدير/استعادة جميع البيانات دفعة واحدة",
       "import_batch": "استيراد دفعي لبيانات البريد الإلكتروني",
       "manage": "إدارة بيانات وصفية للبريد الإلكتروني المخصص",
       "manage_all": "إدارة جميع البيانات الوصفية للبريد الإلكتروني",
@@ -2245,7 +2250,8 @@
       "account_resource": "الوصول إلى موارد الحساب",
       "compliance": "الامتثال (Enterprise)",
       "global_data": "الوصول إلى البيانات العالمية",
-      "identity": "الهوية والإدارة"
+      "identity": "الهوية والإدارة",
+      "operations": "العمليات"
     },
     "columns": {
       "actions": "الإجراءات",
@@ -3044,6 +3050,7 @@
   "system": {
     "alertError": "خطأ",
     "alertWarning": "تحذير",
+    "dismissNotification": "تجاهل الإشعار",
     "notifications": "إشعارات النظام"
   },
   "systemConfig": {

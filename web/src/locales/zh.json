@@ -892,6 +892,7 @@
   "attachment": {
     "all_fields_desc": "匹配附件名称、邮件主题和发件人",
     "all_fields_desc_pro": "匹配附件名称、内容、主题和发件人",
+    "contentSearchPro": "Pro 版还能搜索 PDF 和 Word 附件内的文字",
     "date": "日期",
     "download": "下载",
     "downloading": "正在下载...",
@@ -1106,6 +1107,7 @@
     "objectsLabel": "个对象",
     "objectsTitle": "对象",
     "otherTarget": "其他目标",
+    "overdueSince": "自 {{date}} 起已逾期",
     "phase": "阶段",
     "prevPage": "上一页",
     "rebase": "重建审计链",
@@ -2107,6 +2109,9 @@
     "approval": {
       "decide": "审批双人控制请求（企业版）"
     },
+    "backup": {
+      "manage": "触发备份并浏览备份数据"
+    },
     "category": {
       "account": "账户权限",
       "compliance": "合规（企业版）",
@@ -2119,8 +2124,8 @@
     "data": {
       "delete": "删除分配账户的邮件",
       "delete_all": "删除所有账户的邮件",
-      "export_batch": "批量导出分配账户的数据",
-      "export_batch_all": "批量导出所有数据",
+      "export_batch": "批量导出/恢复已授权数据",
+      "export_batch_all": "批量导出/恢复所有数据",
       "import_batch": "批量导入邮件数据",
       "manage": "管理分配账户的邮件元数据",
       "manage_all": "管理所有邮件元数据",
@@ -2245,7 +2250,8 @@
       "account_resource": "账户资源访问",
       "compliance": "合规（企业版）",
       "global_data": "全局数据访问",
-      "identity": "身份与管理"
+      "identity": "身份与管理",
+      "operations": "运维"
     },
     "columns": {
       "actions": "操作",
@@ -3044,6 +3050,7 @@
   "system": {
     "alertError": "错误",
     "alertWarning": "警告",
+    "dismissNotification": "忽略通知",
     "notifications": "系统通知"
   },
   "systemConfig": {

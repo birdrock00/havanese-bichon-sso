@@ -892,6 +892,7 @@
   "attachment": {
     "all_fields_desc": "Matcher vedhæftet filnavn, emne og afsender",
     "all_fields_desc_pro": "Matcher navn, indhold, emne og afsender",
+    "contentSearchPro": "Pro søger også i indholdet af PDF- og Word-vedhæftninger",
     "date": "Dato",
     "download": "Download",
     "downloading": "Downloader...",
@@ -1106,6 +1107,7 @@
     "objectsLabel": "objekter",
     "objectsTitle": "Objekter",
     "otherTarget": "andet mål",
+    "overdueSince": "Forsinket siden {{date}}",
     "phase": "Fase",
     "prevPage": "Forrige side",
     "rebase": "Nulstil revisionskæde",
@@ -2107,6 +2109,9 @@
     "approval": {
       "decide": "Godkend eller afvis anmodninger om dobbeltkontrol (Enterprise)"
     },
+    "backup": {
+      "manage": "Start backup og gennemsyn af backupdata"
+    },
     "category": {
       "account": "Kontotilladelser",
       "compliance": "Compliance (Enterprise)",
@@ -2119,8 +2124,8 @@
     "data": {
       "delete": "Slette tildelte e-mails",
       "delete_all": "Slette e-mails fra alle konti",
-      "export_batch": "Batch-eksportere tildelte data",
-      "export_batch_all": "Batch-eksportere alle data",
+      "export_batch": "Batch-eksport/gendannelse af tildelte data",
+      "export_batch_all": "Batch-eksport/gendannelse af alle data",
       "import_batch": "Batch-importere e-maildata",
       "manage": "Administrere tildelte e-mailmetadata",
       "manage_all": "Administrere al e-mailmetadata",
@@ -2245,7 +2250,8 @@
       "account_resource": "Kontoresource adgang",
       "compliance": "Compliance (Enterprise)",
       "global_data": "Global dataadgang",
-      "identity": "Identitet & Administration"
+      "identity": "Identitet & Administration",
+      "operations": "Drift"
     },
     "columns": {
       "actions": "Handlinger",
@@ -3044,6 +3050,7 @@
   "system": {
     "alertError": "Fejl",
     "alertWarning": "Advarsel",
+    "dismissNotification": "Afvis meddelelse",
     "notifications": "Systemmeddelelser"
   },
   "systemConfig": {

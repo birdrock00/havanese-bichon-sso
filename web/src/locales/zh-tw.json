@@ -892,6 +892,7 @@
   "attachment": {
     "all_fields_desc": "匹配附件名稱、郵件主題和發件人",
     "all_fields_desc_pro": "符合附件名稱、內容、主旨與寄件者",
+    "contentSearchPro": "Pro 版還能搜尋 PDF 和 Word 附件內的文字",
     "date": "日期",
     "download": "下載",
     "downloading": "正在下載...",
@@ -1106,6 +1107,7 @@
     "objectsLabel": "個物件",
     "objectsTitle": "物件",
     "otherTarget": "其他目標",
+    "overdueSince": "自 {{date}} 起已逾期",
     "phase": "階段",
     "prevPage": "上一頁",
     "rebase": "重建稽核鏈",
@@ -2107,6 +2109,9 @@
     "approval": {
       "decide": "審批雙人控制請求（企業版）"
     },
+    "backup": {
+      "manage": "觸發備份並瀏覽備份資料"
+    },
     "category": {
       "account": "帳戶權限",
       "compliance": "合規（企業版）",
@@ -2119,8 +2124,8 @@
     "data": {
       "delete": "刪除指派帳戶的郵件",
       "delete_all": "刪除所有帳戶的郵件",
-      "export_batch": "批次匯出指派帳戶的資料",
-      "export_batch_all": "批次匯出所有資料",
+      "export_batch": "批次匯出/還原已授權資料",
+      "export_batch_all": "批次匯出/還原所有資料",
       "import_batch": "批次匯入郵件資料",
       "manage": "管理指派帳戶的郵件中繼資料",
       "manage_all": "管理所有郵件中繼資料",
@@ -2245,7 +2250,8 @@
       "account_resource": "帳戶資源存取",
       "compliance": "合規（企業版）",
       "global_data": "全域數據存取",
-      "identity": "身份與管理"
+      "identity": "身份與管理",
+      "operations": "維運"
     },
     "columns": {
       "actions": "操作",
@@ -3044,6 +3050,7 @@
   "system": {
     "alertError": "錯誤",
     "alertWarning": "警告",
+    "dismissNotification": "忽略通知",
     "notifications": "系統通知"
   },
   "systemConfig": {

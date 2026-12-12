@@ -892,6 +892,7 @@
   "attachment": {
     "all_fields_desc": "Komt overeen met bijlagennaam, onderwerp en afzender",
     "all_fields_desc_pro": "Komt overeen met naam, inhoud, onderwerp en afzender",
+    "contentSearchPro": "Pro doorzoekt ook de inhoud van PDF- en Word-bijlagen",
     "date": "Datum",
     "download": "Downloaden",
     "downloading": "Downloaden...",
@@ -1106,6 +1107,7 @@
     "objectsLabel": "objecten",
     "objectsTitle": "Objecten",
     "otherTarget": "ander doel",
+    "overdueSince": "Achterstallig sinds {{date}}",
     "phase": "Fase",
     "prevPage": "Vorige pagina",
     "rebase": "Auditketen opnieuw baseren",
@@ -2107,6 +2109,9 @@
     "approval": {
       "decide": "Dual-controlverzoeken goedkeuren of afwijzen (Enterprise)"
     },
+    "backup": {
+      "manage": "Back-ups starten en back-upgegevens bekijken"
+    },
     "category": {
       "account": "Accountmachtigingen",
       "compliance": "Compliance (Enterprise)",
@@ -2119,8 +2124,8 @@
     "data": {
       "delete": "Toegewezen e-mails verwijderen",
       "delete_all": "E-mails van alle accounts verwijderen",
-      "export_batch": "Toegewezen gegevens batchgewijs exporteren",
-      "export_batch_all": "Alle gegevens batchgewijs exporteren",
+      "export_batch": "Toegewezen gegevens in batches exporteren/herstellen",
+      "export_batch_all": "Alle gegevens in batches exporteren/herstellen",
       "import_batch": "E-mailgegevens batchgewijs importeren",
       "manage": "Toegewezen e-mailmetadata beheren",
       "manage_all": "Alle e-mailmetadata beheren",
@@ -2245,7 +2250,8 @@
       "account_resource": "Accountresource toegang",
       "compliance": "Compliance (Enterprise)",
       "global_data": "Globale datatoegang",
-      "identity": "Identiteit & Beheer"
+      "identity": "Identiteit & Beheer",
+      "operations": "Beheer"
     },
     "columns": {
       "actions": "Acties",
@@ -3044,6 +3050,7 @@
   "system": {
     "alertError": "Fout",
     "alertWarning": "Waarschuwing",
+    "dismissNotification": "Melding negeren",
     "notifications": "Systeemmeldingen"
   },
   "systemConfig": {

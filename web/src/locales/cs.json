@@ -892,6 +892,7 @@
   "attachment": {
     "all_fields_desc": "Hledá v názvu přílohy, předmětu a odesílateli",
     "all_fields_desc_pro": "Hledá v názvu přílohy, obsahu, předmětu a odesílateli",
+    "contentSearchPro": "Pro prohledává také obsah příloh PDF a Word",
     "date": "Datum",
     "download": "Stáhnout",
     "downloading": "Stahování...",
@@ -1106,6 +1107,7 @@
     "objectsLabel": "objektů",
     "objectsTitle": "Objekty",
     "otherTarget": "jiný cíl",
+    "overdueSince": "Po termínu od {{date}}",
     "phase": "Fáze",
     "prevPage": "Předchozí stránka",
     "rebase": "Přebudovat auditní řetězec",
@@ -2107,6 +2109,9 @@
     "approval": {
       "decide": "Schvalovat nebo zamítat požadavky dvojí kontroly (Enterprise)"
     },
+    "backup": {
+      "manage": "Spouštění záloh a procházení dat záloh"
+    },
     "category": {
       "account": "Oprávnění k účtům",
       "compliance": "Compliance (Enterprise)",
@@ -2119,8 +2124,8 @@
     "data": {
       "delete": "Mazat přiřazené e-maily",
       "delete_all": "Mazat e-maily ze všech účtů",
-      "export_batch": "Hromadně exportovat přiřazená data",
-      "export_batch_all": "Hromadně exportovat všechna data",
+      "export_batch": "Hromadný export/obnovení přiřazených dat",
+      "export_batch_all": "Hromadný export/obnovení všech dat",
       "import_batch": "Hromadně importovat e-mailová data",
       "manage": "Spravovat metadata přiřazených e-mailů",
       "manage_all": "Spravovat metadata všech e-mailů",
@@ -2245,7 +2250,8 @@
       "account_resource": "Přístup k prostředkům účtů",
       "compliance": "Compliance (Enterprise)",
       "global_data": "Přístup ke globálním datům",
-      "identity": "Identity a správa"
+      "identity": "Identity a správa",
+      "operations": "Provoz"
     },
     "columns": {
       "actions": "Akce",
@@ -3044,6 +3050,7 @@
   "system": {
     "alertError": "Chyba",
     "alertWarning": "Upozornění",
+    "dismissNotification": "Zavřít oznámení",
     "notifications": "Systémová oznámení"
   },
   "systemConfig": {

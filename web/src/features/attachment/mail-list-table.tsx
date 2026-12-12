@@ -62,23 +62,23 @@ export function AttachmentListTable({
         const accountPrefix = account_email.split('@')[0];
 
         return (
-          <div className="flex flex-col min-w-0 group">
+          <div className="flex flex-col min-w-0 w-full group">
             <div
-              className="cursor-pointer hover:text-primary transition-colors flex items-center gap-1.5"
+              className="cursor-pointer hover:text-primary transition-colors flex items-center gap-1.5 w-full min-w-0"
               title={wire_from ? `via ${wire_from}` : undefined}
               onClick={(e) => {
                 e.stopPropagation();
                 setFilter((prev: any) => ({ ...prev, from: from }));
               }}
             >
-              <LongText className="text-xs truncate">
+              <LongText className="text-xs min-w-0">
                 {formatSender(from_name, from)}
               </LongText>
             </div>
 
-            <div className="flex items-center gap-1 mt-0.5 text-[10px] leading-none text-muted-foreground/70">
+            <div className="flex items-center gap-1 mt-0.5 text-[10px] leading-none text-muted-foreground/70 w-full min-w-0">
               <span
-                className="truncate max-w-[90px] hover:text-primary cursor-pointer transition-colors"
+                className="truncate max-w-[90px] min-w-0 hover:text-primary cursor-pointer transition-colors"
                 title={account_email}
                 onClick={(e) => {
                   e.stopPropagation();
@@ -89,20 +89,24 @@ export function AttachmentListTable({
               </span>
 
               <span className="shrink-0 opacity-40">/</span>
-              <span
-                className="truncate max-w-[70px] hover:text-primary cursor-pointer transition-colors"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setFilter((prev: any) => ({ ...prev, account_ids: [account_id], mailbox_ids: [mailbox_id] }));
-                }}
+              <LongText
+                className="max-w-[70px] min-w-0 hover:text-primary cursor-pointer transition-colors"
+                content={mailbox_name}
               >
-                {mailbox_name}
-              </span>
+                <span
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setFilter((prev: any) => ({ ...prev, account_ids: [account_id], mailbox_ids: [mailbox_id] }));
+                  }}
+                >
+                  {mailbox_name}
+                </span>
+              </LongText>
             </div>
           </div>
         );
       },
-      meta: { className: 'text-left text-xs' }
+      meta: { className: 'text-left text-xs', weight: 2.2 }
     },
     {
       accessorKey: "subject",
@@ -132,9 +136,7 @@ export function AttachmentListTable({
           </div>
         );
       },
-      meta: { className: 'text-left text-xs' },
-      minSize: 380,
-      maxSize: 380,
+      meta: { className: 'text-left text-xs', weight: 3.0 },
     },
     {
       accessorKey: "name",
@@ -144,14 +146,14 @@ export function AttachmentListTable({
         const safeName = name ?? "n/a";
 
         return (
-          <div className="flex flex-col min-w-0 py-0.5">
-            <div className="flex items-center gap-2.5">
+          <div className="flex flex-col min-w-0 w-full py-0.5">
+            <div className="flex items-center gap-2.5 w-full min-w-0">
               <AttachmentIcon
                 contentType={content_type ?? ""}
-                className="h-4 w-4 mt-0.5"
+                className="h-4 w-4 mt-0.5 shrink-0"
               />
 
-              {is_message && <div className="group relative flex items-center w-full min-w-0 h-full px-2 py-0.5 overflow-hidden">
+              {is_message && <div className="group relative flex flex-1 items-center min-w-0 h-full px-2 py-0.5 overflow-hidden">
                 <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-primary opacity-0 group-hover:opacity-100 transition-opacity" />
 
                 <div className="text-xs flex flex-wrap gap-x-1 min-w-0 flex-1">
@@ -164,21 +166,21 @@ export function AttachmentListTable({
                         setCurrentAttachment(row.original);
                         setOpen("nested-eml");
                       }}
-                      className="hover:text-primary hover:underline transition-colors truncate"
+                      className="hover:text-primary hover:underline transition-colors truncate min-w-0 max-w-full"
                     >
                       <LongText>{safeName}</LongText>
                     </button>
                   </span>
                 </div>
               </div>}
-              {!is_message && <LongText className='text-xs font-medium max-w-[320px] text-foreground/90'>
+              {!is_message && <LongText className='min-w-0 flex-1 text-xs font-medium max-w-[320px] text-foreground/90'>
                 {safeName}
               </LongText>}
             </div>
           </div>
         );
       },
-      meta: { className: 'text-left text-xs' },
+      meta: { className: 'text-left text-xs', weight: 2.8 },
     },
     {
       accessorKey: 'content_type',
@@ -189,14 +191,17 @@ export function AttachmentListTable({
           ? contentType.split('/').pop()?.toUpperCase().replace('X-', '')
           : 'UNK';
         return (
-          <span className="text-[10px] text-muted-foreground font-mono bg-muted px-1 py-0.5 rounded-sm">
-            {shortContentType}
-          </span>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <span className="inline-block max-w-full truncate align-middle text-[10px] text-muted-foreground font-mono bg-muted px-1 py-0.5 rounded-sm">
+                {shortContentType}
+              </span>
+            </TooltipTrigger>
+            <TooltipContent>{contentType ?? 'UNK'}</TooltipContent>
+          </Tooltip>
         );
       },
-      meta: { className: 'text-left text-xs' },
-      minSize: 80,
-      maxSize: 80,
+      meta: { className: 'text-left text-xs', weight: 0.8 },
     },
     {
       accessorKey: 'size',
@@ -204,9 +209,7 @@ export function AttachmentListTable({
         <DataTableColumnHeader column={column} title={t('attachment.size')} />
       ),
       cell: ({ row }) => <span className='text-xs max-w-[40px]'>{formatBytes(row.original.size)}</span>,
-      meta: { className: 'text-left text-xs' },
-      minSize: 80,
-      maxSize: 80,
+      meta: { className: 'text-left text-xs', weight: 0.9 },
     },
     {
       accessorKey: 'date',
@@ -220,7 +223,7 @@ export function AttachmentListTable({
         return (
           <Tooltip>
             <TooltipTrigger asChild>
-              <span className='text-xs whitespace-nowrap'>
+              <span className='block truncate text-xs'>
                 {dateDisplay === 'absolute' ? absolute : relative}
               </span>
             </TooltipTrigger>
@@ -230,17 +233,13 @@ export function AttachmentListTable({
           </Tooltip>
         )
       },
-      meta: { className: 'text-left text-xs' },
-      minSize: 130,
-      maxSize: 130,
+      meta: { className: 'text-left text-xs', weight: 1.5 },
     },
     {
       id: 'actions',
       header: t('users.columns.actions'),
       cell: DataTableRowActions,
-      meta: { className: 'text-left text-xs' },
-      minSize: 60,
-      maxSize: 60,
+      meta: { className: 'text-left text-xs', weight: 0.65 },
     },
   ]
 

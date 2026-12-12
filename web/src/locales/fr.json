@@ -892,6 +892,7 @@
   "attachment": {
     "all_fields_desc": "Correspond au nom de la pièce jointe, à l'objet et à l'expéditeur",
     "all_fields_desc_pro": "Correspond au nom, contenu, objet et expéditeur de la pièce jointe",
+    "contentSearchPro": "Pro recherche aussi le contenu des pièces jointes PDF et Word",
     "date": "Date",
     "download": "Télécharger",
     "downloading": "Téléchargement en cours...",
@@ -1106,6 +1107,7 @@
     "objectsLabel": "objets",
     "objectsTitle": "Objets",
     "otherTarget": "autre cible",
+    "overdueSince": "En retard depuis {{date}}",
     "phase": "Phase",
     "prevPage": "Page précédente",
     "rebase": "Réinitialiser la chaîne d'audit",
@@ -2107,6 +2109,9 @@
     "approval": {
       "decide": "Approuver ou refuser les demandes de double contrôle (Enterprise)"
     },
+    "backup": {
+      "manage": "Lancer des sauvegardes et parcourir les données de sauvegarde"
+    },
     "category": {
       "account": "Autorisations du compte",
       "compliance": "Conformité (Enterprise)",
@@ -2119,8 +2124,8 @@
     "data": {
       "delete": "Supprimer les e-mails attribués",
       "delete_all": "Supprimer les e-mails de tous les comptes",
-      "export_batch": "Exporter les données attribuées par lot",
-      "export_batch_all": "Exporter toutes les données par lot",
+      "export_batch": "Exporter/restaurer par lot les données attribuées",
+      "export_batch_all": "Exporter/restaurer par lot toutes les données",
       "import_batch": "Importer des données e-mail par lot",
       "manage": "Gérer les métadonnées e-mail attribuées",
       "manage_all": "Gérer toutes les métadonnées e-mail",
@@ -2245,7 +2250,8 @@
       "account_resource": "Accès ressources compte",
       "compliance": "Conformité (Enterprise)",
       "global_data": "Accès données globales",
-      "identity": "Identité & Gestion"
+      "identity": "Identité & Gestion",
+      "operations": "Exploitation"
     },
     "columns": {
       "actions": "Actions",
@@ -3044,6 +3050,7 @@
   "system": {
     "alertError": "Erreur",
     "alertWarning": "Avertissement",
+    "dismissNotification": "Ignorer la notification",
     "notifications": "Notifications système"
   },
   "systemConfig": {

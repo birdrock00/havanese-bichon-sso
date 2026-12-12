@@ -892,6 +892,7 @@
   "attachment": {
     "all_fields_desc": "Corrisponde al nome dell'allegato, all'oggetto e al mittente",
     "all_fields_desc_pro": "Corrisponde a nome, contenuto, oggetto e mittente",
+    "contentSearchPro": "Pro cerca anche all'interno degli allegati PDF e Word",
     "date": "Data",
     "download": "Scarica",
     "downloading": "Download in corso...",
@@ -1106,6 +1107,7 @@
     "objectsLabel": "oggetti",
     "objectsTitle": "Oggetti",
     "otherTarget": "altra destinazione",
+    "overdueSince": "In ritardo dal {{date}}",
     "phase": "Fase",
     "prevPage": "Pagina precedente",
     "rebase": "Reimposta la catena di audit",
@@ -2107,6 +2109,9 @@
     "approval": {
       "decide": "Approva o rifiuta le richieste di doppio controllo (Enterprise)"
     },
+    "backup": {
+      "manage": "Avvia backup e consulta i dati di backup"
+    },
     "category": {
       "account": "Autorizzazioni account",
       "compliance": "Compliance (Enterprise)",
@@ -2119,8 +2124,8 @@
     "data": {
       "delete": "Eliminare le email assegnate",
       "delete_all": "Eliminare le email di tutti gli account",
-      "export_batch": "Esportare i dati assegnati in batch",
-      "export_batch_all": "Esportare tutti i dati in batch",
+      "export_batch": "Esporta/ripristina in batch i dati assegnati",
+      "export_batch_all": "Esporta/ripristina in batch tutti i dati",
       "import_batch": "Importare dati email in batch",
       "manage": "Gestire i metadati email assegnati",
       "manage_all": "Gestire tutti i metadati email",
@@ -2245,7 +2250,8 @@
       "account_resource": "Accesso risorse account",
       "compliance": "Compliance (Enterprise)",
       "global_data": "Accesso dati globali",
-      "identity": "Identità & Gestione"
+      "identity": "Identità & Gestione",
+      "operations": "Operazioni"
     },
     "columns": {
       "actions": "Azioni",
@@ -3044,6 +3050,7 @@
   "system": {
     "alertError": "Errore",
     "alertWarning": "Avvertimento",
+    "dismissNotification": "Ignora notifica",
     "notifications": "Notifiche di sistema"
   },
   "systemConfig": {

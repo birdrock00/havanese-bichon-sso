@@ -892,6 +892,7 @@
   "attachment": {
     "all_fields_desc": "Coincide con el nombre del adjunto, asunto y remitente",
     "all_fields_desc_pro": "Coincide con nombre, contenido, asunto y remitente",
+    "contentSearchPro": "Pro también busca dentro de los adjuntos PDF y Word",
     "date": "Fecha",
     "download": "Descargar",
     "downloading": "Descargando...",
@@ -1106,6 +1107,7 @@
     "objectsLabel": "objetos",
     "objectsTitle": "Objetos",
     "otherTarget": "otro destino",
+    "overdueSince": "Atrasado desde {{date}}",
     "phase": "Fase",
     "prevPage": "Página anterior",
     "rebase": "Reiniciar la cadena de auditoría",
@@ -2107,6 +2109,9 @@
     "approval": {
       "decide": "Aprobar o rechazar solicitudes de doble control (Enterprise)"
     },
+    "backup": {
+      "manage": "Ejecutar copias de seguridad y explorar sus datos"
+    },
     "category": {
       "account": "Permisos de cuenta",
       "compliance": "Cumplimiento (Enterprise)",
@@ -2119,8 +2124,8 @@
     "data": {
       "delete": "Eliminar correos asignados",
       "delete_all": "Eliminar correos de todas las cuentas",
-      "export_batch": "Exportar datos asignados por lotes",
-      "export_batch_all": "Exportar todos los datos por lotes",
+      "export_batch": "Exportar/restaurar por lotes los datos asignados",
+      "export_batch_all": "Exportar/restaurar por lotes todos los datos",
       "import_batch": "Importar datos de correo por lotes",
       "manage": "Gestionar metadatos de correo asignados",
       "manage_all": "Gestionar todos los metadatos de correo",
@@ -2245,7 +2250,8 @@
       "account_resource": "Acceso a recursos de cuenta",
       "compliance": "Cumplimiento (Enterprise)",
       "global_data": "Acceso a datos globales",
-      "identity": "Identidad y Gestión"
+      "identity": "Identidad y Gestión",
+      "operations": "Operaciones"
     },
     "columns": {
       "actions": "Acciones",
@@ -3044,6 +3050,7 @@
   "system": {
     "alertError": "Error",
     "alertWarning": "Advertencia",
+    "dismissNotification": "Descartar notificación",
     "notifications": "Notificaciones del sistema"
   },
   "systemConfig": {

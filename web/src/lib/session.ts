@@ -29,6 +29,14 @@ const KEPT_STORAGE_KEYS = new Set([
   'i18nextLng',
   'vite-ui-theme',
   'vite-ui-theme-follow-system',
+  // Per-user acknowledgement of the release notice. Entries are keyed by user
+  // id, so keeping the map across sign-out cannot leak one account's state to
+  // the next, while the same account signing back in keeps its dismissal.
+  'bichon_dismissed_releases',
+  // The community edition's "attachment content search is Pro" hint. Dismissed
+  // means dismissed for this browser: an upsell that returns on every sign-in
+  // is nagging, and the docs/pricing pages remain discoverable without it.
+  'bichon_attachment_pro_hint_dismissed',
 ])
 
 /**

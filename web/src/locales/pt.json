@@ -892,6 +892,7 @@
   "attachment": {
     "all_fields_desc": "Corresponde ao nome do anexo, assunto e remetente",
     "all_fields_desc_pro": "Corresponde ao nome, conteúdo, assunto e remetente",
+    "contentSearchPro": "O Pro também pesquisa dentro dos anexos PDF e Word",
     "date": "Data",
     "download": "Baixar",
     "downloading": "Baixando...",
@@ -1106,6 +1107,7 @@
     "objectsLabel": "objetos",
     "objectsTitle": "Objetos",
     "otherTarget": "outro destino",
+    "overdueSince": "Atrasado desde {{date}}",
     "phase": "Fase",
     "prevPage": "Página anterior",
     "rebase": "Reiniciar a cadeia de auditoria",
@@ -2107,6 +2109,9 @@
     "approval": {
       "decide": "Aprovar ou rejeitar pedidos de duplo controlo (Enterprise)"
     },
+    "backup": {
+      "manage": "Executar backups e navegar nos dados de backup"
+    },
     "category": {
       "account": "Permissões da conta",
       "compliance": "Conformidade (Enterprise)",
@@ -2119,8 +2124,8 @@
     "data": {
       "delete": "Excluir e-mails atribuídos",
       "delete_all": "Excluir e-mails de todas as contas",
-      "export_batch": "Exportar dados atribuídos em lote",
-      "export_batch_all": "Exportar todos os dados em lote",
+      "export_batch": "Exportar/restaurar em lote os dados atribuídos",
+      "export_batch_all": "Exportar/restaurar em lote todos os dados",
       "import_batch": "Importar dados de e-mail em lote",
       "manage": "Gerenciar metadados de e-mail atribuídos",
       "manage_all": "Gerenciar todos os metadados de e-mail",
@@ -2245,7 +2250,8 @@
       "account_resource": "Acesso a recursos de conta",
       "compliance": "Conformidade (Enterprise)",
       "global_data": "Acesso a dados globais",
-      "identity": "Identidade e Gestão"
+      "identity": "Identidade e Gestão",
+      "operations": "Operações"
     },
     "columns": {
       "actions": "Ações",
@@ -3044,6 +3050,7 @@
   "system": {
     "alertError": "Erro",
     "alertWarning": "Aviso",
+    "dismissNotification": "Ignorar notificação",
     "notifications": "Notificações do sistema"
   },
   "systemConfig": {

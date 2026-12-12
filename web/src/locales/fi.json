@@ -892,6 +892,7 @@
   "attachment": {
     "all_fields_desc": "Täsmää liitteen nimeen, aiheeseen ja lähettäjään",
     "all_fields_desc_pro": "Hakee liitteen nimestä, sisällöstä, aiheesta ja lähettäjästä",
+    "contentSearchPro": "Pro hakee myös PDF- ja Word-liitteiden sisällöstä",
     "date": "Päivämäärä",
     "download": "Lataa",
     "downloading": "Ladataan...",
@@ -1106,6 +1107,7 @@
     "objectsLabel": "objektia",
     "objectsTitle": "Objektit",
     "otherTarget": "eri kohde",
+    "overdueSince": "Myöhässä {{date}} lähtien",
     "phase": "Vaihe",
     "prevPage": "Edellinen sivu",
     "rebase": "Nollaa auditointiketju",
@@ -2107,6 +2109,9 @@
     "approval": {
       "decide": "Hyväksy tai hylkää kaksinkertaisen valvonnan pyynnöt (Enterprise)"
     },
+    "backup": {
+      "manage": "Varmuuskopioiden käynnistys ja selaus"
+    },
     "category": {
       "account": "Tilin käyttöoikeudet",
       "compliance": "Vaatimustenmukaisuus (Enterprise)",
@@ -2119,8 +2124,8 @@
     "data": {
       "delete": "Määritettyjen sähköpostien poistaminen",
       "delete_all": "Kaikkien tilien sähköpostien poistaminen",
-      "export_batch": "Tietojen erävienti",
-      "export_batch_all": "Kaikkien tietojen erävienti",
+      "export_batch": "Määritettyjen tietojen erä vienti/palautus",
+      "export_batch_all": "Kaikkien tietojen erä vienti/palautus",
       "import_batch": "Sähköpostitietojen erätuonti",
       "manage": "Määritetyn sähköpostimetadatan hallinta",
       "manage_all": "Kaiken sähköpostimetadatan hallinta",
@@ -2245,7 +2250,8 @@
       "account_resource": "Tilin resurssien hallinta",
       "compliance": "Vaatimustenmukaisuus (Enterprise)",
       "global_data": "Globaali pääsy tietoon",
-      "identity": "Identiteetti & Hallinta"
+      "identity": "Identiteetti & Hallinta",
+      "operations": "Ylläpito"
     },
     "columns": {
       "actions": "Toiminnot",
@@ -3044,6 +3050,7 @@
   "system": {
     "alertError": "Virhe",
     "alertWarning": "Varoitus",
+    "dismissNotification": "Hylkää ilmoitus",
     "notifications": "Järjestelmäilmoitukset"
   },
   "systemConfig": {

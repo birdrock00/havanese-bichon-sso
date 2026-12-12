@@ -892,6 +892,7 @@
   "attachment": {
     "all_fields_desc": "Matcher vedleggsnavn, emne og avsender",
     "all_fields_desc_pro": "Matcher navn, innhold, emne og avsender",
+    "contentSearchPro": "Pro søker også i innholdet i PDF- og Word-vedlegg",
     "date": "Dato",
     "download": "Last ned",
     "downloading": "Laster ned...",
@@ -1106,6 +1107,7 @@
     "objectsLabel": "objekter",
     "objectsTitle": "Objekter",
     "otherTarget": "annet mål",
+    "overdueSince": "Forsinket siden {{date}}",
     "phase": "Fase",
     "prevPage": "Forrige side",
     "rebase": "Nullstill revisjonskjede",
@@ -2107,6 +2109,9 @@
     "approval": {
       "decide": "Godkjenn eller avvis forespørsler om dobbeltkontroll (Enterprise)"
     },
+    "backup": {
+      "manage": "Start sikkerhetskopiering og bla gjennom sikkerhetskopidata"
+    },
     "category": {
       "account": "Kontotillatelser",
       "compliance": "Etterlevelse (Enterprise)",
@@ -2119,8 +2124,8 @@
     "data": {
       "delete": "Slette tildelte e-poster",
       "delete_all": "Slette e-poster fra alle kontoer",
-      "export_batch": "Batch-eksportere tildelte data",
-      "export_batch_all": "Batch-eksportere alle data",
+      "export_batch": "Batch-eksport/gjenoppretting av tildelte data",
+      "export_batch_all": "Batch-eksport/gjenoppretting av alle data",
       "import_batch": "Batch-importere e-postdata",
       "manage": "Administrere tildelte e-postmetadata",
       "manage_all": "Administrere all e-postmetadata",
@@ -2245,7 +2250,8 @@
       "account_resource": "Kontoresurs-tilgang",
       "compliance": "Etterlevelse (Enterprise)",
       "global_data": "Global datatilgang",
-      "identity": "Identitet og administrasjon"
+      "identity": "Identitet og administrasjon",
+      "operations": "Drift"
     },
     "columns": {
       "actions": "Handlinger",
@@ -3044,6 +3050,7 @@
   "system": {
     "alertError": "Feil",
     "alertWarning": "Advarsel",
+    "dismissNotification": "Avvis varsel",
     "notifications": "Systemvarsler"
   },
   "systemConfig": {
