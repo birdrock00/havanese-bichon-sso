@@ -5,7 +5,7 @@
 <H1 align="center">HAVANESE-BICHON-SSO</H1>
 
 <!-- FORK-NOTICE:START -->
-> **This is [birdrock00/havanese-bichon-sso](https://github.com/birdrock00/havanese-bichon-sso)**, a fork of [rustmailer/bichon](https://github.com/rustmailer/bichon) with OpenID Connect single sign-on added.
+> **This is [birdrock00/havanese-bichon-sso](https://github.com/birdrock00/havanese-bichon-sso)**, a fork of [rustmailer/bichon](https://github.com/rustmailer/bichon) with OpenID Connect single sign-on and an MCP server for AI assistants added.
 > SSO support was originally proposed upstream in [rustmailer/bichon#328](https://github.com/rustmailer/bichon/pull/328) but closed without being merged; this fork carries it going forward.
 > A GitHub Action syncs every other feature and fix from upstream on a biweekly schedule -- see [.github/workflows/sync-upstream.yaml](.github/workflows/sync-upstream.yaml).
 <!-- FORK-NOTICE:END -->
@@ -67,6 +67,7 @@
 - **Message lifecycle** — tags, remote-content blocking, message repair, source-mailbox cleanup, retention and background batch deletion.
 - **Backup & restore** — incremental, content-addressed backups to S3-compatible storage or a local directory, with per-restore-point manifests and retention.
 - **Access control** — RBAC with custom roles, account-level isolation, MFA/TOTP and scoped API tokens.
+- **MCP server** — Model Context Protocol endpoint at `/mcp` (enabled with `BICHON_ENABLE_MCP=true`) exposing 12 tools — search, content, threads, attachments, accounts, mailboxes, stats, tags, contacts and a cross-account analytics query — under the same Bearer-token RBAC and per-account scope rules as the REST API. Upstream ships MCP on Pro/Enterprise; this fork re-implements it for the Community edition, including a basic community analytics engine.
 - **Compliance** — audit trail, legal hold, retention locks, GDPR erasure and dual control (Pro/Enterprise).
 - **Interfaces** — WebUI in 19 languages, OpenAPI 3.0 at `/api-docs`, plus `bichon-cli` and `bichon-admin`.
 - **Deployment** — a single Rust binary or Docker image; no external database, search engine or message queue.
@@ -89,7 +90,7 @@ Bichon ships in three editions on one shared core. **Community** is the open-sou
 | LDAP / Active Directory sign-in | — | ✓ | ✓ |
 | Built-in read-only IMAP server | — | ✓ | ✓ |
 | View accounts (read-only, filter-scoped access) | — | ✓ | ✓ |
-| MCP server for AI assistants | — | ✓ | ✓ |
+| MCP server for AI assistants | ✓ (fork) | ✓ | ✓ |
 | White-label branding | — | ✓ | ✓ |
 | **Compliance suite** — legal hold, retention locks, GDPR erasure, evidence pack, RFC 3161 anchoring, SIEM forwarding, compliance dashboard | — | — | ✓ |
 | Dual-control approvals, break-glass & compliance officer role | — | — | ✓ |
