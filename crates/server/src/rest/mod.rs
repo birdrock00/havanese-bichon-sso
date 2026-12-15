@@ -115,6 +115,20 @@ pub fn build_routes() -> impl Endpoint {
             "/api/v1/exports/download/:ticket",
             get(crate::rest::api::export::download_export_ticket_handler),
         )
+        // `.at` (not `.nest`) so `ApiGuard` sees the full request path, and
+        // registered before `add_web_assets` so the static `/mcp` route is
+        // never shadowed by the SPA `/*` catch-all. The handler is mounted
+        // unconditionally and answers with a machine-readable JSON-RPC error
+        // when `BICHON_ENABLE_MCP` is off (never the SPA index.html 200).
+        // It is deliberately NOT part of `create_openapi_service()`: a plain
+        // poem route bypasses the generated spec, like the metrics route.
+        .at(
+            "/mcp",
+            post(crate::mcp::handle_mcp_request)
+                .with(ApiGuard)
+                .with(ErrorCapture)
+                .with(Timeout),
+        )
         .nest_no_strip("/api/v1", open_api_route);
 
     let app_logic = add_web_assets(app_logic);

@@ -2278,6 +2278,134 @@ impl IndexManager {
         Ok(contacts_set)
     }
 
+    /// Run a tantivy aggregation over one scoped + filtered query.
+    ///
+    /// Serde boundary for the community analytics engine (`mcp/analytics.rs`
+    /// in the server crate): the aggregation spec goes in as JSON, the result
+    /// tree comes back as JSON. That keeps `tantivy` out of the server crate's
+    /// dependency graph (it is not a server dependency and must not become
+    /// one) while still letting the engine compose `terms`/`histogram`/
+    /// `stats`/`percentiles`/`cardinality`/`range`/`value_count` specs over
+    /// exactly the query a search would run — the same `filter_query`
+    /// composition `get_all_tags_scoped` uses. Tantivy/index faults surface
+    /// as `InternalError`, which the MCP layer maps to JSON-RPC `-32603`.
+    pub fn aggregate_scoped(
+        &self,
+        scope: Option<&[ViewScopeGroup]>,
+        filter: EmailSearchFilter,
+        agg_spec: serde_json::Value,
+    ) -> BichonResult<serde_json::Value> {
+        let query = self.filter_query(scope, filter)?;
+        let searcher = self.create_searcher()?;
+        let agg_req: Aggregations = serde_json::from_value(agg_spec).map_err(|e| {
+            raise_error!(
+                format!("Invalid aggregation spec: {:#?}", e),
+                ErrorCode::InternalError
+            )
+        })?;
+        let collector = AggregationCollector::from_aggs(agg_req, Default::default());
+        let agg_res = searcher
+            .search(query.as_ref(), &collector)
+            .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
+        serde_json::to_value(&agg_res.0)
+            .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))
+    }
+
+    /// The `limit` largest documents of a scoped + filtered query, ordered by
+    /// size descending.
+    ///
+    /// Returns a fixed scalar projection per document (`id`, `subject`,
+    /// `from`, `date`, `size`) as JSON — stored body/preview are deliberately
+    /// not returned: the only consumer is the community analytics
+    /// `top_largest` metric, which needs no more, and shipping stored text
+    /// for up to `limit` documents would move megabytes through the serde
+    /// boundary for nothing.
+    pub fn top_docs_scoped(
+        &self,
+        scope: Option<&[ViewScopeGroup]>,
+        filter: EmailSearchFilter,
+        limit: u64,
+    ) -> BichonResult<Vec<serde_json::Value>> {
+        let query = self.filter_query(scope, filter)?;
+        let searcher = self.create_searcher()?;
+        let fields = SchemaTools::email_fields();
+        // Explicit result type: pins `order_by_fast_field`'s value type to
+        // the u64 fast field (same pattern as `top_10_largest_emails`).
+        let top_docs: Vec<(Option<u64>, DocAddress)> = searcher
+            .search(
+                query.as_ref(),
+                &TopDocs::with_limit(limit as usize).order_by_fast_field(F_SIZE, Order::Desc),
+            )
+            .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
+        let mut out = Vec::with_capacity(top_docs.len());
+        for (_score, doc_address) in top_docs {
+            let doc: TantivyDocument = searcher
+                .doc(doc_address)
+                .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
+            out.push(json!({
+                "id": doc.get_first(fields.f_id).and_then(|v| v.as_str()).unwrap_or_default(),
+                "subject": doc.get_first(fields.f_subject).and_then(|v| v.as_str()).unwrap_or_default(),
+                "from": doc.get_first(fields.f_from).and_then(|v| v.as_str()).unwrap_or_default(),
+                "date": doc.get_first(fields.f_date).and_then(|v| v.as_i64()).unwrap_or_default(),
+                "size": doc.get_first(fields.f_size).and_then(|v| v.as_u64()).unwrap_or_default(),
+            }));
+        }
+        Ok(out)
+    }
+
+    /// Recipient addresses of a scoped + filtered query, counted, most
+    /// frequent first.
+    ///
+    /// `F_TO` is STRING|STORED only (not FAST), so a `terms` aggregation
+    /// cannot answer this without a schema change; the community analytics
+    /// `top_recipients` metric therefore scans stored documents instead —
+    /// the same bounded pattern `get_all_contacts` uses (hard cap of
+    /// 1,000,000 documents). Counts beyond the cap are lower bounds; the
+    /// engine reports that to clients via `sampled: true`. Extraction is
+    /// `extract_contacts`-style but recipients-only: `to`, `cc` and `bcc`
+    /// contribute, the `from` address does not (this metric counts
+    /// destinations, not senders). Each address is counted once per message
+    /// (deduplicated across the three recipient fields within a document).
+    /// Returns at most `limit` `(address, count)` pairs; ties break by
+    /// address so the order is stable.
+    pub fn recipient_counts_scoped(
+        &self,
+        scope: Option<&[ViewScopeGroup]>,
+        filter: EmailSearchFilter,
+        limit: u64,
+    ) -> BichonResult<Vec<(String, u64)>> {
+        let query = self.filter_query(scope, filter)?;
+        let searcher = self.create_searcher()?;
+        let fields = SchemaTools::email_fields();
+        let top_docs = searcher
+            .search(
+                query.as_ref(),
+                &TopDocs::with_limit(1_000_000).order_by_score(),
+            )
+            .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
+        let mut counts: HashMap<String, u64> = HashMap::new();
+        for (_score, doc_address) in top_docs {
+            let doc: TantivyDocument = searcher
+                .doc(doc_address)
+                .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
+            let mut seen: HashSet<String> = HashSet::new();
+            for field in [fields.f_to, fields.f_cc, fields.f_bcc] {
+                for value in doc.get_all(field) {
+                    if let Some(address) = value.as_str() {
+                        seen.insert(address.to_string());
+                    }
+                }
+            }
+            for address in seen {
+                *counts.entry(address).or_insert(0) += 1;
+            }
+        }
+        let mut ranked: Vec<(String, u64)> = counts.into_iter().collect();
+        ranked.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+        ranked.truncate(limit as usize);
+        Ok(ranked)
+    }
+
     pub async fn update_envelope_tags(&self, request: TagsRequest) -> BichonResult<()> {
         if request.updates.is_empty() {
             tracing::warn!("update_envelope_tags: request is empty, nothing to update");

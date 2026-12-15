@@ -8,6 +8,7 @@ pub mod account_tests;
 pub mod backup_tests;
 pub mod cleanup_tests;
 pub mod cors_tests;
+pub mod mcp_tests;
 pub mod metrics_tests;
 pub mod oauth2_tests;
 pub mod password_change_tests;
@@ -76,6 +77,13 @@ pub async fn setup() {
     }
     if std::env::var("BICHON_ENCRYPT_PASSWORD").is_err() {
         std::env::set_var("BICHON_ENCRYPT_PASSWORD", "test-password");
+    }
+    // The MCP route tests need the feature flag on. Settings are a LazyLock,
+    // so the env var must be set before the first SETTINGS use — which is
+    // this function (the test binary's first touch). Harmless for every other
+    // test: the flag only gates the /mcp handler.
+    if std::env::var("BICHON_ENABLE_MCP").is_err() {
+        std::env::set_var("BICHON_ENABLE_MCP", "true");
     }
 
     let root = PathBuf::from(SETTINGS.root_dir());

@@ -424,6 +424,10 @@ pub struct Settings {
     )]
     pub bichon_oidc_auto_redirect: bool,
 
+    /// Enable the MCP (Model Context Protocol) server endpoint at /mcp.
+    #[clap(long, default_value = "false", env, help = "Enable the MCP server for AI assistants")]
+    pub bichon_enable_mcp: bool,
+
     /// Maximum HTTP request body size in MB for file uploads (default: 1100 MB).
     /// Requests exceeding this limit are rejected at the framework level before
     /// the application reads the body, preventing memory exhaustion attacks.
