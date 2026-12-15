@@ -5,7 +5,7 @@
 <H1 align="center">HAVANESE-BICHON-SSO</H1>
 
 <!-- FORK-NOTICE:START -->
-> **This is [birdrock00/havanese-bichon-sso](https://github.com/birdrock00/havanese-bichon-sso)**, a fork of [rustmailer/bichon](https://github.com/rustmailer/bichon) with OpenID Connect single sign-on and an MCP server for AI assistants added.
+> **This is [birdrock00/havanese-bichon-sso](https://github.com/birdrock00/havanese-bichon-sso)**, a fork of [rustmailer/bichon](https://github.com/rustmailer/bichon) with OpenID Connect single sign-on added.
 > SSO support was originally proposed upstream in [rustmailer/bichon#328](https://github.com/rustmailer/bichon/pull/328) but closed without being merged; this fork carries it going forward.
 > A GitHub Action syncs every other feature and fix from upstream on a biweekly schedule -- see [.github/workflows/sync-upstream.yaml](.github/workflows/sync-upstream.yaml).
 <!-- FORK-NOTICE:END -->
@@ -74,7 +74,7 @@
 
 ## Editions
 
-Bichon ships in three editions on one shared core. **Community** is the open-source AGPLv3 build — the full archiving engine, not a reduced demo. **Pro** and **Enterprise** add the commercial surfaces on top of it; moving to them is a binary swap against the same data root, not a data migration.
+havanese-bichon-sso ships in three editions on one shared core. **Community** is the open-source AGPLv3 build — the full archiving engine, not a reduced demo. **Pro** and **Enterprise** add the commercial surfaces on top of it; moving to them is a binary swap against the same data root, not a data migration.
 
 | Feature | Community | Pro | Enterprise |
 |---|:---:|:---:|:---:|
@@ -192,7 +192,7 @@ Rust (Tokio, Poem, Tantivy, bichon-blob, memdb) on the backend; React, TypeScrip
 
 ## Roadmap
 
-Planned work is tracked in [GitHub Issues](https://github.com/rustmailer/bichon/issues). Community interest — 👍 reactions and comments on an issue — helps us prioritize it.
+Planned work is tracked in [GitHub Issues](https://github.com/birdrock00/havanese-bichon-sso/issues). Community interest — 👍 reactions and comments on an issue — helps us prioritize it.
 
 ## Contributing
 
@@ -213,6 +213,6 @@ Copyright &copy; 2025–2026 [rustmailer.com](https://rustmailer.com)
 
 ## Contributors
 
-Thanks to everyone who has contributed to Bichon.
+Thanks to everyone who has contributed to havanese-bichon-sso.
 
 [![Contributors](https://contrib.rocks/image?repo=birdrock00/havanese-bichon-sso&max=100)](https://github.com/birdrock00/havanese-bichon-sso/graphs/contributors)
