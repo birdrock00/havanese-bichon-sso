@@ -104,6 +104,9 @@ const AuthenticatedSettingsProfileLazyImport = createFileRoute(
 const AuthenticatedSettingsMfaLazyImport = createFileRoute(
   '/_authenticated/settings/mfa',
 )()
+const AuthenticatedSettingsMcpLazyImport = createFileRoute(
+  '/_authenticated/settings/mcp',
+)()
 const AuthenticatedSettingsLicenseLazyImport = createFileRoute(
   '/_authenticated/settings/license',
 )()
@@ -482,6 +485,15 @@ const AuthenticatedSettingsMfaLazyRoute =
     import('./routes/_authenticated/settings/mfa.lazy').then((d) => d.Route),
   )
 
+const AuthenticatedSettingsMcpLazyRoute =
+  AuthenticatedSettingsMcpLazyImport.update({
+    id: '/mcp',
+    path: '/mcp',
+    getParentRoute: () => AuthenticatedSettingsRouteLazyRoute,
+  } as any).lazy(() =>
+    import('./routes/_authenticated/settings/mcp.lazy').then((d) => d.Route),
+  )
+
 const AuthenticatedSettingsLicenseLazyRoute =
   AuthenticatedSettingsLicenseLazyImport.update({
     id: '/license',
@@ -836,6 +848,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSettingsLicenseLazyImport
       parentRoute: typeof AuthenticatedSettingsRouteLazyImport
     }
+    '/_authenticated/settings/mcp': {
+      id: '/_authenticated/settings/mcp'
+      path: '/mcp'
+      fullPath: '/settings/mcp'
+      preLoaderRoute: typeof AuthenticatedSettingsMcpLazyImport
+      parentRoute: typeof AuthenticatedSettingsRouteLazyImport
+    }
     '/_authenticated/settings/mfa': {
       id: '/_authenticated/settings/mfa'
       path: '/mfa'
@@ -992,6 +1011,7 @@ interface AuthenticatedSettingsRouteLazyRouteChildren {
   AuthenticatedSettingsJournalLazyRoute: typeof AuthenticatedSettingsJournalLazyRoute
   AuthenticatedSettingsLdapLazyRoute: typeof AuthenticatedSettingsLdapLazyRoute
   AuthenticatedSettingsLicenseLazyRoute: typeof AuthenticatedSettingsLicenseLazyRoute
+  AuthenticatedSettingsMcpLazyRoute: typeof AuthenticatedSettingsMcpLazyRoute
   AuthenticatedSettingsMfaLazyRoute: typeof AuthenticatedSettingsMfaLazyRoute
   AuthenticatedSettingsProfileLazyRoute: typeof AuthenticatedSettingsProfileLazyRoute
   AuthenticatedSettingsProxyLazyRoute: typeof AuthenticatedSettingsProxyLazyRoute
@@ -1021,6 +1041,7 @@ const AuthenticatedSettingsRouteLazyRouteChildren: AuthenticatedSettingsRouteLaz
     AuthenticatedSettingsLdapLazyRoute: AuthenticatedSettingsLdapLazyRoute,
     AuthenticatedSettingsLicenseLazyRoute:
       AuthenticatedSettingsLicenseLazyRoute,
+    AuthenticatedSettingsMcpLazyRoute: AuthenticatedSettingsMcpLazyRoute,
     AuthenticatedSettingsMfaLazyRoute: AuthenticatedSettingsMfaLazyRoute,
     AuthenticatedSettingsProfileLazyRoute:
       AuthenticatedSettingsProfileLazyRoute,
@@ -1148,6 +1169,7 @@ export interface FileRoutesByFullPath {
   '/settings/journal': typeof AuthenticatedSettingsJournalLazyRoute
   '/settings/ldap': typeof AuthenticatedSettingsLdapLazyRoute
   '/settings/license': typeof AuthenticatedSettingsLicenseLazyRoute
+  '/settings/mcp': typeof AuthenticatedSettingsMcpLazyRoute
   '/settings/mfa': typeof AuthenticatedSettingsMfaLazyRoute
   '/settings/profile': typeof AuthenticatedSettingsProfileLazyRoute
   '/settings/proxy': typeof AuthenticatedSettingsProxyLazyRoute
@@ -1199,6 +1221,7 @@ export interface FileRoutesByTo {
   '/settings/journal': typeof AuthenticatedSettingsJournalLazyRoute
   '/settings/ldap': typeof AuthenticatedSettingsLdapLazyRoute
   '/settings/license': typeof AuthenticatedSettingsLicenseLazyRoute
+  '/settings/mcp': typeof AuthenticatedSettingsMcpLazyRoute
   '/settings/mfa': typeof AuthenticatedSettingsMfaLazyRoute
   '/settings/profile': typeof AuthenticatedSettingsProfileLazyRoute
   '/settings/proxy': typeof AuthenticatedSettingsProxyLazyRoute
@@ -1255,6 +1278,7 @@ export interface FileRoutesById {
   '/_authenticated/settings/journal': typeof AuthenticatedSettingsJournalLazyRoute
   '/_authenticated/settings/ldap': typeof AuthenticatedSettingsLdapLazyRoute
   '/_authenticated/settings/license': typeof AuthenticatedSettingsLicenseLazyRoute
+  '/_authenticated/settings/mcp': typeof AuthenticatedSettingsMcpLazyRoute
   '/_authenticated/settings/mfa': typeof AuthenticatedSettingsMfaLazyRoute
   '/_authenticated/settings/profile': typeof AuthenticatedSettingsProfileLazyRoute
   '/_authenticated/settings/proxy': typeof AuthenticatedSettingsProxyLazyRoute
@@ -1311,6 +1335,7 @@ export interface FileRouteTypes {
     | '/settings/journal'
     | '/settings/ldap'
     | '/settings/license'
+    | '/settings/mcp'
     | '/settings/mfa'
     | '/settings/profile'
     | '/settings/proxy'
@@ -1361,6 +1386,7 @@ export interface FileRouteTypes {
     | '/settings/journal'
     | '/settings/ldap'
     | '/settings/license'
+    | '/settings/mcp'
     | '/settings/mfa'
     | '/settings/profile'
     | '/settings/proxy'
@@ -1415,6 +1441,7 @@ export interface FileRouteTypes {
     | '/_authenticated/settings/journal'
     | '/_authenticated/settings/ldap'
     | '/_authenticated/settings/license'
+    | '/_authenticated/settings/mcp'
     | '/_authenticated/settings/mfa'
     | '/_authenticated/settings/profile'
     | '/_authenticated/settings/proxy'
@@ -1534,6 +1561,7 @@ export const routeTree = rootRoute
         "/_authenticated/settings/journal",
         "/_authenticated/settings/ldap",
         "/_authenticated/settings/license",
+        "/_authenticated/settings/mcp",
         "/_authenticated/settings/mfa",
         "/_authenticated/settings/profile",
         "/_authenticated/settings/proxy",
@@ -1649,6 +1677,10 @@ export const routeTree = rootRoute
     },
     "/_authenticated/settings/license": {
       "filePath": "_authenticated/settings/license.lazy.tsx",
+      "parent": "/_authenticated/settings"
+    },
+    "/_authenticated/settings/mcp": {
+      "filePath": "_authenticated/settings/mcp.lazy.tsx",
       "parent": "/_authenticated/settings"
     },
     "/_authenticated/settings/mfa": {

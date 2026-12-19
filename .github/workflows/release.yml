@@ -12,10 +12,21 @@ env:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
+  security:
+    name: Security checks
+    uses: ./.github/workflows/security.yml
+    permissions:
+      contents: read
+      security-events: write
+    secrets: inherit
+
   build:
     name: Build ${{ matrix.target }}
+    needs: security
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
@@ -75,6 +86,14 @@ jobs:
 
       - name: Build aarch64 Rust backend
         if: matrix.target == 'aarch64-unknown-linux-gnu'
+        env:
+          # jemalloc must be compiled with a 16 KiB page so the same binary
+          # runs on 16K-page kernels (Raspberry Pi OS). 14 is log2(16384);
+          # it also works on 4K-page aarch64 kernels.
+          JEMALLOC_SYS_WITH_LG_PAGE: "14"
+          # cross only forwards selected variables into its container by
+          # default; pass this one explicitly to the build container.
+          CROSS_CONTAINER_OPTS: "--env JEMALLOC_SYS_WITH_LG_PAGE=14"
         run: |
           cargo install cross --force
           cross build --release --target=${{ matrix.target }}
@@ -90,6 +109,27 @@ jobs:
           strip target/${{ matrix.target }}/release/${{ env.BINARY_NAME }}
           strip target/${{ matrix.target }}/release/${{ env.BINARY_CLI }}
           strip target/${{ matrix.target }}/release/${{ env.BINARY_ADMIN }}
+
+      - name: Download security verification report
+        uses: actions/download-artifact@v4
+        with:
+          name: security-verification-report
+          path: release/security-report
+
+      - name: Install Syft
+        uses: anchore/sbom-action/download-syft@v0
+
+      - name: Generate SBOM (CycloneDX)
+        shell: bash
+        run: |
+          mkdir -p release
+          syft scan dir:. \
+            --exclude './target/**' \
+            --exclude './release/**' \
+            --exclude './web/node_modules/**' \
+            --exclude './.git/**' \
+            -o "cyclonedx-json=release/sbom.cdx.json"
+          cp release/sbom.cdx.json "sbom-${{ matrix.target }}.cdx.json"
 
       - name: Pack artifact (Linux/macOS)
         if: matrix.os != 'windows-latest'
@@ -110,8 +150,11 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.target }}
-          path: release/${{ env.BINARY_NAME }}-${{ github.ref_name }}-${{ matrix.target }}.tar.gz
-      
+          path: |
+            release/${{ env.BINARY_NAME }}-${{ github.ref_name }}-${{ matrix.target }}.tar.gz
+            sbom-${{ matrix.target }}.cdx.json
+          retention-days: 1
+
       - name: Create zip archive (Windows)
         if: matrix.os == 'windows-latest'
         shell: pwsh
@@ -135,7 +178,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.target }}
-          path: release/${{ env.BINARY_NAME }}-${{ github.ref_name }}-${{ matrix.target }}.zip
+          path: |
+            release/${{ env.BINARY_NAME }}-${{ github.ref_name }}-${{ matrix.target }}.zip
+            sbom-${{ matrix.target }}.cdx.json
+          retention-days: 1
 
   release:
     name: Create GitHub Release
@@ -143,27 +189,48 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download build artifacts
+      - name: Download all artifacts
         uses: actions/download-artifact@v4
         with:
-          path: artifacts
+          path: downloaded
           pattern: "*"
-          merge-multiple: true
-      
-      - name: Flatten artifacts
+
+      - name: Collect release assets
         run: |
           mkdir -p artifacts
-          find artifacts -type f -name "*.zip" -exec mv {} artifacts/ \;
-          find artifacts -type f -name "*.tar.gz" -exec mv {} artifacts/ \;
-      
-      - name: Debug list files
-        run: ls -R artifacts
+          find downloaded -type f \( -name "*.zip" -o -name "*.tar.gz" \) -exec cp {} artifacts/ \;
+          find downloaded -type f -name "sbom-*.cdx.json" -exec cp {} artifacts/ \;
+          cp downloaded/security-verification-report/* artifacts/
+          ls -R artifacts
 
       - name: Generate SHA256 checksums
         run: |
             cd artifacts
             sha256sum * > SHA256SUMS.txt
             cat SHA256SUMS.txt
+
+      - name: Install cosign (keyless signing via GitHub OIDC)
+        uses: sigstore/cosign-installer@v3
+
+      - name: Sign SHA256SUMS (keyless)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd artifacts
+          cosign sign-blob --yes SHA256SUMS.txt \
+            --output-signature SHA256SUMS.txt.sig \
+            --output-certificate SHA256SUMS.txt.pem
+          ls -la
+
+      - name: Attest build provenance (SLSA)
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            artifacts/*.tar.gz
+            artifacts/*.zip
+            artifacts/sbom-*.cdx.json
+            artifacts/security-verification-*.html
+            artifacts/security-verification-*.json
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
@@ -229,5 +296,6 @@ jobs:
           tags: |
             ghcr.io/${{ github.repository }}:${{ github.ref_name }}
             ghcr.io/${{ github.repository }}:latest
+          provenance: true
           build-args: |
             CRATE_VERSION=${{ github.ref_name }}

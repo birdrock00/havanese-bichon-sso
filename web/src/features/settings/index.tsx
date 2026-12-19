@@ -25,7 +25,7 @@ import {
   type SettingsNavItem,
 } from './components/nav-model'
 import { SettingsMobileNav, SettingsRail } from './components/settings-nav'
-import { BadgeCheck, Brush, Building2, FileCode2, Fingerprint, Inbox, KeyRound, LockKeyhole, Palette, Radar, RefreshCw, SettingsIcon, ShieldCheck, UserCog, Users, Waypoints } from 'lucide-react'
+import { BadgeCheck, Bot, Brush, Building2, FileCode2, Fingerprint, Inbox, KeyRound, LockKeyhole, Palette, Radar, RefreshCw, SettingsIcon, ShieldCheck, UserCog, Users, Waypoints } from 'lucide-react'
 import { FixedHeader } from '@/components/layout/fixed-header'
 import { useCurrentUser } from '@/hooks/use-current-user'
 import { useEdition } from '@/hooks/use-edition'
@@ -98,6 +98,14 @@ export default function Settings() {
       href: '/settings/ldap',
       icon: <Building2 size={iconSize} />,
       group: groups.authentication,
+      visible: isPro && (canGlobal('system:root') || canGlobal('user:manage')),
+    },
+    {
+      title: t('settings.sidebar.mcp', 'AI access (MCP)'),
+      href: '/settings/mcp',
+      icon: <Bot size={iconSize} />,
+      group: groups.integrations,
+      wide: true,
       visible: isPro && (canGlobal('system:root') || canGlobal('user:manage')),
     },
     {
@@ -196,7 +204,7 @@ export default function Settings() {
         style={{ height: topNav ? 'calc(100svh - 3.5rem)' : 'calc(100svh - 4rem)' }}
       >
         <div className='mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col overflow-hidden'>
-          <div className='flex min-h-0 flex-1 overflow-hidden rounded-xl border border-border/70'>
+          <div className='flex min-h-0 flex-1 overflow-hidden rounded-lg border border-border/70'>
             <SettingsRail groups={navGroups} activeHref={activeHref} />
 
             <div className='flex min-w-0 flex-1 flex-col'>

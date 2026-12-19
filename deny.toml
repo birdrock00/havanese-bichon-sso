@@ -1,0 +1,49 @@
+# cargo-deny policy for the community workspace.
+# Keep the license allowlist limited to the licenses already shipped in
+# third-party-licenses/: a new license needs a deliberate review.
+
+[graph]
+targets = []
+all-features = false
+no-default-features = false
+
+[advisories]
+# Known, currently unfixable advisories. Each is accepted with a reason and
+# also reported in the release Security Verification Report for transparency.
+ignore = [
+  { id = "RUSTSEC-2025-0134", reason = "rustls-pemfile is unmaintained; latest release is 2.2.0 and no replacement API is available yet" },
+  { id = "RUSTSEC-2026-0097", reason = "rand 0.9.2 unsound only with a custom logger using rand::rng(); Bichon uses rand 0.10 directly and installs no custom logger (transitive via governor/mail-send)" },
+  { id = "RUSTSEC-2026-0194", reason = "quick-xml 0.36.2 is required by the latest poem/poem-openapi releases; no upstream version allows a fixed quick-xml yet" },
+  { id = "RUSTSEC-2026-0195", reason = "quick-xml 0.36.2 is required by the latest poem/poem-openapi releases; no upstream version allows a fixed quick-xml yet" },
+  { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained in all current versions; migration is tracked separately" },
+]
+
+[licenses]
+version = 2
+private = { ignore = true }
+allow = [
+  "AGPL-3.0-only",
+  "0BSD",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSL-1.0",
+  "CDLA-Permissive-2.0",
+  "MPL-2.0",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "MIT",
+  "Unicode-3.0",
+  "Zlib",
+]
+confidence-threshold = 0.8
+
+[bans]
+multiple-versions = "allow"
+wildcards = "allow"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = ["https://github.com/rustmailer/outlook-pst-rs.git"]
