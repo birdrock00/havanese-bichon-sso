@@ -1582,6 +1582,7 @@
     "modeHeader": "从邮件标头自动识别",
     "modeHeaderDesc": "读取文件中的 X-Gmail-Labels / X-Bichon-Metadata 标签，未识别时默认使用文件名。",
     "noAccountFound": "未找到相关账户。",
+    "noAccountsHint": "未为你分配任何已启用的本地账户 (NoSync)。请联系管理员创建一个或为你授予访问权限。",
     "noFileYet": "尚未选择任何文件",
     "noFilesSelected": "未选择任何文件",
     "noMailboxFound": "未找到邮箱。",
@@ -1649,6 +1650,7 @@
     "mode": "模式",
     "modeFull": "完整（重算内容哈希）",
     "modeQuick": "快速（检查邮件 blob 是否存在）",
+    "noAccountsConfigured": "尚未配置任何账户。请先添加账户，再运行完整性检查。",
     "noFailures": "未发现失败项。",
     "noRuns": "尚未运行过完整性检查。",
     "ok": "正常",
@@ -2273,7 +2275,7 @@
       "error_title": "删除失败",
       "irreversible": "此操作无法撤销。",
       "placeholder": "键入 \"{{id}}\" 以确认",
-      "success_desc": "用户角色 \"{{name}}\" (ID: {{id}}) 已成功移除。",
+      "success_desc": "用户角色 \"{{name}}\" 已成功移除。",
       "success_title": "角色已删除",
       "warning_text": "您即将永久删除角色 {{name}} (ID: {{id}})。"
     },
@@ -3283,7 +3285,7 @@
         "toast": {
           "failed_fallback": "删除用户失败，请重试。",
           "failed_title": "删除失败",
-          "success_desc": "用户 \"{{name}}\" (ID: {{id}}) 已成功移除。",
+          "success_desc": "用户 \"{{name}}\" 已成功移除。",
           "success_title": "用户已删除"
         }
       },

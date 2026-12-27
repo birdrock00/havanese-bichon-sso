@@ -4,10 +4,12 @@
 // This file is part of the Bichon Email Archiving Project
 
 pub mod access_token_tests;
+pub mod act_as_tests;
 pub mod account_tests;
 pub mod backup_tests;
 pub mod cleanup_tests;
 pub mod cors_tests;
+pub mod import_tests;
 pub mod mcp_tests;
 pub mod metrics_tests;
 pub mod oauth2_tests;

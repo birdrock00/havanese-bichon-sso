@@ -291,18 +291,11 @@ pub fn progress_owner(import_id: &str) -> Option<u64> {
 
 /// Check free disk space (in bytes) on the temp directory's filesystem.
 pub fn check_temp_disk_space() -> BichonResult<u64> {
-    use sysinfo::Disks;
-    let disks = Disks::new_with_refreshed_list();
-    let temp_path = &DATA_DIR_MANAGER.temp_dir;
-    // Use the canonical path so we can match mount points
-    let canonical = std::fs::canonicalize(temp_path).unwrap_or_else(|_| temp_path.clone());
-    for disk in disks.list() {
-        if canonical.starts_with(disk.mount_point()) {
-            return Ok(disk.available_space());
-        }
-    }
-    // Fallback: if we can't find the mount point, report plenty of space
-    Ok(u64::MAX)
+    // Ask the filesystem holding the temp dir directly; an unknown figure
+    // reports plenty of space rather than blocking the import.
+    Ok(crate::utils::disk::available_space_or_max(
+        &DATA_DIR_MANAGER.temp_dir,
+    ))
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -905,88 +898,42 @@ fn process_pst_upload(
         },
     );
 
-    // Pass 2: process messages with progress updates
-    let mut success_count: usize = 0;
-    let mut duplicate_count: usize = 0;
-    let mut failed_details: Vec<FailedItemDetail> = Vec::new();
-    let mut index: usize = 0;
-
-    let pst_store = match outlook_pst::open_store(file_path) {
-        Ok(s) => s,
-        Err(e) => {
-            fail_progress(
-                import_id,
-                "pst",
-                &format!("{:?}", e),
-                user_id,
-                account_id,
-                folder,
-            );
-            let _ = std::fs::remove_file(file_path);
-            return;
-        }
-    };
-
-    let ipm_sub_tree = match pst_store.properties().ipm_sub_tree_entry_id() {
-        Ok(id) => id,
-        Err(e) => {
-            fail_progress(
-                import_id,
-                "pst",
-                &format!("{:?}", e),
-                user_id,
-                account_id,
-                folder,
-            );
-            let _ = std::fs::remove_file(file_path);
-            return;
-        }
-    };
-
-    let ipm_subtree_folder = match pst_store.open_folder(&ipm_sub_tree) {
-        Ok(f) => f,
-        Err(e) => {
-            fail_progress(
-                import_id,
-                "pst",
-                &format!("{:?}", e),
-                user_id,
-                account_id,
-                folder,
-            );
-            let _ = std::fs::remove_file(file_path);
-            return;
-        }
-    };
-
     // Progress callback: update progress every 50 messages
-    let import_id = import_id.to_string();
+    let import_id_for_cb = import_id.to_string();
     let format_str = "pst".to_string();
-    pst::process_folder_with_progress(
-        &ipm_subtree_folder,
-        "", // parent_path starts empty
-        account_id,
-        total, // pass pre-counted total for accurate progress
-        &mut success_count,
-        &mut duplicate_count,
-        &mut failed_details,
-        &mut index,
-        &|success, duplicates, actual_failed| {
-            update_progress(
-                &import_id,
-                ImportProgress {
-                    import_id: import_id.clone(),
-                    status: ImportStatus::Processing,
-                    format: format_str.clone(),
-                    total,
-                    success,
-                    duplicates,
-                    failed: actual_failed,
-                    failed_details: vec![],
-                },
+    let (success_count, duplicate_count, failed_details): (
+        usize,
+        usize,
+        Vec<FailedItemDetail>,
+    ) = match pst::import_pst(file_path, account_id, &|success, duplicates, actual_failed| {
+        update_progress(
+            &import_id_for_cb,
+            ImportProgress {
+                import_id: import_id_for_cb.clone(),
+                status: ImportStatus::Processing,
+                format: format_str.clone(),
+                total,
+                success,
+                duplicates,
+                failed: actual_failed,
+                failed_details: vec![],
+            },
+        );
+    }) {
+        Ok(result) => result,
+        Err(e) => {
+            fail_progress(
+                import_id,
+                "pst",
+                &format!("{:?}", e),
+                user_id,
+                account_id,
+                folder,
             );
-        },
-    );
+            let _ = std::fs::remove_file(file_path);
+            return;
+        }
+    };
 
     // Clean up temp file
     let _ = std::fs::remove_file(file_path);
@@ -1021,7 +968,7 @@ fn fail_progress(
         total: 0,
         success: 0,
         duplicates: 0,
-        failed: 0,
+        failed: 1,
         failed_details: vec![FailedItemDetail {
             index: 0,
             error_message: message.to_string(),

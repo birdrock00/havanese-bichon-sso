@@ -33,7 +33,7 @@ use crate::{
     message::{
         attachment::{decoded_attachment_contents, AttachmentMetadata},
         search::{AttachmentSearchFilter, SortBy},
-        tags::{TagAction, TagCount, TagsRequest},
+        tags::{TagCount, TagsRequest},
     },
     raise_error,
     settings::dir::DATA_DIR_MANAGER,
@@ -588,6 +588,7 @@ impl IndexManager {
         accounts: Option<HashSet<u64>>,
         filter: AttachmentSearchFilter,
     ) -> BichonResult<Box<dyn Query>> {
+        filter.validate_text_lengths()?;
         let f = SchemaTools::attachment_fields();
         let mut subqueries: Vec<(Occur, Box<dyn Query>)> = Vec::new();
 
@@ -624,8 +625,13 @@ impl IndexManager {
         }
 
         if let Some(ref text) = filter.text {
-            let query_parser =
-                parse(&self.index, SchemaTools::attachment_default_fields());
+            let search_fields =
+                if crate::ext::license_gate::attachment_content_search_allowed() {
+                    SchemaTools::attachment_default_fields()
+                } else {
+                    SchemaTools::attachment_metadata_fields()
+                };
+            let query_parser = parse(&self.index, search_fields);
 
             let word = parse_user_query(&query_parser, text);
             let tri_fields = [f.f_subject_tri, f.f_from_text_tri, f.f_name_text_tri];
@@ -1050,27 +1056,13 @@ impl IndexManager {
                         .doc(*doc_address)
                         .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
 
-                    let mut current_tags: HashSet<String> = old_doc
-                        .get_all(f_tags)
-                        .filter_map(|val| val.as_facet())
-                        .map(|facet| facet.to_string())
-                        .collect();
-
-                    match request.action {
-                        TagAction::Add => {
-                            for tag in &request.tags {
-                                current_tags.insert(tag.clone());
-                            }
-                        }
-                        TagAction::Remove => {
-                            for tag in &request.tags {
-                                current_tags.remove(tag);
-                            }
-                        }
-                        TagAction::Overwrite => {
-                            current_tags = request.tags.iter().cloned().collect();
-                        }
-                    }
+                    let mut current_tags =
+                        crate::store::tantivy::read_facet_tags(&old_doc, f_tags);
+                    crate::store::tantivy::apply_tag_action(
+                        &mut current_tags,
+                        &request.action,
+                        &request.tags,
+                    );
 
                     // The text flags and `f_text` are re-derived together; the
                     // searcher is only opened when a document actually had text.
@@ -1133,6 +1125,20 @@ impl IndexManager {
     }
 
     pub fn search(
+        &self,
+        accounts: Option<HashSet<u64>>,
+        filter: AttachmentSearchFilter,
+        page: u64,
+        page_size: u64,
+        desc: bool,
+        sort_by: SortBy,
+    ) -> BichonResult<DataPage<AttachmentModel>> {
+        crate::store::tantivy::catch_search_panic("attachment search", || {
+            self.search_unwrapped(accounts, filter, page, page_size, desc, sort_by)
+        })
+    }
+
+    fn search_unwrapped(
         &self,
         accounts: Option<HashSet<u64>>,
         filter: AttachmentSearchFilter,
@@ -1480,5 +1486,34 @@ mod rebuild_tests {
             Some(false)
         );
         assert!(new_doc.get_first(af.f_text).is_none());
+    }
+
+    /// Existing attachment tags must be decoded to `/tag` display paths before
+    /// a tag update rebuilds the document; feeding the encoded form back into
+    /// `add_facet` panics.
+    #[test]
+    fn decoded_existing_tags_survive_tag_update_rebuild() {
+        let af = SchemaTools::attachment_fields();
+        let old = old_attachment_doc(af);
+        let mut tags = crate::store::tantivy::read_facet_tags(&old, af.f_tags);
+        assert_eq!(
+            tags,
+            ["/old".to_string()].into_iter().collect::<HashSet<_>>()
+        );
+
+        crate::store::tantivy::apply_tag_action(
+            &mut tags,
+            &crate::message::tags::TagAction::Add,
+            &["/new".to_string()],
+        );
+        let new_doc = rebuild_attachment_doc(&old, af, tags, None);
+        let written = crate::store::tantivy::read_facet_tags(&new_doc, af.f_tags);
+        assert_eq!(
+            written,
+            ["/old", "/new"]
+                .into_iter()
+                .map(String::from)
+                .collect::<HashSet<_>>()
+        );
     }
 }

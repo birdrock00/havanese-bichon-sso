@@ -33,7 +33,7 @@ use crate::{
     ext::timestamp::LeafRecord,
     message::{
         search::{EmailSearchFilter, SortBy},
-        tags::{TagAction, TagCount, TagsRequest},
+        tags::{TagCount, TagsRequest},
     },
     raise_error,
     settings::dir::DATA_DIR_MANAGER,
@@ -89,6 +89,29 @@ use tokio::{
 use tracing::{info, warn};
 
 pub static ENVELOPE_MANAGER: LazyLock<IndexManager> = LazyLock::new(IndexManager::new);
+
+/// Query matching envelopes belonging to `accounts`.
+///
+/// `None` matches every account; `Some(empty)` matches nothing; `Some(ids)`
+/// matches documents whose account id is in the set. One definition so every
+/// scoped aggregate (dashboard top lists, totals) applies the same rule.
+fn account_scope_query(accounts: &Option<HashSet<u64>>) -> Box<dyn Query> {
+    match accounts {
+        Some(ids) if !ids.is_empty() => {
+            let mut subqueries = Vec::with_capacity(ids.len());
+            for &id in ids {
+                let term = Term::from_field_u64(SchemaTools::email_fields().f_account_id, id);
+                subqueries.push((
+                    Occur::Should,
+                    Box::new(TermQuery::new(term, IndexRecordOption::Basic)) as Box<dyn Query>,
+                ));
+            }
+            Box::new(BooleanQuery::new(subqueries))
+        }
+        Some(_) => Box::new(EmptyQuery),
+        None => Box::new(AllQuery),
+    }
+}
 
 /// Lightweight snapshot of a single envelope, used as the local side of
 /// the gap-fill diff without materializing full `Envelope` structs.
@@ -588,6 +611,16 @@ impl IndexManager {
     pub fn search_ids(
         &self,
         scope: Option<Vec<ViewScopeGroup>>,
+        filter: EmailSearchFilter,
+    ) -> BichonResult<Vec<(u64, String)>> {
+        crate::store::tantivy::catch_search_panic("message search", || {
+            self.search_ids_inner(scope, filter)
+        })
+    }
+
+    fn search_ids_inner(
+        &self,
+        scope: Option<Vec<ViewScopeGroup>>,
         mut filter: EmailSearchFilter,
     ) -> BichonResult<Vec<(u64, String)>> {
         if scope.is_some() {
@@ -988,6 +1021,7 @@ impl IndexManager {
         scope: Option<&[ViewScopeGroup]>,
         filter: EmailSearchFilter,
     ) -> BichonResult<Box<dyn Query>> {
+        filter.validate_text_lengths()?;
         let f = SchemaTools::email_fields();
         let mut subqueries: Vec<(Occur, Box<dyn Query>)> = Vec::new();
 
@@ -1431,21 +1465,7 @@ impl IndexManager {
             .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
         let searcher = self.reader.searcher();
 
-        let query: Box<dyn Query> = match accounts {
-            Some(ref ids) if !ids.is_empty() => {
-                let mut subqueries = Vec::new();
-                for &id in ids {
-                    let term = Term::from_field_u64(SchemaTools::email_fields().f_account_id, id);
-                    subqueries.push((
-                        Occur::Should,
-                        Box::new(TermQuery::new(term, IndexRecordOption::Basic)) as Box<dyn Query>,
-                    ));
-                }
-                Box::new(BooleanQuery::new(subqueries))
-            }
-            Some(_) => Box::new(EmptyQuery),
-            None => Box::new(AllQuery),
-        };
+        let query = account_scope_query(accounts);
 
         let mailbox_docs: Vec<(Option<u64>, DocAddress)> = searcher
             .search(
@@ -2444,27 +2464,13 @@ impl IndexManager {
                         .doc(*doc_address)
                         .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
 
-                    let mut current_tags: HashSet<String> = old_doc
-                        .get_all(f_tags)
-                        .filter_map(|val| val.as_facet())
-                        .map(|facet| facet.to_string())
-                        .collect();
-
-                    match request.action {
-                        TagAction::Add => {
-                            for tag in &request.tags {
-                                current_tags.insert(tag.clone());
-                            }
-                        }
-                        TagAction::Remove => {
-                            for tag in &request.tags {
-                                current_tags.remove(tag);
-                            }
-                        }
-                        TagAction::Overwrite => {
-                            current_tags = request.tags.iter().cloned().collect();
-                        }
-                    }
+                    let mut current_tags =
+                        crate::store::tantivy::read_facet_tags(&old_doc, f_tags);
+                    crate::store::tantivy::apply_tag_action(
+                        &mut current_tags,
+                        &request.action,
+                        &request.tags,
+                    );
 
                     let new_doc = rebuild_envelope_doc(&old_doc, current_tags, |hash| {
                         match BLOB_MANAGER.get_email(hash) {
@@ -2647,11 +2653,7 @@ impl IndexManager {
 
             // Tags are re-added from the old document by the rebuild; passing
             // an empty iterator would drop them, so carry them explicitly.
-            let tags: Vec<String> = old_doc
-                .get_all(f.f_tags)
-                .filter_map(|val| val.as_facet())
-                .map(|facet| facet.to_string())
-                .collect();
+            let tags = crate::store::tantivy::read_facet_tags(&old_doc, f.f_tags);
 
             let new_doc = rebuild_envelope_doc(
                 &old_doc,
@@ -2873,6 +2875,20 @@ impl IndexManager {
     }
 
     fn search_inner(
+        &self,
+        scope: Option<&[ViewScopeGroup]>,
+        filter: EmailSearchFilter,
+        page: u64,
+        page_size: u64,
+        desc: bool,
+        sort_by: SortBy,
+    ) -> BichonResult<DataPage<Envelope>> {
+        crate::store::tantivy::catch_search_panic("message search", || {
+            self.search_inner_unwrapped(scope, filter, page, page_size, desc, sort_by)
+        })
+    }
+
+    fn search_inner_unwrapped(
         &self,
         scope: Option<&[ViewScopeGroup]>,
         filter: EmailSearchFilter,
@@ -3133,6 +3149,46 @@ impl IndexManager {
         })
     }
 
+    /// Top 10 sender addresses among the messages in `accounts`.
+    ///
+    /// Same scope semantics as [`account_scope_query`]: `None` covers every
+    /// account, `Some(empty)` matches nothing. The dashboard uses this with
+    /// the caller's readable accounts so a privacy administrator (root
+    /// without mail access) cannot see the archive-wide sender list (#451).
+    pub fn top_10_senders(&self, accounts: &Option<HashSet<u64>>) -> BichonResult<Vec<Group>> {
+        let searcher = self.create_searcher()?;
+        let query = account_scope_query(accounts);
+        let aggregations: Aggregations = serde_json::from_value(json!({
+            "top_from_values": {
+                "terms": {
+                    "field": F_FROM,
+                    "size": 10
+                }
+            }
+        }))
+        .unwrap();
+        let agg_collector = AggregationCollector::from_aggs(aggregations, Default::default());
+        let agg_results = searcher
+            .search(&query, &agg_collector)
+            .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
+
+        let mut senders = Vec::new();
+        if let Some(AggregationResult::BucketResult(BucketResult::Terms { buckets, .. })) =
+            agg_results.0.get("top_from_values")
+        {
+            for entry in buckets {
+                if let Key::Str(sender) = &entry.key {
+                    senders.push(Group {
+                        key: sender.clone(),
+                        count: entry.doc_count,
+                        account_id: None,
+                    });
+                }
+            }
+        }
+        Ok(senders)
+    }
+
     pub fn get_dashboard_stats(
         &self,
         accounts: &Option<HashSet<u64>>,
@@ -3179,21 +3235,7 @@ impl IndexManager {
         }))
         .unwrap();
 
-        let query: Box<dyn Query> = match accounts {
-            Some(ref ids) if !ids.is_empty() => {
-                let mut subqueries = Vec::new();
-                for &id in ids {
-                    let term = Term::from_field_u64(SchemaTools::email_fields().f_account_id, id);
-                    subqueries.push((
-                        Occur::Should,
-                        Box::new(TermQuery::new(term, IndexRecordOption::Basic)) as Box<dyn Query>,
-                    ));
-                }
-                Box::new(BooleanQuery::new(subqueries))
-            }
-            Some(_) => Box::new(EmptyQuery),
-            None => Box::new(AllQuery),
-        };
+        let query = account_scope_query(accounts);
 
         let agg_collector = AggregationCollector::from_aggs(aggregations, Default::default());
         let agg_results = searcher
@@ -3563,6 +3605,7 @@ fn rebuild_envelope_doc_with_overrides(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::message::tags::TagAction;
     use crate::store::tantivy::tokenizers::{tri_query, EuroTokenizer};
     use serde_json::json;
     use tantivy::{
@@ -3996,6 +4039,68 @@ mod tests {
             )
             .unwrap();
         assert_eq!(uid_hits, 1, "stable IMAP UID should survive a tag update");
+    }
+
+    /// Regression for the bulk "Update Tags" 500: existing tags read from the
+    /// stored document must be decoded back to `/tag` paths before being
+    /// re-added during the delete+re-add rebuild. Passing tantivy's encoded
+    /// form (which has no leading `/`) into `add_facet` panics with
+    /// `FacetParseError`.
+    #[test]
+    fn tag_update_keeps_existing_tags_without_panicking() {
+        let f = SchemaTools::email_fields();
+        let tags = |paths: &[&str]| -> HashSet<String> {
+            paths.iter().map(|s| s.to_string()).collect()
+        };
+
+        let index = Index::create_in_ram(SchemaTools::email_schema());
+        index.tokenizers().register("euro", EuroTokenizer::new());
+        index.tokenizers().register("tri", tri_analyzer());
+
+        {
+            let mut writer = index.writer_with_num_threads(1, 15_000_000).unwrap();
+            writer.add_document(build_test_doc()).unwrap();
+            writer.commit().unwrap();
+        }
+
+        let reader = index.reader().unwrap();
+        reader.reload().unwrap();
+        let searcher = reader.searcher();
+        let hits = searcher
+            .search(
+                &TermQuery::new(
+                    Term::from_field_text(f.f_id, "test-eid-001"),
+                    IndexRecordOption::Basic,
+                ),
+                &TopDocs::with_limit(1).order_by_score(),
+            )
+            .unwrap();
+        assert_eq!(hits.len(), 1);
+        let old_doc: TantivyDocument = searcher.doc(hits[0].1).unwrap();
+
+        let rebuild_with = |action: TagAction, requested: &[&str]| -> HashSet<String> {
+            let mut current = crate::store::tantivy::read_facet_tags(&old_doc, f.f_tags);
+            assert_eq!(current, tags(&["/inbox", "/unread"]));
+            let requested: Vec<String> = requested.iter().map(|s| s.to_string()).collect();
+            crate::store::tantivy::apply_tag_action(&mut current, &action, &requested);
+            let new_doc = rebuild_envelope_doc(&old_doc, current.clone(), |_| None, None, None);
+            let written = crate::store::tantivy::read_facet_tags(&new_doc, f.f_tags);
+            assert_eq!(written, current);
+            written
+        };
+
+        assert_eq!(
+            rebuild_with(TagAction::Add, &["/alternate"]),
+            tags(&["/inbox", "/unread", "/alternate"])
+        );
+        assert_eq!(
+            rebuild_with(TagAction::Remove, &["/inbox"]),
+            tags(&["/unread"])
+        );
+        assert_eq!(
+            rebuild_with(TagAction::Overwrite, &["/only"]),
+            tags(&["/only"])
+        );
     }
 
     /// The backfill path passes an override; carrying passes `None`. Either way
@@ -5999,5 +6104,76 @@ mod search_fix_tests {
 
         // Punctuation-only input is no results, not an error.
         assert!(ids_with(&index, all(), "'''").is_empty());
+    }
+}
+
+/// Regression for #451: the dashboard sender list must follow the readable
+/// account scope, not the whole index.
+#[cfg(test)]
+mod dashboard_scope_tests {
+    use super::*;
+    use crate::store::tantivy::fields::F_FROM;
+    use crate::store::tantivy::tokenizers::{tri_analyzer, EuroTokenizer};
+
+    fn top_senders_in(index: &Index, accounts: &Option<HashSet<u64>>) -> Vec<(String, u64)> {
+        let reader = index.reader().unwrap();
+        let searcher = reader.searcher();
+        let aggregations: Aggregations = serde_json::from_value(json!({
+            "top_from_values": { "terms": { "field": F_FROM, "size": 10 } }
+        }))
+        .unwrap();
+        let collector = AggregationCollector::from_aggs(aggregations, Default::default());
+        let results = searcher
+            .search(&account_scope_query(accounts), &collector)
+            .unwrap();
+        let mut out = Vec::new();
+        if let Some(AggregationResult::BucketResult(BucketResult::Terms { buckets, .. })) =
+            results.0.get("top_from_values")
+        {
+            for entry in buckets {
+                if let Key::Str(sender) = &entry.key {
+                    out.push((sender.clone(), entry.doc_count));
+                }
+            }
+        }
+        out
+    }
+
+    #[test]
+    fn top_senders_follow_the_readable_account_scope() {
+        let f = SchemaTools::email_fields();
+        let index = Index::create_in_ram(SchemaTools::email_schema());
+        index.tokenizers().register("euro", EuroTokenizer::new());
+        index.tokenizers().register("tri", tri_analyzer());
+        {
+            let mut writer = index.writer_with_num_threads(1, 15_000_000).unwrap();
+            for (account_id, sender) in [
+                (1u64, "alice@example.com"),
+                (1u64, "alice@example.com"),
+                (2u64, "bob@example.com"),
+            ] {
+                let mut doc = TantivyDocument::new();
+                doc.add_u64(f.f_account_id, account_id);
+                doc.add_text(f.f_from, sender);
+                doc.add_text(f.f_id, format!("{account_id}-{sender}"));
+                writer.add_document(doc).unwrap();
+            }
+            writer.commit().unwrap();
+        }
+
+        let scoped = top_senders_in(&index, &Some(HashSet::from([1u64])));
+        assert_eq!(scoped, vec![("alice@example.com".to_string(), 2)]);
+
+        assert!(top_senders_in(&index, &Some(HashSet::new())).is_empty());
+
+        let mut all = top_senders_in(&index, &None);
+        all.sort_by(|a, b| a.0.cmp(&b.0));
+        assert_eq!(
+            all,
+            vec![
+                ("alice@example.com".to_string(), 2),
+                ("bob@example.com".to_string(), 1),
+            ]
+        );
     }
 }
