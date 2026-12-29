@@ -828,11 +828,14 @@ impl Account {
     /// Create an account on `context`'s user's behalf.
     ///
     /// Takes the `ClientContext`, not a bare user id, because the view rule is
-    /// a permission check — creating a view delegates read access to the
-    /// accounts it names, so the caller must hold `account:manage` on every
-    /// source. Enforcing it *here* rather than in the REST handler means a
-    /// second caller (a CLI, an approval executor, an MCP tool) cannot create a
-    /// view without it.
+    /// a permission check — creating a view exposes the accounts it names, so
+    /// the caller must hold `data:read` on every source. Enforcing it *here*
+    /// rather than in the REST handler means a second caller (a CLI, an
+    /// approval executor, an MCP tool) cannot create a view without it.
+    ///
+    /// The manager role granted to the creator below is harmless after that
+    /// check: the creator could already read every source directly, and
+    /// editing the view later re-checks the same permission.
     pub async fn create_account(
         user_id: u64,
         request: AccountCreateRequest,
@@ -844,7 +847,7 @@ impl Account {
                 .as_ref()
                 .map(|view| view.sources.as_slice())
                 .unwrap_or(&[]);
-            crate::account::access::require_view_source_management(context, sources)?;
+            crate::account::access::require_view_source_read(context, sources)?;
         }
         let entity = request.create_entity(user_id)?;
         let cloned = entity.clone();
@@ -900,9 +903,9 @@ impl Account {
     ///
     /// Validation is unconditional and the view rule is enforced here, not by
     /// the caller: editing a view can widen what it exposes, so every source in
-    /// the submitted configuration must be one the caller manages (or be kept
+    /// the submitted configuration must be one the caller can read (or be kept
     /// exactly as it was). See
-    /// [`crate::account::access::require_view_source_management_for_update`].
+    /// [`crate::account::access::require_view_source_read_for_update`].
     ///
     /// This returns `()`, so a caller that needs to *audit* a scope change has
     /// to read the old view first — as the REST handler does before emitting
@@ -922,7 +925,7 @@ impl Account {
                 .as_ref()
                 .map(|old| old.sources.as_slice())
                 .unwrap_or(&[]);
-            crate::account::access::require_view_source_management_for_update(
+            crate::account::access::require_view_source_read_for_update(
                 context,
                 old_sources,
                 &view.sources,
@@ -1201,6 +1204,8 @@ impl Account {
         ENVELOPE_MANAGER
             .delete_account_envelopes(account_id)
             .await?;
+        // Pro/Enterprise per-account data (e.g. the document library).
+        crate::ext::account_cleanup::run_cleanups(account_id);
         info!("Account {}: deletion step 6/6 - account record", account_id);
         Self::delete_account(account)?;
         info!("Sequential cleanup completed for account: {}", account_id);
@@ -1372,21 +1377,34 @@ impl Account {
 
     /// Resolve a delivery target by address. Used by the SMTP server's RCPT TO.
     ///
-    /// **Views are skipped.** A view is commonly created with the same address
-    /// as the person it shows (the WebUI suggests it), and it never receives
-    /// mail. Without this filter a duplicate email could resolve to the view
-    /// depending on iteration order, and SMTP delivery to a real mailbox would
-    /// start failing with "not a local account". A view is not a delivery
-    /// target, so it must not shadow a real one.
+    /// Account email addresses are not unique by design (a view commonly
+    /// shares the address of the mailbox it shows, and several accounts may
+    /// archive the same address), so this must only consider accounts that
+    /// actually accept local SMTP delivery: `NoSync`. Views and IMAP accounts
+    /// are not delivery targets and must never shadow a local mailbox.
+    ///
+    /// If more than one local account shares the address, delivery fails
+    /// closed instead of picking whichever id sorts first — otherwise anyone
+    /// with `account:create` could shadow an existing mailbox.
     pub fn find_by_email(email: &str) -> BichonResult<Option<AccountModel>> {
         let all: Vec<AccountModel> = list_all_impl::<AccountModel>(DB_MANAGER.db())?;
         let target_email = email.trim().to_lowercase();
 
-        let first_match = all.into_iter().find(|acc| {
-            !acc.is_view_account() && acc.email.to_lowercase() == target_email
+        let mut matches = all.into_iter().filter(|acc| {
+            matches!(acc.account_type, AccountType::NoSync)
+                && acc.email.trim().to_lowercase() == target_email
         });
-
-        Ok(first_match)
+        let first = matches.next();
+        if matches.next().is_some() {
+            return Err(raise_error!(
+                format!(
+                    "Multiple local accounts share the address '{}'; refusing to guess a delivery target.",
+                    target_email
+                ),
+                ErrorCode::AlreadyExists
+            ));
+        }
+        Ok(first)
     }
 
     pub fn minimal_list(only_nosync: bool) -> BichonResult<Vec<MinimalAccount>> {

@@ -180,6 +180,13 @@ impl AccountApi {
     ) -> ApiResult<()> {
         let account_id = account_id.0;
         context.require_permission(Some(account_id), Permission::ACCOUNT_MANAGE)?;
+        // The IMAP connection settings decide where the stored mailbox
+        // credentials are sent on the next sync. A caller who may manage the
+        // account but cannot read its mail must not be able to redirect them
+        // to another server.
+        if payload.0.imap.is_some() {
+            context.require_permission(Some(account_id), Permission::DATA_READ)?;
+        }
         // Retention is changed through the dedicated endpoint: a weakening
         // change may need a second signature, and this handler has no way to
         // freeze only the two retention fields out of an arbitrary account
@@ -346,8 +353,15 @@ impl AccountApi {
         let page_data: DataPage<AccountModel> = if is_admin {
             AccountModel::paginate_list(page.0, page_size.0, desc.0)?
         } else {
-            let authorized_ids: HashSet<u64> =
-                context.user.account_access_map.keys().cloned().collect();
+            let authorized_ids: HashSet<u64> = context
+                .user
+                .account_access_map
+                .keys()
+                .copied()
+                .filter(|id| {
+                    context.has_permission(Some(*id), Permission::ACCOUNT_READ_DETAILS)
+                })
+                .collect();
 
             if authorized_ids.is_empty() {
                 return Ok(Json(DataPage {

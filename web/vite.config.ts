@@ -57,6 +57,23 @@ function buildMetaPlugin(): Plugin {
 export default defineConfig({
   base: '',
   plugins: [react(), TanStackRouterVite(), buildMetaPlugin()],
+  server: {
+    proxy: {
+      // Development: forward API calls to the local Poem backend so the
+      // browser sees same-origin requests and no CORS setup is needed.
+      '/api': {
+        target: 'http://127.0.0.1:15630',
+        changeOrigin: false,
+      },
+      // Only the backend OIDC/OAuth2 callback belongs to the server; the SPA
+      // routes `/oauth2` and `/oauth2-result` must still be served by Vite.
+      // A leading `^` makes Vite treat the key as a regular expression.
+      '^/oauth2/callback': {
+        target: 'http://127.0.0.1:15630',
+        changeOrigin: false,
+      },
+    },
+  },
   resolve: {
     dedupe: ['react', 'react-dom'],
     alias: {

@@ -21,6 +21,7 @@ import {
   BarChart3,
   Download,
   FileCheck2,
+  FileText,
   Fingerprint,
   FolderOpen,
   Gauge,
@@ -39,12 +40,13 @@ import { useTranslation } from 'react-i18next'
 import { useCurrentUser } from '@/hooks/use-current-user'
 import { useEdition } from '@/hooks/use-edition'
 import { type SidebarData } from '../types'
+import type { LinkProps } from '@tanstack/react-router'
 
 export function useSidebarData(): SidebarData {
   const { t } = useTranslation()
 
   const { require_any_permission } = useCurrentUser()
-  const { isPro, isEnterprise } = useEdition()
+  const { isPro, isEnterprise, isDesktop, documentsEnabled } = useEdition()
 
   return {
     navGroups: [
@@ -84,6 +86,22 @@ export function useSidebarData(): SidebarData {
             title: t('navigation.attachment'),
             url: '/attachment',
             icon: Paperclip,
+          },
+          {
+            title: t('navigation.documents', 'Documents'),
+            url: '/documents' as LinkProps['to'],
+            icon: FileText,
+            badge: t('navigation.new', 'NEW'),
+            visible:
+              (isPro || isDesktop) &&
+              documentsEnabled &&
+              require_any_permission([
+                'system:root',
+                'user:manage',
+                'data:read:all',
+                'data:read',
+                'account:manage',
+              ]),
           },
           {
             title: t('navigation.analytics', 'Analytics'),
@@ -144,7 +162,8 @@ export function useSidebarData(): SidebarData {
             title: t('navigation.users'),
             url: '/users',
             icon: Users2,
-            visible: require_any_permission(['system:root', 'user:manage']),
+            // Single-user desktop build: no user/role administration.
+            visible: !isDesktop && require_any_permission(['system:root', 'user:manage']),
           },
         ],
       },
@@ -177,7 +196,7 @@ export function useSidebarData(): SidebarData {
             // (bichon-pro integrity.rs) and the page itself gates on isPro;
             // isEnterprise here hid the entry for plain-Pro installs.
             visible:
-              isPro &&
+              (isPro || isDesktop) &&
               require_any_permission([
                 'system:root',
                 'account:manage:all',

@@ -34,6 +34,14 @@ struct FeaturesResponse {
     /// The field exists so the WebUI can use one `/features` shape across
     /// editions; Pro/Enterprise can turn the check off in Settings.
     check_updates: bool,
+    /// True only in the embedded desktop build (Cargo feature `desktop`).
+    /// Omitted when false so the regular server's response is unchanged.
+    #[serde(skip_serializing_if = "is_false")]
+    desktop: bool,
+}
+
+fn is_false(value: &bool) -> bool {
+    !*value
 }
 
 #[handler]
@@ -62,5 +70,6 @@ pub async fn get_features() -> impl IntoResponse {
         ldap_enabled: false,
         siem_enabled: false,
         check_updates: bichon_core::version::updates_enabled(),
+        desktop: cfg!(feature = "desktop"),
     })
 }

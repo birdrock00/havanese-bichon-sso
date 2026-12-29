@@ -1,6 +1,16 @@
 import axiosInstance from '@/api/axiosInstance'
 import { useQuery } from '@tanstack/react-query'
 
+export interface DesktopLicenseInfo {
+  machine_code: string
+  status: string
+  read_only: boolean
+  licensed: boolean
+  trial_days_remaining: number | null
+  updates_until: number | null
+  message: string | null
+}
+
 export interface EditionInfo {
   edition: 'community' | 'pro' | 'enterprise'
   version: string
@@ -15,7 +25,19 @@ export interface EditionInfo {
   approval_enabled?: boolean
   /** False when a Pro/Enterprise administrator turned update checks off.
    *  Community always reports true. */
+<<<<<<< HEAD
   check_updates?: boolean
+=======
+  check_updates: boolean
+  /** Document library (e-invoices first). True for active Pro/Enterprise and
+   *  Desktop builds; omitted by older servers. */
+  documents?: boolean
+  /** True when served by the embedded desktop build (field omitted otherwise).
+   *  Hides login and multi-user administration surfaces; all other features
+   *  stay available. */
+  desktop?: boolean
+  desktop_license?: DesktopLicenseInfo
+>>>>>>> upstream/main
 }
 
 /** Product name for the running edition. A customer's configured branding
@@ -65,5 +87,12 @@ export function useEdition() {
     /** Defaults to false until `/features` answers, so the star button never
      *  fires a GitHub request before the switch is known. */
     checkUpdates: data?.check_updates ?? false,
+    documentsEnabled:
+      data?.documents ??
+      (data?.edition === 'pro' ||
+        data?.edition === 'enterprise' ||
+        (data?.desktop ?? false)),
+    isDesktop: data?.desktop ?? false,
+    desktopLicense: data?.desktop_license ?? null,
   } as const
 }

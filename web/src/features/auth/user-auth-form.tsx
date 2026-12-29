@@ -64,6 +64,7 @@ const OIDC_ERROR_KEYS: Record<string, string> = {
   discovery_connection_refused: 'settings.sso.errRefused',
   discovery_timeout: 'settings.sso.errTimeout',
   discovery_tls: 'settings.sso.errTls',
+  discovery_invalid_ca: 'settings.sso.errInvalidCa',
   discovery_network: 'settings.sso.errNetwork',
   discovery_redirect: 'settings.sso.errRedirect',
   discovery_not_found: 'settings.sso.errNotFound',
@@ -220,6 +221,7 @@ export function UserAuthForm({
     )
   }, [t])
 
+<<<<<<< HEAD
   // The fork's callback and the server bounce failures back with ?sso_error=.
   useEffect(() => {
     if (ssoError) {
@@ -239,6 +241,24 @@ export function UserAuthForm({
       window.location.href = buildOidcLoginUrl(redirect)
     }
   }, [oidcEnabled, oidcAutoRedirect, localOnly, ssoError, redirect])
+=======
+  // The OIDC callback redirects back here with ?mfa_challenge=<one-time token>
+  // when the signed-in user has TOTP enabled. Move it into state and strip the
+  // URL so a refresh cannot replay a consumed challenge.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const challenge = params.get('mfa_challenge')
+    if (!challenge) return
+    setMfaChallenge(challenge)
+    params.delete('mfa_challenge')
+    const query = params.toString()
+    window.history.replaceState(
+      null,
+      '',
+      `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`,
+    )
+  }, [])
+>>>>>>> upstream/main
 
   // Pro LDAP: the form authenticates against the directory (default
   // when enabled); a link lets the user fall back to their local account.

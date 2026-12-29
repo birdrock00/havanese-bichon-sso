@@ -347,6 +347,7 @@ function RunForm({
     value: String(a.id),
     label: a.email,
   }))
+  const noAccounts = accounts !== undefined && accounts.length === 0
 
   const handleStart = async () => {
     setStarting(true)
@@ -359,9 +360,14 @@ function RunForm({
       onStarted(res.run_id)
       queryClient.invalidateQueries({ queryKey: ['integrity-active'] })
       queryClient.invalidateQueries({ queryKey: ['integrity-jobs'] })
-    } catch {
+    } catch (error) {
+      const err = error as {
+        response?: { data?: { message?: string } }
+        message?: string
+      }
       toast({
         title: t('integrity.runStartFailed', 'Failed to start integrity check'),
+        description: err?.response?.data?.message || err?.message,
         variant: 'destructive',
       })
     } finally {
@@ -420,17 +426,25 @@ function RunForm({
         </div>
         <div className='flex items-center justify-between'>
           <span className='text-xs text-muted-foreground'>
-            {accountIds.length === 0
-              ? t('integrity.scopeAllAccounts', 'Scope: all accounts')
-              : t(
-                  'integrity.scopeSelectedAccounts',
-                  'Scope: {count} selected account(s)',
-                  {
-                    count: accountIds.length,
-                  }
-                )}
+            {noAccounts
+              ? t(
+                  'integrity.noAccountsConfigured',
+                  'No accounts are configured yet. Add an account before running an integrity check.'
+                )
+              : accountIds.length === 0
+                ? t('integrity.scopeAllAccounts', 'Scope: all accounts')
+                : t(
+                    'integrity.scopeSelectedAccounts',
+                    'Scope: {count} selected account(s)',
+                    {
+                      count: accountIds.length,
+                    }
+                  )}
           </span>
-          <Button onClick={() => setConfirmOpen(true)} disabled={starting}>
+          <Button
+            onClick={() => setConfirmOpen(true)}
+            disabled={starting || noAccounts}
+          >
             <Play className='mr-1 h-4 w-4' />
             {starting
               ? t('integrity.starting', 'Starting…')
@@ -978,7 +992,7 @@ function FailuresTable({
 }
 export default function IntegrityPage() {
   const { t } = useTranslation()
-  const { isPro } = useEdition()
+  const { isPro, isDesktop } = useEdition()
   const { require_any_permission } = useCurrentUser()
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(
@@ -989,7 +1003,7 @@ export default function IntegrityPage() {
   // Read access includes compliance officers (`compliance:audit`,
   // separation of duties); starting/canceling runs stays manage-only.
   const canView =
-    isPro &&
+    (isPro || isDesktop) &&
     require_any_permission([
       'system:root',
       'account:manage:all',
@@ -997,7 +1011,7 @@ export default function IntegrityPage() {
       'compliance:audit',
     ])
   const canManage =
-    isPro &&
+    (isPro || isDesktop) &&
     require_any_permission([
       'system:root',
       'account:manage:all',
