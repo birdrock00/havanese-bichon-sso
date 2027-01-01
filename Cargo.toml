@@ -13,9 +13,13 @@ members = [
 resolver = "2"
 
 [workspace.package]
+<<<<<<< HEAD
 # Fork versioning continues its own line (2.5.0 = MCP release, already tagged
 # and released); upstream is at 2.4.10. Next fork release: 2.5.1.
 version = "2.5.1"
+=======
+version = "2.5.0"
+>>>>>>> upstream/main
 edition = "2021"
 license = "AGPL-3.0-only"
 

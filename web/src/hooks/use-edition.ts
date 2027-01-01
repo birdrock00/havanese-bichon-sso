@@ -3,10 +3,16 @@ import { useQuery } from '@tanstack/react-query'
 
 export interface DesktopLicenseInfo {
   machine_code: string
-  status: string
-  read_only: boolean
-  licensed: boolean
+  /** `free`, `trial`, or `pro`. */
+  plan: string
+  /** Whether Pro capabilities are unlocked (paid licence or running trial). */
+  pro_active: boolean
+  /** Free plan and the one-time 14-day Pro trial has not been started yet. */
+  trial_available?: boolean
+  /** The one-time Pro trial was started and has ended. */
+  trial_expired?: boolean
   trial_days_remaining: number | null
+  /** Informational only: updates are included in every plan. */
   updates_until: number | null
   message: string | null
 }
@@ -25,7 +31,24 @@ export interface EditionInfo {
   approval_enabled?: boolean
   /** False when a Pro/Enterprise administrator turned update checks off.
    *  Community always reports true. */
+<<<<<<< HEAD
   check_updates?: boolean
+=======
+  check_updates: boolean
+  /** Document library (e-invoices first). True when the library is switched
+   *  on for active Pro/Enterprise and Desktop builds; omitted by older
+   *  servers. */
+  documents?: boolean
+  /** Desktop only: Pro plan unlocked (paid licence or 14-day trial). */
+  desktop_pro?: boolean
+  desktop_plan?: string
+  desktop_trial_available?: boolean
+  desktop_trial_expired?: boolean
+  /** Desktop: Pro features that produce/modify data are writable. */
+  documents_write?: boolean
+  /** Desktop: new attachment text is being extracted/indexed. */
+  attachment_text_indexing?: boolean
+>>>>>>> upstream/main
   /** True when served by the embedded desktop build (field omitted otherwise).
    *  Hides login and multi-user administration surfaces; all other features
    *  stay available. */
@@ -80,7 +103,25 @@ export function useEdition() {
     /** Defaults to false until `/features` answers, so the star button never
      *  fires a GitHub request before the switch is known. */
     checkUpdates: data?.check_updates ?? false,
+    documentsEnabled:
+      data?.documents ??
+      (data?.edition === 'pro' ||
+        data?.edition === 'enterprise' ||
+        (data?.desktop ?? false)),
+    documentsWritable: data?.documents_write ?? !(data?.desktop ?? false),
     isDesktop: data?.desktop ?? false,
+    /** Desktop only: Pro plan (paid licence or trial) is active. Always false
+     *  on the community/Pro server. */
+    isDesktopPro: data?.desktop_pro ?? false,
+    desktopPlan: data?.desktop_plan ?? null,
+    desktopTrialAvailable:
+      data?.desktop_license?.trial_available ??
+      data?.desktop_trial_available ??
+      false,
+    desktopTrialExpired:
+      data?.desktop_license?.trial_expired ??
+      data?.desktop_trial_expired ??
+      false,
     desktopLicense: data?.desktop_license ?? null,
   } as const
 }

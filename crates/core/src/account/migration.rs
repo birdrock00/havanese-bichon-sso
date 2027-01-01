@@ -1204,6 +1204,8 @@ impl Account {
         ENVELOPE_MANAGER
             .delete_account_envelopes(account_id)
             .await?;
+        // Pro/Enterprise per-account data (e.g. the document library).
+        crate::ext::account_cleanup::run_cleanups(account_id);
         info!("Account {}: deletion step 6/6 - account record", account_id);
         Self::delete_account(account)?;
         info!("Sequential cleanup completed for account: {}", account_id);
@@ -1375,21 +1377,34 @@ impl Account {
 
     /// Resolve a delivery target by address. Used by the SMTP server's RCPT TO.
     ///
-    /// **Views are skipped.** A view is commonly created with the same address
-    /// as the person it shows (the WebUI suggests it), and it never receives
-    /// mail. Without this filter a duplicate email could resolve to the view
-    /// depending on iteration order, and SMTP delivery to a real mailbox would
-    /// start failing with "not a local account". A view is not a delivery
-    /// target, so it must not shadow a real one.
+    /// Account email addresses are not unique by design (a view commonly
+    /// shares the address of the mailbox it shows, and several accounts may
+    /// archive the same address), so this must only consider accounts that
+    /// actually accept local SMTP delivery: `NoSync`. Views and IMAP accounts
+    /// are not delivery targets and must never shadow a local mailbox.
+    ///
+    /// If more than one local account shares the address, delivery fails
+    /// closed instead of picking whichever id sorts first — otherwise anyone
+    /// with `account:create` could shadow an existing mailbox.
     pub fn find_by_email(email: &str) -> BichonResult<Option<AccountModel>> {
         let all: Vec<AccountModel> = list_all_impl::<AccountModel>(DB_MANAGER.db())?;
         let target_email = email.trim().to_lowercase();
 
-        let first_match = all.into_iter().find(|acc| {
-            !acc.is_view_account() && acc.email.to_lowercase() == target_email
+        let mut matches = all.into_iter().filter(|acc| {
+            matches!(acc.account_type, AccountType::NoSync)
+                && acc.email.trim().to_lowercase() == target_email
         });
-
-        Ok(first_match)
+        let first = matches.next();
+        if matches.next().is_some() {
+            return Err(raise_error!(
+                format!(
+                    "Multiple local accounts share the address '{}'; refusing to guess a delivery target.",
+                    target_email
+                ),
+                ErrorCode::AlreadyExists
+            ));
+        }
+        Ok(first)
     }
 
     pub fn minimal_list(only_nosync: bool) -> BichonResult<Vec<MinimalAccount>> {

@@ -5,7 +5,7 @@
 <H1 align="center">HAVANESE-BICHON-SSO</H1>
 
 <!-- FORK-NOTICE:START -->
-> **This is [birdrock00/havanese-bichon-sso](https://github.com/birdrock00/havanese-bichon-sso)**, a fork of [rustmailer/bichon](https://github.com/rustmailer/bichon) with OpenID Connect single sign-on and an MCP server for AI assistants added.
+> **This is [birdrock00/havanese-bichon-sso](https://github.com/birdrock00/havanese-bichon-sso)**, a fork of [rustmailer/bichon](https://github.com/rustmailer/bichon) with OpenID Connect single sign-on added.
 > SSO support was originally proposed upstream in [rustmailer/bichon#328](https://github.com/rustmailer/bichon/pull/328) but closed without being merged; this fork carries it going forward.
 > A GitHub Action syncs every other feature and fix from upstream on a biweekly schedule -- see [.github/workflows/sync-upstream.yaml](.github/workflows/sync-upstream.yaml).
 <!-- FORK-NOTICE:END -->
@@ -36,14 +36,57 @@
   </a>
 </p>
 
-<p align="center">A self-hosted email archiving server built in Rust. Download emails from IMAP accounts, builds a full-text search index, and serves a REST API with an embedded WebUI. Purpose-built for long-term preservation, unified cross-account search, and programmatic access to archived email.</p>
+<p align="center">A self-hosted email archiving server built in Rust. Download emails from IMAP accounts, builds a full-text search index, and serves a REST API with an embedded WebUI. Purpose-built for long-term preservation, unified cross-account search, and programmatic access to archived email. The same archiving core also ships as <strong>havanese-bichon-sso Desktop</strong>, a free single-user app for Windows and macOS.</p>
 
 <p align="center">
-  <a href="https://youtu.be/MNULtqsrIBk">
-    <img src="https://img.youtube.com/vi/MNULtqsrIBk/maxresdefault.jpg" alt="Watch the demo"/>
-  </a>
+  <img src="assets/readme-pro-demo.gif" alt="havanese-bichon-sso Pro quick tour: dashboard with 10 accounts and 5,000 emails, account list, mailbox, search, attachments, document library with e-invoices, invoice details and analytics" width="900"/>
   <br/>
-  <em>▶ Click to watch the demo</em>
+  <em>havanese-bichon-sso Pro quick tour — 10 accounts, 5,000 archived emails (search, document library, e-invoice details and analytics)</em>
+</p>
+
+## Videos
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://youtu.be/MNULtqsrIBk">
+        <img src="https://img.youtube.com/vi/MNULtqsrIBk/maxresdefault.jpg" alt="havanese-bichon-sso product tour" width="420"/>
+      </a><br/>
+      <strong>havanese-bichon-sso product tour</strong><br/>
+      <sub>Dashboard, mailbox, search, analytics, integrity, governance and backup</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://youtu.be/NhR-22T5ycU">
+        <img src="https://img.youtube.com/vi/NhR-22T5ycU/maxresdefault.jpg" alt="Built-in IMAP server" width="420"/>
+      </a><br/>
+      <strong>Built-in IMAP server</strong><br/>
+      <sub>Use Thunderbird or any IMAP client, Access Token auth and virtual top-level folders</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://youtu.be/sw5JLue49LY">
+        <img src="https://img.youtube.com/vi/sw5JLue49LY/maxresdefault.jpg" alt="Document library and e-invoices" width="420"/>
+      </a><br/>
+      <strong>Document library &amp; e-invoices</strong><br/>
+      <sub>Automatic e-invoice extraction, filters, tags and ZIP/CSV export</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://youtu.be/19x3FN3G1w0">
+        <img src="https://img.youtube.com/vi/19x3FN3G1w0/maxresdefault.jpg" alt="AI access for your archive (MCP)" width="420"/>
+      </a><br/>
+      <strong>AI access for your archive (MCP)</strong><br/>
+      <sub>Scoped, read-only MCP access from Claude Desktop, Cursor and other clients</sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <a href="https://bichon.rustmailer.com/videos"><strong>▶ Watch all videos</strong></a>
+</p>
+
+<p align="center">
+  <sub>More: <a href="https://youtu.be/4wto1sdc65w">Attachment search</a> · <a href="https://youtu.be/CDJddC3fsmE">Keycloak</a> · <a href="https://youtu.be/cSPf-kF4w9w">Authentik</a> · <a href="https://youtu.be/MBme_YptKUs">Zitadel</a> · <a href="https://youtu.be/RBciys7ZSuM">Kanidm</a> · <a href="https://youtu.be/eeFaU35AhBI">LDAP</a></sub>
 </p>
 
 > [!NOTE]
@@ -53,7 +96,9 @@
   <a href="https://bichon.rustmailer.com"><strong>Website</strong></a> ·
   <a href="https://bichon.rustmailer.com/docs"><strong>Documentation</strong></a> ·
   <a href="https://bichon.rustmailer.com/docs/quick-start"><strong>Quick Start</strong></a> ·
-  <a href="https://bichon.rustmailer.com/docs/api-reference"><strong>API Reference</strong></a>
+  <a href="https://bichon.rustmailer.com/docs/api-reference"><strong>API Reference</strong></a> ·
+  <a href="https://bichon.rustmailer.com/desktop"><strong>havanese-bichon-sso Desktop</strong></a> ·
+  <a href="SECURITY.md"><strong>Security</strong></a>
 </p>
 
 ## Features
@@ -61,6 +106,7 @@
 - **IMAP archiving** — multiple accounts with password or OAuth 2.0 (XOAUTH2) login, incremental UID sync, gap-fill repair, UIDVALIDITY rebuilds, per-account schedules, archive scoping and SOCKS5 routing.
 - **Full-text search** — search subject, body, senders, recipients and attachment metadata; filter by date, size, folder and tags; reconstruct threads; browse an aggregated contact list.
 - **Attachment search** — attachment metadata in the Community edition; full attachment **content** indexing on Pro.
+- **Document library (Pro/Enterprise, Desktop Pro)** — automatically detects e-invoices in archived attachments (EN 16931 UBL/CII, ZUGFeRD/Factur-X PDF and NF-e XML), extracts supplier, VAT IDs, dates and totals, and supports tags, batch updates and ZIP/CSV/manifest export. See the [document library guide](https://bichon.rustmailer.com/docs/pro/documents).
 - **Embedded storage** — Tantivy for search, bichon-blob for content-addressed blobs and memdb for metadata. Zstd compression, BLAKE3 deduplication, zero external dependencies.
 - **Import & export** — EML, MBOX (including the Gmail variant), Thunderbird profiles and Outlook PST; MBOX export; WebUI upload; bulk restore back to the source IMAP server.
 - **SMTP receiver** — receive mail at delivery time into local accounts, including mail deleted from the source before the first sync. Tenant-wide journaling is Enterprise.
@@ -72,9 +118,15 @@
 - **Interfaces** — WebUI in 21 languages, OpenAPI 3.0 at `/api-docs`, plus `bichon-cli` and `bichon-admin`.
 - **Deployment** — a single Rust binary or Docker image; no external database, search engine or message queue.
 
+## havanese-bichon-sso Desktop (Windows & macOS)
+
+havanese-bichon-sso Desktop is a separate single-user desktop application built on the same archiving core — no server, no account needed, with the archive stored locally on your computer. It is **free by default** for personal and commercial use; an optional one-time **Desktop Pro** licence unlocks MCP, attachment text search, the document library and integrity checks, and every new install includes an opt-in 14-day Pro trial. When Pro is inactive the app keeps syncing and working, and existing Pro data stays readable and exportable. Desktop licences are separate from the havanese-bichon-sso Pro / Enterprise server licences.
+
+Downloads (`.msi` for Windows, `.dmg` for macOS Apple Silicon / Intel) are published on [`rustmailer/bichon-pro-release`](https://github.com/rustmailer/bichon-pro-release/releases/latest); more on the [havanese-bichon-sso Desktop page](https://bichon.rustmailer.com/desktop).
+
 ## Editions and Product Philosophy
 
-> **Bichon ships in three editions built on one shared core.**
+> **havanese-bichon-sso Server ships in three editions built on one shared core. havanese-bichon-sso Desktop is a separate Windows & macOS app built on the same core.**
 
 **Community** is the open-source AGPL-3.0 build — powered by the full archiving engine, not a reduced demo. It is a complete, usable, and actively maintained open-source product in its own right.
 
@@ -89,15 +141,20 @@
 | Storage accounts | Unlimited | 10 | 100 |
 | Attachment metadata search | ✓ | ✓ | ✓ |
 | PDF / Word attachment full-text search | — | ✓ | ✓ |
+| Document library & e-invoice extraction (UBL, CII, ZUGFeRD, NF-e) | — | ✓ | ✓ |
 | Tamper-evident audit log | — | ✓ | ✓ |
 | Email integrity checks & compliance export verification | — | ✓ | ✓ |
 | Audit backup, integrity snapshots & restore drills | — | ✓ | ✓ |
 | Cross-account analytics with saved views | — | ✓ | ✓ |
-| OIDC single sign-on | — | ✓ | ✓ |
+| OIDC single sign-on, with custom CA trust (2.5.0) | — | ✓ | ✓ |
 | LDAP / Active Directory sign-in | — | ✓ | ✓ |
 | Built-in read-only IMAP server | — | ✓ | ✓ |
 | View accounts (read-only, filter-scoped access) | — | ✓ | ✓ |
+<<<<<<< HEAD
 | MCP server for AI assistants | ✓ (fork) | ✓ | ✓ |
+=======
+| MCP server for AI assistants (Streamable HTTP) | — | ✓ | ✓ |
+>>>>>>> upstream/main
 | White-label branding | — | ✓ | ✓ |
 | **Compliance suite** — legal hold, retention locks, GDPR erasure, evidence pack, RFC 3161 anchoring, SIEM forwarding, compliance dashboard | — | — | ✓ |
 | Dual-control approvals, break-glass & compliance officer role | — | — | ✓ |
@@ -143,12 +200,14 @@ Full documentation lives at **[bichon.rustmailer.com/docs](https://bichon.rustma
 | Install & configure | [Quick Start](https://bichon.rustmailer.com/docs/quick-start) · [Configuration](https://bichon.rustmailer.com/docs/configuration) |
 | Accounts & sync | [Account Setup](https://bichon.rustmailer.com/docs/account-setup) · [Accounts](https://bichon.rustmailer.com/docs/accounts) · [Archive Filters](https://bichon.rustmailer.com/docs/archive-filters) · [Source Cleanup](https://bichon.rustmailer.com/docs/source-cleanup) |
 | Search & messages | [Search](https://bichon.rustmailer.com/docs/search) · [Batch Deletion](https://bichon.rustmailer.com/docs/batch-delete) · [Message Repair](https://bichon.rustmailer.com/docs/message-repair) |
-| Users & security | [Authentication](https://bichon.rustmailer.com/docs/authentication) · [Users & Access](https://bichon.rustmailer.com/docs/users-access) |
+| Users & security | [Authentication](https://bichon.rustmailer.com/docs/authentication) · [Users & Access](https://bichon.rustmailer.com/docs/users-access) · [Security Policy](SECURITY.md) |
+| Security & trust | [Security overview](https://bichon.rustmailer.com/security) · [Vulnerability disclosure](https://bichon.rustmailer.com/docs/trust/disclosure) · [Trust & assurance](https://bichon.rustmailer.com/docs/trust) |
 | Import, export & CLI | [Import & Export](https://bichon.rustmailer.com/docs/import-export) · [CLI Tools](https://bichon.rustmailer.com/docs/cli-tools) · [SMTP Receiver](https://bichon.rustmailer.com/docs/smtp-receiver) |
 | Operations | [Storage & Backup](https://bichon.rustmailer.com/docs/storage-backup) · [Monitoring](https://bichon.rustmailer.com/docs/monitoring) · [Migration](https://bichon.rustmailer.com/docs/migration) · [FAQ](https://bichon.rustmailer.com/docs/faq) |
 | Architecture & API | [Architecture](https://bichon.rustmailer.com/docs/architecture) · [Content Deduplication](https://bichon.rustmailer.com/docs/content-deduplication) · [API Reference](https://bichon.rustmailer.com/docs/api-reference) |
 | Editions & licensing | [Editions](https://bichon.rustmailer.com/docs/editions) · [Licensing](https://bichon.rustmailer.com/docs/licensing) |
-| Pro & Enterprise | [Analytics](https://bichon.rustmailer.com/docs/pro/analytics) · [SSO](https://bichon.rustmailer.com/docs/pro/sso) · [Journaling](https://bichon.rustmailer.com/docs/pro/journaling) · [MCP](https://bichon.rustmailer.com/docs/pro/mcp) · [Legal Hold](https://bichon.rustmailer.com/docs/enterprise/legal-hold) · [Dual Control](https://bichon.rustmailer.com/docs/enterprise/dual-control) |
+| Pro & Enterprise | [Analytics](https://bichon.rustmailer.com/docs/pro/analytics) · [Document Library](https://bichon.rustmailer.com/docs/pro/documents) · [SSO](https://bichon.rustmailer.com/docs/pro/sso) · [MCP](https://bichon.rustmailer.com/docs/pro/mcp) · [Legal Hold](https://bichon.rustmailer.com/docs/enterprise/legal-hold) · [Dual Control](https://bichon.rustmailer.com/docs/enterprise/dual-control) |
+| Desktop | [havanese-bichon-sso Desktop](https://bichon.rustmailer.com/desktop) · [Document Library](https://bichon.rustmailer.com/docs/pro/documents) |
 | Contributing | [Contributing](https://bichon.rustmailer.com/docs/contributing) |
 ## Fork-specific documentation
 
@@ -200,7 +259,11 @@ Rust (Tokio, Poem, Tantivy, bichon-blob, memdb) on the backend; React, TypeScrip
 
 ## Roadmap
 
-Planned work is tracked in [GitHub Issues](https://github.com/rustmailer/bichon/issues). Community interest — 👍 reactions and comments on an issue — helps us prioritize it.
+Planned work is tracked in [GitHub Issues](https://github.com/birdrock00/havanese-bichon-sso/issues). Community interest — 👍 reactions and comments on an issue — helps us prioritize it.
+
+## Security
+
+We welcome good-faith security research, but please report suspected vulnerabilities **privately** — do not open a public issue, pull request or discussion. Read the full [Security Policy](SECURITY.md) for supported versions, scope, what makes a helpful report, common non-vulnerability categories and safe harbor, or email `rustmailer.git@gmail.com`. The security overview and trust documentation are at [bichon.rustmailer.com/security](https://bichon.rustmailer.com/security). There is no paid bug bounty.
 
 ## Contributing
 
@@ -210,13 +273,13 @@ Contributions of all kinds are welcome. Read the [Contributing guide](https://bi
 - Keep each PR to one logical change, and include tests for new or fixed behavior.
 - Join the [Discord](https://discord.gg/Bq4M2cDmF4) for questions and design discussions.
 
-## Support Bichon
+## Support havanese-bichon-sso
 
-Bichon is an open-source project built together with its community. If Bichon is useful to you, here are three free ways to support the project, plus a way to back it financially:
+havanese-bichon-sso is an open-source project built together with its community. If havanese-bichon-sso is useful to you, here are three free ways to support the project, plus a way to back it financially:
 
 - **Star the repository** — a [star on GitHub](https://github.com/rustmailer/bichon) is free, takes a second, and helps other people discover the project.
-- **Submit issues and share your experience** — report bugs and request features on [GitHub Issues](https://github.com/rustmailer/bichon/issues), and share how you use Bichon in the community. Feedback shapes what gets built next.
-- **Share it with someone who needs it** — if you know someone looking for a self-hosted email archive, point them to Bichon.
+- **Submit issues and share your experience** — report bugs and request features on [GitHub Issues](https://github.com/birdrock00/havanese-bichon-sso/issues), and share how you use havanese-bichon-sso in the community. Feedback shapes what gets built next.
+- **Share it with someone who needs it** — if you know someone looking for a self-hosted email archive, point them to havanese-bichon-sso.
 - **Sponsor the project** — direct financial support via [GitHub Sponsors](https://github.com/sponsors/rustmailer) or [Buy Me a Coffee](https://buymeacoffee.com/rustmailer) helps cover development and maintenance time.
 
 ## License
@@ -230,6 +293,6 @@ Copyright &copy; 2025–2026 [rustmailer.com](https://rustmailer.com)
 
 ## Contributors
 
-Thanks to everyone who has contributed to Bichon.
+Thanks to everyone who has contributed to havanese-bichon-sso.
 
 [![Contributors](https://contrib.rocks/image?repo=birdrock00/havanese-bichon-sso&max=100)](https://github.com/birdrock00/havanese-bichon-sso/graphs/contributors)

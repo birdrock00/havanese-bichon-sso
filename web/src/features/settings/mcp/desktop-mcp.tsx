@@ -5,6 +5,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
 import { useToast } from '@/hooks/use-toast'
+import { useEdition } from '@/hooks/use-edition'
+import { DesktopProNotice } from '@/components/desktop-pro-notice'
 import {
   createMcpConnection,
   getMcpConfig,
@@ -12,15 +14,26 @@ import {
   updateMcpConfig,
 } from '@/api/mcp/api'
 
+function errorMessage(e: unknown): string | undefined {
+  const err = e as { response?: { data?: { message?: string } }; message?: string }
+  return err?.response?.data?.message || err?.message
+}
+
 /** Single-user desktop MCP settings: one local toggle + one connection token
  *  and a ready-to-paste client configuration snippet (read-only tools). */
 export function DesktopMcpSettings() {
   const { toast } = useToast()
   const queryClient = useQueryClient()
-  const { data: cfg } = useQuery({ queryKey: ['mcp-config'], queryFn: getMcpConfig })
+  const { isDesktopPro } = useEdition()
+  const { data: cfg } = useQuery({
+    queryKey: ['mcp-config'],
+    queryFn: getMcpConfig,
+    enabled: isDesktopPro,
+  })
   const { data: connections } = useQuery({
     queryKey: ['mcp-connections'],
     queryFn: listMcpConnections,
+    enabled: isDesktopPro,
   })
   const [token, setToken] = useState<string | null>(null)
 
@@ -37,10 +50,10 @@ export function DesktopMcpSettings() {
         rate_limit_per_min: cfg?.rate_limit_per_min ?? 120,
       }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['mcp-config'] }),
-    onError: (e: any) =>
+    onError: (e: unknown) =>
       toast({
         variant: 'destructive',
-        description: e?.response?.data?.message || e?.message || 'Failed to update MCP settings',
+        description: errorMessage(e) || 'Failed to update MCP settings',
       }),
   })
 
@@ -59,12 +72,25 @@ export function DesktopMcpSettings() {
       setToken(r.token)
       queryClient.invalidateQueries({ queryKey: ['mcp-connections'] })
     },
-    onError: (e: any) =>
+    onError: (e: unknown) =>
       toast({
         variant: 'destructive',
-        description: e?.response?.data?.message || e?.message || 'Failed to create connection',
+        description: errorMessage(e) || 'Failed to create connection',
       }),
   })
+
+  const proNotice = (
+    <DesktopProNotice
+      title='AI assistant connections (MCP)'
+      summary='Connect Claude Desktop, Cursor and other local AI tools so they can read and search this archive (read-only).'
+      trialNote='AI assistant connections are enabled during the trial. When the trial ends, connections pause; saved settings and tokens stay and work again after activation.'
+      lockedNote='Saved settings and tokens are kept and work again after activation. Syncing, mail search, reads, exports, imports and backup are not affected.'
+    />
+  )
+
+  if (!isDesktopPro) {
+    return proNotice
+  }
 
   const serverUrl = cfg?.server_url
     ? /^https?:\/\//i.test(cfg.server_url)
@@ -88,6 +114,7 @@ export function DesktopMcpSettings() {
 
   return (
     <div className='space-y-4'>
+      {proNotice}
       <Card>
         <CardHeader>
           <CardTitle className='text-base'>AI access (MCP) — local only</CardTitle>

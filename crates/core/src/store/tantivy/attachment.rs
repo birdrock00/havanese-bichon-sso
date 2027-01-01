@@ -65,7 +65,7 @@ use tantivy::{
         agg_result::{AggregationResult, BucketResult},
         AggregationCollector, Key,
     },
-    collector::{Count, FacetCollector, TopDocs},
+    collector::{Count, DocSetCollector, FacetCollector, TopDocs},
     indexer::{LogMergePolicy, UserOperation},
     query::{AllQuery, BooleanQuery, EmptyQuery, Occur, Query, RangeQuery, TermQuery},
     schema::{Field, IndexRecordOption, Value},
@@ -1100,6 +1100,78 @@ impl IndexManager {
         Ok(())
     }
 
+    /// Every attachment whose decoded `content_hash` is in `hashes`, optionally
+    /// limited to `accounts`, read in one pass over the index.
+    ///
+    /// Batch counterpart of the single-hash `search` filter for maintenance
+    /// callers (document library listing): it pays one reader reload for the
+    /// whole set instead of one per hash. Hashes are queried in chunks to stay
+    /// well below Tantivy's boolean-clause ceiling.
+    pub fn list_by_content_hashes(
+        &self,
+        accounts: Option<HashSet<u64>>,
+        hashes: &HashSet<String>,
+    ) -> BichonResult<Vec<AttachmentModel>> {
+        const HASH_BATCH: usize = 128;
+        if hashes.is_empty() {
+            return Ok(Vec::new());
+        }
+        if matches!(&accounts, Some(ids) if ids.is_empty()) {
+            return Ok(Vec::new());
+        }
+        crate::store::tantivy::catch_search_panic("attachment content-hash lookup", || {
+            let f = SchemaTools::attachment_fields();
+            let searcher = self.create_searcher()?;
+            let hashes: Vec<&String> = hashes.iter().collect();
+            let mut out = Vec::new();
+            for chunk in hashes.chunks(HASH_BATCH) {
+                let hash_queries: Vec<(Occur, Box<dyn Query>)> = chunk
+                    .iter()
+                    .map(|hash| {
+                        let hash: &str = hash;
+                        (
+                            Occur::Should,
+                            Box::new(TermQuery::new(
+                                Term::from_field_text(f.f_content_hash, hash),
+                                IndexRecordOption::Basic,
+                            )) as Box<dyn Query>,
+                        )
+                    })
+                    .collect();
+                let mut subqueries: Vec<(Occur, Box<dyn Query>)> =
+                    vec![(Occur::Must, Box::new(BooleanQuery::new(hash_queries)))];
+                if let Some(ids) = &accounts {
+                    let account_queries: Vec<(Occur, Box<dyn Query>)> = ids
+                        .iter()
+                        .map(|id| {
+                            (
+                                Occur::Should,
+                                Box::new(TermQuery::new(
+                                    Term::from_field_u64(f.f_account_id, *id),
+                                    IndexRecordOption::Basic,
+                                )) as Box<dyn Query>,
+                            )
+                        })
+                        .collect();
+                    subqueries.push((Occur::Must, Box::new(BooleanQuery::new(account_queries))));
+                }
+                let query = BooleanQuery::new(subqueries);
+                let addresses = searcher
+                    .search(&query, &DocSetCollector)
+                    .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
+                for addr in addresses {
+                    let doc: TantivyDocument = searcher
+                        .doc(addr)
+                        .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
+                    if let Some(attachment) = AttachmentModel::from_tantivy_doc_opt(&doc)? {
+                        out.push(attachment);
+                    }
+                }
+            }
+            Ok(out)
+        })
+    }
+
     /// Search with a scope resolved from view accounts.
     ///
     /// Filtered sources are dropped — see
@@ -1151,10 +1223,86 @@ impl IndexManager {
         assert!(page_size > 0, "Page size must be greater than 0");
         let query = self.filter_query(accounts, filter)?;
         let searcher = self.create_searcher()?;
-        let total = searcher
-            .search(&query, &Count)
-            .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?
-            as u64;
+        let offset = (page - 1) * page_size;
+        let order = if desc { Order::Desc } else { Order::Asc };
+        let (attachment_docs, total): (Vec<DocAddress>, u64) = match sort_by {
+            SortBy::DATE => {
+                let (docs, count): (Vec<(Option<i64>, DocAddress)>, usize) = searcher
+                    .search(
+                        &query,
+                        &(
+                            TopDocs::with_limit(page_size as usize)
+                                .and_offset(offset as usize)
+                                .order_by_fast_field(F_DATE, order),
+                            Count,
+                        ),
+                    )
+                    .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
+                (docs.into_iter().map(|(_, addr)| addr).collect(), count as u64)
+            }
+            SortBy::SIZE => {
+                let (docs, count): (Vec<(Option<u64>, DocAddress)>, usize) = searcher
+                    .search(
+                        &query,
+                        &(
+                            TopDocs::with_limit(page_size as usize)
+                                .and_offset(offset as usize)
+                                .order_by_fast_field(F_SIZE, order),
+                            Count,
+                        ),
+                    )
+                    .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
+                (docs.into_iter().map(|(_, addr)| addr).collect(), count as u64)
+            }
+            // Attachments carry no IMAP INTERNALDATE; fall back to the
+            // attachment's own date field so the sort remains well defined.
+            SortBy::InternalDate => {
+                let (docs, count): (Vec<(Option<i64>, DocAddress)>, usize) = searcher
+                    .search(
+                        &query,
+                        &(
+                            TopDocs::with_limit(page_size as usize)
+                                .and_offset(offset as usize)
+                                .order_by_fast_field(F_DATE, order),
+                            Count,
+                        ),
+                    )
+                    .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
+                (docs.into_iter().map(|(_, addr)| addr).collect(), count as u64)
+            }
+            SortBy::IngestAt => {
+                let (docs, count): (Vec<(Option<i64>, DocAddress)>, usize) = searcher
+                    .search(
+                        &query,
+                        &(
+                            TopDocs::with_limit(page_size as usize)
+                                .and_offset(offset as usize)
+                                .order_by_fast_field(F_INGEST_AT, order),
+                            Count,
+                        ),
+                    )
+                    .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
+                (docs.into_iter().map(|(_, addr)| addr).collect(), count as u64)
+            }
+            SortBy::Relevance => {
+                // BM25 relevance: Tantivy scores the whole query. Always
+                // descending (a higher score = more relevant); the `desc`
+                // flag has no meaning here. Attachment-content hits (f_text)
+                // score the same way as subject/name hits.
+                let (docs, count): (Vec<(f32, DocAddress)>, usize) = searcher
+                    .search(
+                        &query,
+                        &(
+                            TopDocs::with_limit(page_size as usize)
+                                .and_offset(offset as usize)
+                                .order_by_score(),
+                            Count,
+                        ),
+                    )
+                    .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
+                (docs.into_iter().map(|(_, addr)| addr).collect(), count as u64)
+            }
+        };
 
         if total == 0 {
             return Ok(DataPage {
@@ -1165,7 +1313,6 @@ impl IndexManager {
                 total_pages: Some(0),
             });
         }
-        let offset = (page - 1) * page_size;
         let total_pages = total.div_ceil(page_size);
         if offset > total {
             return Ok(DataPage {
@@ -1175,73 +1322,6 @@ impl IndexManager {
                 items: vec![],
                 total_pages: Some(total_pages),
             });
-        }
-
-        let order = if desc { Order::Desc } else { Order::Asc };
-        let attachment_docs: Vec<DocAddress>;
-
-        match sort_by {
-            SortBy::DATE => {
-                let date_docs: Vec<(Option<i64>, DocAddress)> = searcher
-                    .search(
-                        &query,
-                        &TopDocs::with_limit(page_size as usize)
-                            .and_offset(offset as usize)
-                            .order_by_fast_field(F_DATE, order),
-                    )
-                    .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
-                attachment_docs = date_docs.into_iter().map(|(_, addr)| addr).collect();
-            }
-            SortBy::SIZE => {
-                let size_docs: Vec<(Option<u64>, DocAddress)> = searcher
-                    .search(
-                        &query,
-                        &TopDocs::with_limit(page_size as usize)
-                            .and_offset(offset as usize)
-                            .order_by_fast_field(F_SIZE, order),
-                    )
-                    .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
-                attachment_docs = size_docs.into_iter().map(|(_, addr)| addr).collect();
-            }
-            // Attachments carry no IMAP INTERNALDATE; fall back to the
-            // attachment's own date field so the sort remains well defined.
-            SortBy::InternalDate => {
-                let date_docs: Vec<(Option<i64>, DocAddress)> = searcher
-                    .search(
-                        &query,
-                        &TopDocs::with_limit(page_size as usize)
-                            .and_offset(offset as usize)
-                            .order_by_fast_field(F_DATE, order),
-                    )
-                    .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
-                attachment_docs = date_docs.into_iter().map(|(_, addr)| addr).collect();
-            }
-            SortBy::IngestAt => {
-                let ingest_at_docs: Vec<(Option<i64>, DocAddress)> = searcher
-                    .search(
-                        &query,
-                        &TopDocs::with_limit(page_size as usize)
-                            .and_offset(offset as usize)
-                            .order_by_fast_field(F_INGEST_AT, order),
-                    )
-                    .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
-                attachment_docs = ingest_at_docs.into_iter().map(|(_, addr)| addr).collect();
-            }
-            SortBy::Relevance => {
-                // BM25 relevance: Tantivy scores the whole query. Always
-                // descending (a higher score = more relevant); the `desc`
-                // flag has no meaning here. Attachment-content hits (f_text)
-                // score the same way as subject/name hits.
-                let score_docs: Vec<(f32, DocAddress)> = searcher
-                    .search(
-                        &query,
-                        &TopDocs::with_limit(page_size as usize)
-                            .and_offset(offset as usize)
-                            .order_by_score(),
-                    )
-                    .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
-                attachment_docs = score_docs.into_iter().map(|(_, addr)| addr).collect();
-            }
         }
 
         let mut result = Vec::new();

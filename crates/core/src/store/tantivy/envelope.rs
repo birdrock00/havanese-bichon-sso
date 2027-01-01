@@ -1407,6 +1407,68 @@ impl IndexManager {
         }
     }
 
+    /// Batch [`get_envelope_by_id`](Self::get_envelope_by_id): resolve many
+    /// `(account_id, envelope_id)` pairs with one reader reload and one search
+    /// per chunk. Used by view-scope visibility checks that otherwise reload
+    /// the index once per occurrence.
+    pub fn get_envelopes_by_ids(
+        &self,
+        ids: &[(u64, String)],
+    ) -> BichonResult<HashMap<(u64, String), EnvelopeWithAttachments>> {
+        const ID_BATCH: usize = 128;
+        let mut out = HashMap::new();
+        if ids.is_empty() {
+            return Ok(out);
+        }
+        let searcher = self.create_searcher()?;
+        let f = SchemaTools::email_fields();
+        let mut seen = HashSet::new();
+        let unique: Vec<&(u64, String)> = ids
+            .iter()
+            .filter(|(account_id, envelope_id)| seen.insert((*account_id, envelope_id.clone())))
+            .collect();
+        for chunk in unique.chunks(ID_BATCH) {
+            let should_queries: Vec<(Occur, Box<dyn Query>)> = chunk
+                .iter()
+                .map(|(account_id, envelope_id)| {
+                    let query = BooleanQuery::new(vec![
+                        (
+                            Occur::Must,
+                            Box::new(TermQuery::new(
+                                Term::from_field_u64(f.f_account_id, *account_id),
+                                IndexRecordOption::Basic,
+                            )) as Box<dyn Query>,
+                        ),
+                        (
+                            Occur::Must,
+                            Box::new(TermQuery::new(
+                                Term::from_field_text(f.f_id, envelope_id),
+                                IndexRecordOption::Basic,
+                            )) as Box<dyn Query>,
+                        ),
+                    ]);
+                    (Occur::Should, Box::new(query) as Box<dyn Query>)
+                })
+                .collect();
+            let query = BooleanQuery::new(should_queries);
+            let addresses = searcher
+                .search(&query, &DocSetCollector)
+                .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
+            for addr in addresses {
+                let doc: TantivyDocument = searcher
+                    .doc(addr)
+                    .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
+                if let Some(envelope) = EnvelopeWithAttachments::from_tantivy_doc_opt(&doc)? {
+                    out.insert(
+                        (envelope.envelope.account_id, envelope.envelope.id.clone()),
+                        envelope,
+                    );
+                }
+            }
+        }
+        Ok(out)
+    }
+
     /// Resolve an envelope id from its content hash within one account.
     ///
     /// The same content hash may occur in several mailboxes; any of them is
@@ -2901,10 +2963,83 @@ impl IndexManager {
         assert!(page_size > 0, "Page size must be greater than 0");
         let query = self.filter_query(scope, filter)?;
         let searcher = self.create_searcher()?;
-        let total = searcher
-            .search(&query, &Count)
-            .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?
-            as u64;
+        let offset = (page - 1) * page_size;
+        let order = if desc { Order::Desc } else { Order::Asc };
+        let (mailbox_docs, total): (Vec<DocAddress>, u64) = match sort_by {
+            SortBy::DATE => {
+                let (docs, count): (Vec<(Option<i64>, DocAddress)>, usize) = searcher
+                    .search(
+                        &query,
+                        &(
+                            TopDocs::with_limit(page_size as usize)
+                                .and_offset(offset as usize)
+                                .order_by_fast_field(F_DATE, order),
+                            Count,
+                        ),
+                    )
+                    .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
+                (docs.into_iter().map(|(_, addr)| addr).collect(), count as u64)
+            }
+            SortBy::SIZE => {
+                let (docs, count): (Vec<(Option<u64>, DocAddress)>, usize) = searcher
+                    .search(
+                        &query,
+                        &(
+                            TopDocs::with_limit(page_size as usize)
+                                .and_offset(offset as usize)
+                                .order_by_fast_field(F_SIZE, order),
+                            Count,
+                        ),
+                    )
+                    .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
+                (docs.into_iter().map(|(_, addr)| addr).collect(), count as u64)
+            }
+            SortBy::InternalDate => {
+                let (docs, count): (Vec<(Option<i64>, DocAddress)>, usize) = searcher
+                    .search(
+                        &query,
+                        &(
+                            TopDocs::with_limit(page_size as usize)
+                                .and_offset(offset as usize)
+                                .order_by_fast_field(F_INTERNAL_DATE, order),
+                            Count,
+                        ),
+                    )
+                    .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
+                (docs.into_iter().map(|(_, addr)| addr).collect(), count as u64)
+            }
+            SortBy::IngestAt => {
+                let (docs, count): (Vec<(Option<i64>, DocAddress)>, usize) = searcher
+                    .search(
+                        &query,
+                        &(
+                            TopDocs::with_limit(page_size as usize)
+                                .and_offset(offset as usize)
+                                .order_by_fast_field(F_INGEST_AT, order),
+                            Count,
+                        ),
+                    )
+                    .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
+                (docs.into_iter().map(|(_, addr)| addr).collect(), count as u64)
+            }
+            SortBy::Relevance => {
+                // BM25 relevance: Tantivy scores the whole query. Always
+                // descending (a higher score = more relevant); the `desc`
+                // flag has no meaning here.
+                let (docs, count): (Vec<(f32, DocAddress)>, usize) = searcher
+                    .search(
+                        &query,
+                        &(
+                            TopDocs::with_limit(page_size as usize)
+                                .and_offset(offset as usize)
+                                .order_by_score(),
+                            Count,
+                        ),
+                    )
+                    .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
+                (docs.into_iter().map(|(_, addr)| addr).collect(), count as u64)
+            }
+        };
 
         if total == 0 {
             return Ok(DataPage {
@@ -2915,7 +3050,6 @@ impl IndexManager {
                 total_pages: Some(0),
             });
         }
-        let offset = (page - 1) * page_size;
         let total_pages = total.div_ceil(page_size);
         if offset > total {
             return Ok(DataPage {
@@ -2925,73 +3059,6 @@ impl IndexManager {
                 items: vec![],
                 total_pages: Some(total_pages),
             });
-        }
-
-        let order = if desc { Order::Desc } else { Order::Asc };
-        let mailbox_docs: Vec<DocAddress>;
-
-        match sort_by {
-            SortBy::DATE => {
-                let date_docs: Vec<(Option<i64>, DocAddress)> = searcher
-                    .search(
-                        &query,
-                        &TopDocs::with_limit(page_size as usize)
-                            .and_offset(offset as usize)
-                            .order_by_fast_field(F_DATE, order),
-                    )
-                    .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
-                mailbox_docs = date_docs.into_iter().map(|(_, addr)| addr).collect();
-            }
-            SortBy::SIZE => {
-                let size_docs: Vec<(Option<u64>, DocAddress)> = searcher
-                    .search(
-                        &query,
-                        &TopDocs::with_limit(page_size as usize)
-                            .and_offset(offset as usize)
-                            .order_by_fast_field(F_SIZE, order),
-                    )
-                    .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
-                mailbox_docs = size_docs.into_iter().map(|(_, addr)| addr).collect();
-            }
-            SortBy::InternalDate => {
-                let internal_date_docs: Vec<(Option<i64>, DocAddress)> = searcher
-                    .search(
-                        &query,
-                        &TopDocs::with_limit(page_size as usize)
-                            .and_offset(offset as usize)
-                            .order_by_fast_field(F_INTERNAL_DATE, order),
-                    )
-                    .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
-                mailbox_docs = internal_date_docs
-                    .into_iter()
-                    .map(|(_, addr)| addr)
-                    .collect();
-            }
-            SortBy::IngestAt => {
-                let ingest_at_docs: Vec<(Option<i64>, DocAddress)> = searcher
-                    .search(
-                        &query,
-                        &TopDocs::with_limit(page_size as usize)
-                            .and_offset(offset as usize)
-                            .order_by_fast_field(F_INGEST_AT, order),
-                    )
-                    .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
-                mailbox_docs = ingest_at_docs.into_iter().map(|(_, addr)| addr).collect();
-            }
-            SortBy::Relevance => {
-                // BM25 relevance: Tantivy scores the whole query. Always
-                // descending (a higher score = more relevant); the `desc`
-                // flag has no meaning here.
-                let score_docs: Vec<(f32, DocAddress)> = searcher
-                    .search(
-                        &query,
-                        &TopDocs::with_limit(page_size as usize)
-                            .and_offset(offset as usize)
-                            .order_by_score(),
-                    )
-                    .map_err(|e| raise_error!(format!("{:#?}", e), ErrorCode::InternalError))?;
-                mailbox_docs = score_docs.into_iter().map(|(_, addr)| addr).collect();
-            }
         }
 
         let mut result = Vec::new();
@@ -5622,10 +5689,12 @@ mod tests {
 mod search_fix_tests {
     use super::*;
     use crate::store::tantivy::tokenizers::{
-        any_term_parser, text_parser, tri_analyzer, tri_query, tri_query_any, word_or_tri,
-        EuroTokenizer,
+        any_term_parser, text_parser, tri_analyzer, tri_query, tri_query_any, trigrams,
+        word_or_tri, EuroTokenizer,
     };
-    use tantivy::{collector::Count, query::QueryParser, Index};
+    use tantivy::query::{BooleanQuery, Occur, TermQuery};
+    use tantivy::schema::IndexRecordOption;
+    use tantivy::{collector::Count, query::QueryParser, Index, Term};
 
     /// Build an in-memory index with trigram fields and write (subject, body)
     /// messages; the id is the subject to make assertions easy.
@@ -5962,6 +6031,163 @@ mod search_fix_tests {
             vec!["Laserdrucker".to_string()],
             "a single shared gram must not drag in Versandinformation"
         );
+    }
+
+    /// A single long unbroken query term must stay linear in the number of
+    /// grams. The old leave-one-out construction built O(n²) term queries per
+    /// field and could exhaust server memory on a pasted URL. The public
+    /// search-field limit is now 256 characters; this exercises the query
+    /// builder directly with a 1020-character term as defence in depth.
+    #[test]
+    fn trigram_long_unbroken_term_is_bounded_and_matches() {
+        let long: String = "a1b2c3d4e5f6g7h8i9j0".repeat(51).chars().take(1020).collect();
+        let docs = [(long.as_str(), "")];
+        let index = build_index(&docs);
+        let f = SchemaTools::email_fields();
+        let started = std::time::Instant::now();
+        let hits = matching_ids(
+            &index,
+            tri_query(&[f.f_subject_tri], &long).as_ref(),
+        );
+        assert_eq!(hits, vec![long.clone()]);
+        assert!(
+            started.elapsed() < std::time::Duration::from_secs(5),
+            "long trigram query took {:?}",
+            started.elapsed()
+        );
+    }
+
+    /// Thresholded trigram matching keeps the same set as the old
+    /// leave-one-out variants and still ranks a full-gram hit above a
+    /// one-gram-missing hit.
+    #[test]
+    fn trigram_threshold_matches_and_ranks_full_gram_first() {
+        let index = build_index(&[
+            ("exact-abcdefgh", ""),
+            ("near-abcdefgx", ""),
+            ("far-abcdxxxxxz", ""),
+        ]);
+        let f = SchemaTools::email_fields();
+        let query = tri_query(&[f.f_subject_tri], "abcdefgh");
+        let mut ids = matching_ids(&index, query.as_ref());
+        ids.sort();
+        assert_eq!(ids, vec!["exact-abcdefgh", "near-abcdefgx"]);
+
+        let reader = index.reader().unwrap();
+        reader.reload().unwrap();
+        let top: Vec<(f32, tantivy::DocAddress)> = reader
+            .searcher()
+            .search(query.as_ref(), &tantivy::collector::TopDocs::with_limit(3).order_by_score())
+            .unwrap();
+        let id_of = |addr: tantivy::DocAddress| {
+            let doc: TantivyDocument = reader.searcher().doc(addr).unwrap();
+            doc.get_first(f.f_id).unwrap().as_str().unwrap().to_string()
+        };
+        assert_eq!(top.len(), 2);
+        assert_eq!(id_of(top[0].1), "exact-abcdefgh");
+        assert!(top[0].0 > top[1].0);
+    }
+
+    /// Compare the thresholded query against the original leave-one-out
+    /// construction on a real index: same documents and same BM25 scores.
+    #[test]
+    fn new_trigram_query_matches_legacy_matches_and_scores() {
+        fn legacy(field: tantivy::schema::Field, term: &str) -> Box<dyn Query> {
+            let grams = trigrams(term);
+            if grams.is_empty() {
+                return Box::new(tantivy::query::EmptyQuery);
+            }
+            let gram_terms: Vec<Term> = grams
+                .iter()
+                .map(|g| Term::from_field_text(field, g))
+                .collect();
+            let mk = |skip: Option<usize>| -> Vec<(Occur, Box<dyn Query>)> {
+                gram_terms
+                    .iter()
+                    .enumerate()
+                    .filter(|(i, _)| Some(*i) != skip)
+                    .map(|(i, _)| {
+                        (
+                            Occur::Must,
+                            Box::new(TermQuery::new(
+                                gram_terms[i].clone(),
+                                IndexRecordOption::Basic,
+                            )) as Box<dyn Query>,
+                        )
+                    })
+                    .collect()
+            };
+            let mut variants: Vec<(Occur, Box<dyn Query>)> =
+                vec![(Occur::Should, Box::new(BooleanQuery::new(mk(None))))];
+            if gram_terms.len() >= 3 {
+                for skip in 0..gram_terms.len() {
+                    let clauses = mk(Some(skip));
+                    variants.push((Occur::Should, Box::new(BooleanQuery::new(clauses))));
+                }
+            }
+            Box::new(BooleanQuery::new(variants))
+        }
+
+        let index = build_index(&[
+            ("exact-abcdefgh", ""),
+            ("near-abcdefgx", ""),
+            ("short-haus", ""),
+            ("short-mauser", ""),
+            ("long-kroatiens", ""),
+            ("long-kroatien", ""),
+            ("dups-banana", ""),
+            ("dups-bananas", ""),
+        ]);
+        let f = SchemaTools::email_fields();
+        let reader = index.reader().unwrap();
+        reader.reload().unwrap();
+        let searcher = reader.searcher();
+
+        let scored = |query: &dyn Query| -> Vec<(String, f32)> {
+            let top = searcher
+                .search(
+                    query,
+                    &tantivy::collector::TopDocs::with_limit(20).order_by_score(),
+                )
+                .unwrap();
+            let mut out: Vec<(String, f32)> = top
+                .into_iter()
+                .map(|(score, addr)| {
+                    let doc: TantivyDocument = searcher.doc(addr).unwrap();
+                    let id = doc.get_first(f.f_id).unwrap().as_str().unwrap().to_string();
+                    (id, score)
+                })
+                .collect();
+            out.sort_by(|a, b| a.0.cmp(&b.0));
+            out
+        };
+
+        for term in [
+            "abcdefgh",
+            "abcdefgx",
+            "Kroatiens",
+            "kroatien",
+            "banana",
+            "haus",
+            "aus",
+            "abcdefghij",
+        ] {
+            let old = scored(legacy(f.f_subject_tri, term).as_ref());
+            let new = scored(tri_query(&[f.f_subject_tri], term).as_ref());
+            assert_eq!(
+                old.iter().map(|(id, _)| id.as_str()).collect::<Vec<_>>(),
+                new.iter().map(|(id, _)| id.as_str()).collect::<Vec<_>>(),
+                "documents differ for term {term}"
+            );
+            for ((id, old_score), (_, new_score)) in old.iter().zip(new.iter()) {
+                let diff = (old_score - new_score).abs();
+                let scale = old_score.abs().max(1.0);
+                assert!(
+                    diff <= 1e-4 * scale,
+                    "score differs for term {term}, doc {id}: old={old_score} new={new_score}"
+                );
+            }
+        }
     }
 
     /// #474: ordinary mail text is not a query language.

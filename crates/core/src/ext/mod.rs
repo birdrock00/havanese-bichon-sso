@@ -28,10 +28,12 @@
 pub mod account_roles;
 pub mod audit_detail;
 pub mod desktop_license;
+pub mod documents_export;
 pub mod event_bus;
 pub mod journal;
 pub mod license_gate;
 pub mod retention_policy;
 pub mod text_extractor;
 pub mod timestamp;
+pub mod account_cleanup;
 pub mod user_cleanup;
